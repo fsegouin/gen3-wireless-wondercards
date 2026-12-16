@@ -1,0 +1,39 @@
+# The Jirachi of the WISHMKR distribution, which came on the American
+# Colosseum bonus disc (PKHeX EncountersWC3). Its berry comes from the
+# first call after the IVs: a Salac Berry, or a Ganlon Berry when
+# (call / 3) is odd.
+label = "WISHMKR Jirachi 2004"
+
+[card]
+title = "WISHMKR JIRACHI"
+subtitle = "Bonus disc gift"
+body = [
+    "The JIRACHI that wished its way out of",
+    "the bonus disc, holding a SALAC or",
+    "GANLON BERRY.",
+]
+footer = ["See the deliveryman to collect it."]
+icon = "Jirachi"
+background = 3
+flag_id = 1046
+
+[card.japanese]
+title = "WISHMKR ジラーチ"
+subtitle = "ボーナスディスク"
+body = ["ねがいを かなえる", "ジラーチを プレゼント！"]
+footer = ["はいたついんから うけとってね"]
+
+[[gift]]
+species = "Jirachi"
+event = "E002"
+level = 5
+moves = ["Wish", "Confusion", "Rest"]
+held_item = { by = "D3", values = ["Salac Berry", "Ganlon Berry"] }
+origin = "Ruby"
+language = "English"
+method = "BACD_R"
+
+[gift.trainer]
+name = "WISHMKR"
+gender = "male"
+id = 20043

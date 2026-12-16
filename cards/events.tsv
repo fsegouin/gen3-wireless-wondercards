@@ -1,0 +1,147 @@
+# The sender's event menu, in menu order: one event per line, three
+# tab-separated fields.
+#
+#   category       the menu section, as its heading shows it
+#   display name   what the menu row shows: characters of the screen's
+#                  font, narrow enough for the row with its game codes
+#   card label     the .wc3 file name without its extension, as in every
+#                  <Language>/<Game>/ folder that has the card
+#
+# The cards come from the card maker (cardmaker/events, and the Starter Egg
+# of cardmaker/extras) and from the GB-Link card repository's wc3/ tree for
+# the item cards and utilities; the build combines the two
+# (tools/combine_cards.py). It fails unless every card of the combined tree
+# is listed here and every card listed here is in it.
+#
+# The Pokemon sections hold official events only, each section in the order
+# the events were given.
+
+US & EUROPE	Trade & Battle Day FR 2004	Trade & Battle Day 2004 FR
+US & EUROPE	Trade & Battle Day LG 2004	Trade & Battle Day 2004 LG
+US & EUROPE	ROCKS Metang 2005	ROCKS Metang 2005
+US & EUROPE	Across America Celebi 2006	Across America Celebi
+US & EUROPE	Across America Kanto 2006	Across America Kanto
+US & EUROPE	Across America Legends 2006	Across America Legends
+US & EUROPE	Across America Johto+Hoenn 2006	Across America Johto+Hoenn
+US & EUROPE	SPACE C Deoxys 2006	SPACE C Deoxys 2006
+US & EUROPE	MYSTRY Mew 2006	MYSTRY Mew 2006
+US & EUROPE	Decade Party Kanto 2006	Party of Decade Kanto
+US & EUROPE	Decade Party Legends 2006	Party of Decade Legends
+US & EUROPE	Decade Party Johto+Hoenn 2006	Party of Decade Johto+Hoenn
+US & EUROPE	DOEL Deoxys 2006	DOEL Deoxys 2006
+US & EUROPE	10th Anniversary EU 2006	10th Anniv. Europe 2006
+US & EUROPE	Aura Mew 2007	Aura Mew 2007
+
+NEW YORK	Dragon Week 2003	PCNY Dragon Week 2003
+NEW YORK	Evolution Stones 2003	PCNY Evolution Stones 2003
+NEW YORK	Monster Week 2003	PCNY Monster Week 2003
+NEW YORK	Halloween Lv50 2003	PCNY Halloween 2003 Lv50
+NEW YORK	Halloween Lv100 2003	PCNY Halloween 2003 Lv100
+NEW YORK	EX Dragon 2003	PCNY EX Dragon 2003
+NEW YORK	Unknown Spring	PCNY Unknown Spring
+NEW YORK	Colosseum 2004	PCNY Colosseum 2004
+NEW YORK	Pokemon Box 2004	PCNY Pokémon Box 2004
+NEW YORK	Baby & Trade 2004	PCNY Baby & Trade 2004
+NEW YORK	Slither & Swim 2004	PCNY Slither & Swim 2004
+NEW YORK	Ancient & Aliens 2004	PCNY Ancient & Aliens 2004
+NEW YORK	Campaign 6 2004	PCNY Campaign 6 2004
+
+JAPAN	Negai Boshi Jirachi 2003	Negai Boshi Jirachi 2003
+JAPAN	Tanabata Jirachi 2004	Tanabata Jirachi 2004
+JAPAN	ANA Pikachu 2004	ANA Pikachu 2004
+JAPAN	PokePark Meowth 2005	PokéPark Meowth 2005
+JAPAN	Yokohama Pikachu 2005	Yokohama Pikachu 2005
+JAPAN	Hado Mew 2005	Hado Mew 2005
+JAPAN	Golden Week Pikachu 2005	GW Pikachu 2005
+JAPAN	Sapporo Pikachu 2005	Sapporo Pikachu 2005
+JAPAN	Festa Jirachi 2005	Festa Jirachi 2005
+JAPAN	Sunday Wobbuffet 2005	Sunday Wobbuffet 2005
+JAPAN	Festa Metang 2005	Festa Metang 2005
+JAPAN	Hado Regis 2005	Hado Regis 2005
+JAPAN	PokePark Mew TW 2006	PokéPark Mew 2006 (TW)
+JAPAN	PokePark Celebi TW 2006	PokéPark Celebi 2006 (TW)
+JAPAN	Tanabata Jirachi 2006	Tanabata Jirachi 2006
+JAPAN	Mitsurin Celebi 2006	Mitsurin Celebi 2006
+JAPAN	PokePark Jirachi TW Jul 2006	PokéPark Jirachi Jul 06 TW
+JAPAN	PokePark Jirachi TW Aug 2006	PokéPark Jirachi Aug 06 TW
+
+GATHER MORE	Gather More 1 2005	PCJP Gather More 1 (2005)
+GATHER MORE	Gather More 2 2005	PCJP Gather More 2 (2005)
+GATHER MORE	Gather More 3 (1/4) 2006	PCJP Gather More 3 (1 of 4)
+GATHER MORE	Gather More 3 (2/4) 2006	PCJP Gather More 3 (2 of 4)
+GATHER MORE	Gather More 3 (3/4) 2006	PCJP Gather More 3 (3 of 4)
+GATHER MORE	Gather More 3 (4/4) 2006	PCJP Gather More 3 (4 of 4)
+GATHER MORE	Gather More 4 2006	PCJP Gather More 4 (2006)
+GATHER MORE	Gather More 5 (1/2) 2006	PCJP Gather More 5 (1 of 2)
+GATHER MORE	Gather More 5 (2/2) 2006	PCJP Gather More 5 (2 of 2)
+GATHER MORE	Gather More 6 (1/2) 2006	PCJP Gather More 6 (1 of 2)
+GATHER MORE	Gather More 6 (2/2) 2006	PCJP Gather More 6 (2 of 2)
+
+EGGS	5th Anniversary Eggs JP 2003	PCJP 5th Anniv. Eggs 2003
+EGGS	Pokemon Box Eggs	Pokémon Box Eggs
+EGGS	Egg Present JP 2004	Egg Pokémon Present 2004
+EGGS	New York Wish Eggs 2004	PCNY Wish Eggs 2004
+EGGS	PokePark Eggs (1/2) JP 2005	PokéPark Eggs 2005 (1 of 2)
+EGGS	PokePark Eggs (2/2) JP 2005	PokéPark Eggs 2005 (2 of 2)
+
+DISCS	Colosseum Pikachu (JP)	Colosseum Pikachu (JP)
+DISCS	Ageto Celebi (JP)	Ageto Celebi (JP)
+DISCS	Mt. Battle Ho-Oh (Colosseum)	Mt. Battle Ho-Oh
+DISCS	Berry Fix Zigzagoon (JP)	Berry Fix Zigzagoon (JP)
+DISCS	WISHMKR Jirachi 2004	WISHMKR Jirachi 2004
+DISCS	Pokemon Channel Jirachi	Pokémon Channel Jirachi
+DISCS	Berry Fix Zigzagoon (US)	Berry Fix Zigzagoon (EN)
+
+EXTRAS	Gift Box (Money & Candies)	Gift Box (Money, Rare Candies, Coins, BP)
+EXTRAS	Rare Event Berries	Rare Event Berries
+EXTRAS	Master Ball	Master Ball
+EXTRAS	Starter Egg (Random)	Starter Egg (Random)
+
+UTILITIES	Slow Down 0.5x (Press R)	Slow Down 0.5× (Press R)
+UTILITIES	Slow Down 0.75x (Press R)	Slow Down 0.75× (Press R)
+UTILITIES	Fast Forward 2x (Press R)	Fast Forward 2× (Press R)
+UTILITIES	Fast Forward 3x (Press R)	Fast Forward 3× (Press R)
+UTILITIES	Fast Forward 4x (Press R)	Fast Forward 4× (Press R)
+UTILITIES	Max Text Speed	Max Text Speed
+UTILITIES	Travel Anywhere (Fly with R)	Travel Anywhere (Fly with R, Run & Bike Indoors)
+UTILITIES	PC Anywhere (Press R)	PC Anywhere (Press R)
+UTILITIES	Walk Through Walls (Press R)	Walk Through Walls (Press R)
+UTILITIES	Pokemon Follows You	Pokémon Follow (Walks Behind You)
+UTILITIES	HM Moves Without HMs	HM Moves Without HMs
+UTILITIES	No Wild Encounters & Repel	No Wild Encounters & Repel
+UTILITIES	National Pokedex Unlock	National Pokédex Unlock
+UTILITIES	Shiny Hunting (Boosted Odds)	Shiny Hunting (Boosted Odds)
+UTILITIES	Roamer Finder & Lure	Roaming Pokémon Finder & Lure
+UTILITIES	Legendary Respawn	Legendary Respawn
+UTILITIES	A New Day (Daily Reset)	A New Day (Daily Events Reset)
+UTILITIES	Rare Pokemon Mass Outbreak	Mass Outbreak of a Rare Pokémon
+UTILITIES	Feebas Finder (Route 119)	Feebas Finder (Route 119)
+UTILITIES	Mirage Island Today	Mirage Island Today
+UTILITIES	Ripen All Berry Trees	Ripen All Berry Trees
+UTILITIES	Egg Hatch & Day Care Egg	Instant Egg Hatch & Day Care Egg
+UTILITIES	Trade Evolutions (No Trade)	Trade Evolution Without Trading
+UTILITIES	Evolve Eevee: Espeon/Umbreon	Espeon & Umbreon (Evolve Eevee)
+UTILITIES	Move Relearner/Deleter/Tutor	Move Relearner, Deleter & Tutor Reset
+UTILITIES	Reusable TMs	Reusable TMs
+UTILITIES	Gen 4 Physical/Special Split	Gen 4 Physical-Special Split
+UTILITIES	Exp. Share for Whole Party	Exp. Share for the Whole Party
+UTILITIES	Max PP for All Moves	Max PP for All Moves
+UTILITIES	IV/EV Stat Judge	IV-EV Stat Judge
+UTILITIES	Hidden Power Check & Max IVs	Hidden Power Checker & Max IVs
+UTILITIES	Hidden Power Type Changer	Hidden Power Type Changer
+UTILITIES	EV Reset & Training	EV Reset & Training
+UTILITIES	Pokerus for Your Party	Pokérus for Your Party
+UTILITIES	Check & Max Friendship	Friendship Checker & Max Friendship
+UTILITIES	Nature Mint (Change Nature)	Nature Mint (Change Nature)
+UTILITIES	Ability Capsule (Swap)	Ability Capsule (Swap Ability)
+UTILITIES	Poke Ball Changer	Poké Ball Changer
+UTILITIES	Pokemon Gender Change	Pokémon Gender Change
+UTILITIES	Unown Letter Changer	Unown Letter Changer
+UTILITIES	Max Contest Conditions	Max Contest Conditions (Feebas to Milotic)
+UTILITIES	New Trainer Name/Gender	New Trainer Name-Gender
+UTILITIES	Rename Your Rival	Rename Your Rival
+UTILITIES	Nickname Change & Removal	Nickname Change & Removal
+UTILITIES	Trainer & Secret ID Reveal	Trainer & Secret ID Reveal
+UTILITIES	Event Ribbons for Your Party	Event Ribbons for Your Party
+UTILITIES	Pocket Casino (Slots)	Pocket Casino (Slots)
+UTILITIES	Pocket Casino (Roulette)	Pocket Casino (Roulette)

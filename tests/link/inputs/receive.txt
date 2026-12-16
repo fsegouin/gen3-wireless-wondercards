@@ -1,0 +1,15 @@
+# Ask for a WONDER CARD over the Wireless Adapter, from a save with Mystery
+# Gift enabled and no WONDER CARD. Ends on the outcome's last message.
+wait 600
+press A                 # skip the intro
+wait 500
+press START             # title screen
+wait 500
+press DOWN 2            # MYSTERY GIFT
+press A
+wait 120
+press A                 # WONDER CARDS
+wait 60
+press A                 # "You don't have a WONDER CARD..."
+press A                 # WIRELESS COMMUNICATION
+wait 1800               # the game connects, receives, and saves if it got a card

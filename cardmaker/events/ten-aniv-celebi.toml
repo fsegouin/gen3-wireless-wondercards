@@ -1,0 +1,37 @@
+# The Celebi of the 10th anniversary Journey Across America tour (PKHeX
+# EncountersWC3, trainer id 10). Never shiny; the trainer's gender is bit 7
+# of the call after the IVs, inverted.
+label = "Across America Celebi"
+
+[card]
+title = "10 ANIV CELEBI"
+subtitle = "Anniversary tour"
+body = [
+    "A CELEBI from the tour that crossed",
+    "America for the tenth anniversary.",
+    "It knows BATON PASS.",
+]
+footer = ["See the deliveryman to collect it."]
+icon = "Celebi"
+background = 1
+flag_id = 1047
+
+[card.japanese]
+title = "10 ANIV セレビィ"
+subtitle = "10しゅうねん"
+body = ["アメリカを まわった", "セレビィを プレゼント！"]
+footer = ["はいたついんから うけとってね"]
+
+[[gift]]
+species = "Celebi"
+event = "E075"
+level = 70
+moves = ["Ancient Power", "Future Sight", "Baton Pass", "Perish Song"]
+origin = "Ruby"
+language = "English"
+method = "BACD_R_A"
+
+[gift.trainer]
+name = "10 ANIV"
+gender = "S7"
+id = 10

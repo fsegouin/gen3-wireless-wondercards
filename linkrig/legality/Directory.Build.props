@@ -1,0 +1,7 @@
+<Project>
+  <!-- Build into the git-ignored third_party/, not next to the sources. -->
+  <PropertyGroup>
+    <BaseIntermediateOutputPath>$(MSBuildThisFileDirectory)../third_party/legality/obj/</BaseIntermediateOutputPath>
+    <BaseOutputPath>$(MSBuildThisFileDirectory)../third_party/legality/bin/</BaseOutputPath>
+  </PropertyGroup>
+</Project>

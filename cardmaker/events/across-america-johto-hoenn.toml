@@ -1,0 +1,61 @@
+# The 10th anniversary tour of America (PKHeX EncountersWC3, trainer id 10):
+# the player picks one. Never shiny; the trainer's gender is bit 7 of the call
+# after the IVs, inverted.
+label = "Across America Johto+Hoenn"
+
+[card]
+title = "ACROSS AMERICA: JOHTO"
+subtitle = "Pick one"
+body = [
+    "TYPHLOSION, ESPEON, UMBREON,",
+    "TYRANITAR, BLAZIKEN or ABSOL of",
+    "the 10th anniversary tour, each",
+    "at level 70.",
+]
+footer = ["See the deliveryman to choose."]
+icon = "Typhlosion"
+background = 4
+flag_id = 1127
+
+[card.japanese]
+title = "10しゅうねん ツアー"
+subtitle = "ジョウト ホウエン"
+body = ["アメリカ ツアーの ポケモン", "すきな 1ぴきを どうぞ！"]
+footer = ["はいたついんで えらんでね"]
+
+[pokemon]
+level = 70
+origin = "Ruby"
+language = "English"
+method = "BACD_R_A"
+trainer = { name = "10 ANIV", gender = "S7", id = 10 }
+
+[[gift]]
+species = "Typhlosion"
+event = "E068"
+moves = ["Quick Attack", "Flame Wheel", "Swift", "Flamethrower"]
+
+[[gift]]
+species = "Espeon"
+event = "E069"
+moves = ["Psybeam", "Psych Up", "Psychic", "Morning Sun"]
+
+[[gift]]
+species = "Umbreon"
+event = "E070"
+moves = ["Feint Attack", "Mean Look", "Screech", "Moonlight"]
+
+[[gift]]
+species = "Tyranitar"
+event = "E074"
+moves = ["Thrash", "Scary Face", "Crunch", "Earthquake"]
+
+[[gift]]
+species = "Blaziken"
+event = "E076"
+moves = ["Blaze Kick", "Slash", "Mirror Move", "Sky Uppercut"]
+
+[[gift]]
+species = "Absol"
+event = "E077"
+moves = ["Double Team", "Slash", "Future Sight", "Perish Song"]

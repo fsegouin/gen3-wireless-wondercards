@@ -1,0 +1,81 @@
+# The Eggs of the Pokemon Center 5th anniversary in Japan (PKHeX
+# PCJPFifthAnniversary): the random numbers that make the Pokemon also
+# pick which Egg it is, from a table of 1000 in eighths, so the card picks
+# it the same way (choice = "table") rather than letting the player choose
+# an Egg the event could not have made. The last 25 of Pichu's 125 are
+# shiny (BACD_TS); the rest is BACD_TA.
+label = "PCJP 5th Anniv. Eggs 2003"
+choice = "table"
+
+[card]
+title = "5TH ANNIVERSARY EGG"
+subtitle = "From Japan"
+body = [
+    "A Japanese Pokémon Center EGG: a",
+    "PICHU, BAGON, ABSOL or RALTS,",
+    "maybe with WISH. Some PICHU are",
+    "shiny.",
+]
+footer = ["See the deliveryman to collect it."]
+icon = "Egg"
+background = 2
+flag_id = 1128
+
+[card.japanese]
+title = "5しゅうねんの タマゴ"
+subtitle = "ポケモンセンター"
+body = ["ピチュー タツベイ", "アブソル ラルトスの", "どれかが うまれるよ"]
+footer = ["はいたついんから うけとってね"]
+
+[pokemon]
+origin = "Ruby"
+method = "BACD_TA"
+trainer = { name = "オヤＮＡＭＥ", gender = "male" }
+
+[[gift]]
+species = "Pichu"
+event = "E084"
+egg = true
+moves = ["Thunder Shock", "Charm", "Teeter Dance"]
+
+[[gift]]
+species = "Pichu"
+event = "E085"
+egg = true
+moves = ["Thunder Shock", "Charm", "Wish"]
+
+[[gift]]
+species = "Bagon"
+event = "E090"
+egg = true
+moves = ["Rage", "Bite", "Iron Defense"]
+
+[[gift]]
+species = "Bagon"
+event = "E091"
+egg = true
+moves = ["Rage", "Bite", "Wish"]
+
+[[gift]]
+species = "Absol"
+event = "E088"
+egg = true
+moves = ["Scratch", "Leer", "Spite"]
+
+[[gift]]
+species = "Absol"
+event = "E089"
+egg = true
+moves = ["Scratch", "Leer", "Wish"]
+
+[[gift]]
+species = "Ralts"
+event = "E086"
+egg = true
+moves = ["Growl", "Charm"]
+
+[[gift]]
+species = "Ralts"
+event = "E087"
+egg = true
+moves = ["Growl", "Wish"]

@@ -1,0 +1,6 @@
+[submodule "external/pokeaurora"]
+	path = external/pokeaurora
+	url = https://github.com/FreakedOutGamer/pokeaurora.git
+[submodule "external/gblink-wondercards"]
+	path = external/gblink-wondercards
+	url = https://github.com/GB-Link/gblink-wondercards.git

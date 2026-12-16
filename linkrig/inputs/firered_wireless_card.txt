@@ -1,0 +1,26 @@
+# FireRed / LeafGreen: receive a WONDER CARD over the Wireless Adapter.
+# Starts from a save with Mystery Gift enabled.
+wait 600
+press A                 # skip the intro
+wait 300
+press START             # title screen
+wait 300
+shot main_menu
+press DOWN 2            # MYSTERY GIFT
+press A
+wait 120
+press A                 # WONDER CARDS
+wait 60
+press A                 # "You don't have a WONDER CARD..."
+press A                 # WIRELESS COMMUNICATION
+shot searching
+# The game finds the sender, connects, receives the card and saves on its own.
+wait 300
+shot connecting
+wait 600
+shot communicating
+wait 900
+shot saved
+press A                 # "Save completed."
+wait 120
+shot back_to_menu

@@ -1,0 +1,36 @@
+# The ROCKS Metang (PKHeX EncountersWC3), with the National Ribbon. Never
+# shiny.
+label = "ROCKS Metang 2005"
+
+[card]
+title = "ROCKS METANG"
+subtitle = "Ribbon included"
+body = [
+    "A METANG at level 30, wearing the",
+    "NATIONAL RIBBON.",
+]
+footer = ["See the deliveryman to collect it."]
+icon = "Metang"
+background = 5
+flag_id = 1055
+
+[card.japanese]
+title = "ROCKS メタング"
+subtitle = "リボンつき"
+body = ["ナショナルリボンの", "メタングを プレゼント！"]
+footer = ["はいたついんから うけとってね"]
+
+[[gift]]
+species = "Metang"
+event = "E014"
+level = 30
+moves = ["Take Down", "Confusion", "Metal Claw", "Refresh"]
+origin = "Ruby"
+language = "English"
+method = "BACD_R_A"
+ribbons = ["National"]
+
+[gift.trainer]
+name = "ROCKS"
+gender = "male"
+id = 2005

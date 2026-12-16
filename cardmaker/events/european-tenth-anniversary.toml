@@ -1,0 +1,72 @@
+# The European 10th anniversary distribution (PKHeX EncountersWC3, trainer
+# id 6227): the player picks one. Each Pokemon has the receiving game's
+# language and that language's trainer name. Never shiny; the trainer's
+# gender is bit 7 of the call after the IVs, inverted.
+label = "10th Anniv. Europe 2006"
+languages = ["English", "French", "Italian", "German", "Spanish"]
+
+[card]
+title = "10TH ANNIVERSARY"
+subtitle = "Pick one"
+body = [
+    "CHARIZARD, PIKACHU, ARTICUNO, RAIKOU,",
+    "ENTEI, SUICUNE, LUGIA, HO-OH, LATIAS",
+    "or LATIOS, each at level 70 (PIKACHU",
+    "holds a LIGHT BALL).",
+]
+footer = ["See the deliveryman to choose."]
+icon = "Lugia"
+background = 6
+flag_id = 1105
+
+[pokemon]
+level = 70
+origin = "Ruby"
+method = "BACD_R_A"
+
+[pokemon.trainer]
+gender = "S7"
+id = 6227
+name = { English = "10ANNIV", French = "10ANNIV", German = "10JAHRE", Italian = "10ANNI", Spanish = "10ANIV" }
+
+[[gift]]
+species = "Charizard"
+event = "E026"
+moves = ["Wing Attack", "Slash", "Dragon Rage", "Fire Spin"]
+[[gift]]
+species = "Pikachu"
+event = "E027"
+moves = ["Thunderbolt", "Agility", "Thunder", "Light Screen"]
+held_item = "Light Ball"
+[[gift]]
+species = "Articuno"
+event = "E028"
+moves = ["Agility", "Mind Reader", "Ice Beam", "Reflect"]
+[[gift]]
+species = "Raikou"
+event = "E029"
+moves = ["Quick Attack", "Spark", "Reflect", "Crunch"]
+[[gift]]
+species = "Entei"
+event = "E030"
+moves = ["Fire Spin", "Stomp", "Flamethrower", "Swagger"]
+[[gift]]
+species = "Suicune"
+event = "E031"
+moves = ["Gust", "Aurora Beam", "Mist", "Mirror Coat"]
+[[gift]]
+species = "Lugia"
+event = "E032"
+moves = ["Recover", "Hydro Pump", "Rain Dance", "Swift"]
+[[gift]]
+species = "Ho-Oh"
+event = "E033"
+moves = ["Recover", "Fire Blast", "Sunny Day", "Swift"]
+[[gift]]
+species = "Latias"
+event = "E034"
+moves = ["Mist Ball", "Psychic", "Recover", "Charm"]
+[[gift]]
+species = "Latios"
+event = "E035"
+moves = ["Luster Purge", "Psychic", "Recover", "Dragon Dance"]

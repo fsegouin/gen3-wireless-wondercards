@@ -1,0 +1,28 @@
+# FireRed / LeafGreen: from blank flash to the first save in the player's room.
+wait 600
+press A                 # skip the intro
+wait 200
+press START             # title screen
+wait 120
+press A                 # NEW GAME
+wait 120
+press A 48              # controls guide, Oak's speech, BOY, up to "What is it?"
+wait 120
+press A                 # naming screen: type "A"
+press START             # cursor to OK
+press A                 # OK
+press A 2               # "So your name is A?" YES
+press A 8               # rival introduction
+wait 60
+press A 3               # "...what was his name now?"
+wait 120
+press DOWN              # first preset rival name
+press A 15              # pick it, confirm YES, closing speech
+wait 600
+press START             # in the room: start menu
+press DOWN 2            # SAVE
+press A
+wait 240
+press A                 # "Would you like to save the game?" YES
+wait 600
+shot saved

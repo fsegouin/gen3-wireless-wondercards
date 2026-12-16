@@ -1,0 +1,32 @@
+# The Mew of the European Aura distribution (PKHeX EncountersWC3). It has
+# the receiving game's language, which PKHeX allows for any language but
+# Japanese, so the card leaves the Japanese games out. Never shiny; the
+# trainer's gender is bit 7 of the call after the IVs, inverted.
+label = "Aura Mew 2007"
+languages = ["English", "French", "Italian", "German", "Spanish"]
+
+[card]
+title = "AURA MEW"
+subtitle = "A rare visitor"
+body = [
+    "The MEW of the Aura tour of Europe,",
+    "at level 10.",
+]
+footer = ["See the deliveryman to collect it."]
+icon = "Mew"
+background = 3
+flag_id = 1053
+
+[[gift]]
+species = "Mew"
+event = "E036"
+level = 10
+moves = ["Pound", "Transform"]
+origin = "Ruby"
+method = "BACD_R_A"
+fateful = true
+
+[gift.trainer]
+name = "Aura"
+gender = "S7"
+id = 20078

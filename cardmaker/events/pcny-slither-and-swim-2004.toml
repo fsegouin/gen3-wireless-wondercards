@@ -1,0 +1,51 @@
+# A Pokemon Center New York distribution (PKHeX EncounterGift3NY,
+# BACD_U_AX): the player picks one; the trainer name is one of the
+# machines this distribution used, the trainer id one from 1 to 2999 (the
+# range PKHeX accepts) and the trainer's gender the player's.
+# Machines: PCNYd.
+label = "PCNY Slither & Swim 2004"
+languages = ["English", "French", "Italian", "German", "Spanish"]
+
+[card]
+title = "PCNY SLITHER & SWIM"
+subtitle = "Pick one"
+body = [
+    "ZANGOOSE, SEVIPER, MILOTIC or",
+    "KINGDRA from the POKéMON CENTER",
+    "NEW YORK.",
+]
+footer = ["See the deliveryman to choose."]
+icon = "Milotic"
+background = 2
+flag_id = 1141
+
+[pokemon]
+origin = "Ruby"
+language = "English"
+method = "BACD_U_AX"
+trainer = { name = { pick = ["PCNYd"] }, gender = "player", id = [1, 2999] }
+
+[[gift]]
+species = "Zangoose"
+event = "E125"
+level = 18
+moves = ["Leer", "Quick Attack", "Swords Dance", "Fury Cutter"]
+held_item = { pick = ["Quick Claw", "none"], weights = [1, 4] }
+
+[[gift]]
+species = "Seviper"
+event = "E126"
+level = 18
+moves = ["Wrap", "Lick", "Bite", "Poison Tail"]
+
+[[gift]]
+species = "Milotic"
+event = "E127"
+level = 35
+moves = ["Water Pulse", "Twister", "Recover", "Rain Dance"]
+
+[[gift]]
+species = "Kingdra"
+event = "E128"
+level = 35
+moves = ["Smokescreen", "Leer", "Water Gun", "Twister"]

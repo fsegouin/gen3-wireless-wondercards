@@ -1,0 +1,44 @@
+# The Hadō legendary giants of 2005 (PKHeX EncountersWC3, BACD_R_A): the
+# player picks one. The trainer's gender is bit 15 of the second call
+# after the IVs.
+label = "Hado Regis 2005"
+
+[card]
+title = "HADOU REGIS"
+subtitle = "Pick one"
+body = [
+    "REGIROCK, REGICE or REGISTEEL, the",
+    "giants of HADOU, at level 40.",
+]
+footer = ["See the deliveryman to choose."]
+icon = "Regirock"
+background = 7
+flag_id = 1118
+
+[card.japanese]
+title = "ハドウの きょじん"
+subtitle = "ひとつ えらんでね"
+body = ["レジロック レジアイス", "レジスチルから 1ぴき"]
+footer = ["はいたついんで えらんでね"]
+
+[pokemon]
+level = 40
+origin = "Ruby"
+language = "Japanese"
+method = "BACD_R_A"
+trainer = { name = "ハドウ", gender = "SG15", id = 50901 }
+
+[[gift]]
+species = "Regirock"
+event = "E016"
+moves = ["Curse", "Superpower", "Ancient Power", "Hyper Beam"]
+
+[[gift]]
+species = "Regice"
+event = "E017"
+moves = ["Curse", "Superpower", "Ancient Power", "Hyper Beam"]
+
+[[gift]]
+species = "Registeel"
+event = "E018"
+moves = ["Curse", "Superpower", "Ancient Power", "Hyper Beam"]

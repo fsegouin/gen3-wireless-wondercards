@@ -1,0 +1,51 @@
+# A Pokemon Center New York distribution (PKHeX EncounterGift3NY,
+# BACD_U_AX): the player picks one; the trainer name is one of the
+# machines this distribution used, the trainer id one from 1 to 2999 (the
+# range PKHeX accepts) and the trainer's gender the player's.
+# Machines: PCNYd.
+label = "PCNY Campaign 6 2004"
+languages = ["English", "French", "Italian", "German", "Spanish"]
+
+[card]
+title = "PCNY CAMPAIGN 6"
+subtitle = "Pick one"
+body = [
+    "MACHAMP, LUDICOLO, SHIFTRY or",
+    "GOLEM from the POKéMON CENTER",
+    "NEW YORK.",
+]
+footer = ["See the deliveryman to choose."]
+icon = "Machamp"
+background = 3
+flag_id = 1143
+
+[pokemon]
+origin = "Ruby"
+language = "English"
+method = "BACD_U_AX"
+trainer = { name = { pick = ["PCNYd"] }, gender = "player", id = [1, 2999] }
+
+[[gift]]
+species = "Machamp"
+event = "E117"
+level = 30
+moves = ["Karate Chop", "Seismic Toss", "Foresight", "Revenge"]
+held_item = { pick = ["Choice Band", "none"], weights = [1, 4] }
+
+[[gift]]
+species = "Ludicolo"
+event = "E118"
+level = 20
+moves = ["Astonish", "Growl", "Absorb", "Nature Power"]
+
+[[gift]]
+species = "Shiftry"
+event = "E119"
+level = 20
+moves = ["Pound", "Harden", "Growth", "Nature Power"]
+
+[[gift]]
+species = "Golem"
+event = "E120"
+level = 30
+moves = ["Rock Throw", "Magnitude", "Self-Destruct", "Rollout"]

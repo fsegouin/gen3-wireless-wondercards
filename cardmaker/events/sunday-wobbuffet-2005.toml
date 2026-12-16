@@ -1,0 +1,41 @@
+# The Pokémon Sunday Wobbuffet of Pokémon Festa 2005 (PKHeX EncountersWC3,
+# BACD_R_A). It holds Fab Mail with the event's message, so it goes to
+# the party only. The words are the Easy Chat words closest in meaning
+# to "キモリ ソーナンス の たのしい ポケモン ニュース みんな みて ね".
+label = "Sunday Wobbuffet 2005"
+
+[card]
+title = "SUNDAY WOBBUFFET"
+subtitle = "From Japan"
+body = [
+    "The WOBBUFFET of POKéMON FESTA 2005,",
+    "holding FAB MAIL. Make room in",
+    "your party for it.",
+]
+footer = ["See the deliveryman to collect it."]
+icon = "Wobbuffet"
+background = 5
+flag_id = 1116
+
+[card.japanese]
+title = "サンデー ソーナンス"
+subtitle = "プレゼント"
+body = ["ファンシーメールを もった", "ソーナンスを プレゼント！", "てもちを あけておいてね"]
+footer = ["はいたついんから うけとってね"]
+
+[[gift]]
+species = "Wobbuffet"
+event = "E015"
+level = 5
+moves = ["Counter", "Mirror Coat", "Safeguard", "Destiny Bond"]
+held_item = "Fab Mail"
+origin = "Ruby"
+language = "Japanese"
+method = "BACD_R_A"
+[gift.trainer]
+name = "サンデー"
+gender = "S3"
+id = 50701
+[gift.mail]
+words = ["Treecko", "Wobbuffet", "OF", "HAPPY", "POKEMON", "NEWS", "ALL", "SEE", "EXCL"]
+author = "サンデー"

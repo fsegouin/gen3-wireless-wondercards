@@ -1,0 +1,25 @@
+# Emerald: ask for a WONDER CARD over the Wireless Adapter and record the outcome.
+# Starts from a save with Mystery Gift enabled.
+wait 600
+press A                 # skip the intro
+wait 500
+press START             # title screen
+wait 500
+shot main_menu
+press DOWN 2            # MYSTERY GIFT
+press A
+wait 120
+press A                 # WONDER CARDS
+wait 60
+press A                 # "You don't have a WONDER CARD..."
+press A                 # WIRELESS COMMUNICATION
+shot searching
+wait 120
+shot connecting
+wait 240
+shot communicating
+wait 600
+shot result
+press A                 # dismiss the result message
+wait 120
+shot after_result

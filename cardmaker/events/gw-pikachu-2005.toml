@@ -1,0 +1,33 @@
+# The Golden Week Pikachu of 2005 (PKHeX EncountersWC3, BACD_R_A).
+label = "GW Pikachu 2005"
+
+[card]
+title = "GOLDEN WEEK PIKACHU"
+subtitle = "From Japan"
+body = [
+    "The flying PIKACHU of the 2005",
+    "Golden Week.",
+]
+footer = ["See the deliveryman to collect it."]
+icon = "Pikachu"
+background = 1
+flag_id = 1113
+
+[card.japanese]
+title = "GW ピカチュウ"
+subtitle = "プレゼント"
+body = ["ゴールデンウィークの", "ピカチュウを プレゼント！"]
+footer = ["はいたついんから うけとってね"]
+
+[[gift]]
+species = "Pikachu"
+event = "E011"
+level = 10
+moves = ["Growl", "Tail Whip", "Thunder Wave", "Fly"]
+origin = "Ruby"
+language = "Japanese"
+method = "BACD_R_A"
+[gift.trainer]
+name = "ＧＷ"
+gender = "S3"
+id = 50425

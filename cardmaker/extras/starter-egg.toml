@@ -1,0 +1,47 @@
+# An Egg of one of the nine first partners, picked at random. Not an
+# official event: the Egg is made as the receiving game's Day Care makes
+# its own (met there, the PID apart from the IVs), and is the player's.
+label = "Starter Egg (Random)"
+choice = "random"
+
+[card]
+title = "STARTER EGG"
+subtitle = "Who will hatch?"
+body = [
+    "An EGG holding one of the nine first",
+    "partners of KANTO, JOHTO and HOENN.",
+    "Hatch it to find out which.",
+]
+footer = ["See the deliveryman to collect it."]
+icon = "Egg"
+background = 4
+flag_id = 1060
+
+[card.japanese]
+title = "はじめの タマゴ"
+subtitle = "なにが うまれる？"
+body = ["さいしょの ポケモンの", "タマゴを プレゼント！"]
+footer = ["はいたついんから うけとってね"]
+
+[pokemon]
+egg = true
+method = "DayCare"
+
+[[gift]]
+species = "Bulbasaur"
+[[gift]]
+species = "Charmander"
+[[gift]]
+species = "Squirtle"
+[[gift]]
+species = "Chikorita"
+[[gift]]
+species = "Cyndaquil"
+[[gift]]
+species = "Totodile"
+[[gift]]
+species = "Treecko"
+[[gift]]
+species = "Torchic"
+[[gift]]
+species = "Mudkip"

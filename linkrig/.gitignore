@@ -1,0 +1,21 @@
+# Third-party checkouts (emulator core, decompilations) and everything built in them
+/third_party/
+
+# ROMs, saves and emulator core binaries
+*.gba
+*.sav
+*.srm
+*.fla
+*.dylib
+*.so
+*.dll
+
+# Everything the rig writes while it runs
+/roms/
+/saves/
+/out/
+
+# Recordings (record.py), wherever they are written
+*.mp4
+*.gif
+__pycache__/

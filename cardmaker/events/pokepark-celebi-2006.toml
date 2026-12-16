@@ -1,0 +1,33 @@
+# The PokéPark Celebi of 2006 (PKHeX EncountersWC3, BACD_R_A).
+label = "PokéPark Celebi 2006 (TW)"
+
+[card]
+title = "POKéPARK CELEBI"
+subtitle = "From Taiwan"
+body = [
+    "The CELEBI of the 2006 POKéPARK in",
+    "Taiwan, at level 30.",
+]
+footer = ["See the deliveryman to collect it."]
+icon = "Celebi"
+background = 4
+flag_id = 1120
+
+[card.japanese]
+title = "ポケパーク セレビィ"
+subtitle = "プレゼント"
+body = ["ポケパークの セレビィを", "プレゼント！"]
+footer = ["はいたついんから うけとってね"]
+
+[[gift]]
+species = "Celebi"
+event = "E020"
+level = 30
+moves = ["Heal Bell", "Safeguard", "Ancient Power", "Future Sight"]
+origin = "Ruby"
+language = "Japanese"
+method = "BACD_R_A"
+[gift.trainer]
+name = "ポケパーク"
+gender = "S7"
+id = 60623

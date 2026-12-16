@@ -1,0 +1,61 @@
+# Party of the Decade, Johto & Hoenn: the 10th anniversary gifts of the American
+# Pokemon Center (PKHeX EncountersWC3, trainer id 6808). The player
+# picks one. Never shiny; the trainer's gender is bit 7 of the call after
+# the IVs, inverted.
+label = "Party of Decade Johto+Hoenn"
+
+[card]
+title = "PARTY OF THE DECADE: JOHTO"
+subtitle = "Pick one"
+body = [
+    "TYPHLOSION, ESPEON, UMBREON,",
+    "TYRANITAR, BLAZIKEN or ABSOL from",
+    "JOHTO and HOENN, each at level 70.",
+]
+footer = ["See the deliveryman to choose."]
+icon = "Espeon"
+background = 2
+flag_id = 1050
+
+[card.japanese]
+title = "10しゅうねん ジョウト"
+subtitle = "ひとつ えらんでね"
+body = ["10しゅうねんの ポケモンから", "すきな 1ぴきを どうぞ！"]
+footer = ["はいたついんから うけとってね"]
+
+[pokemon]
+level = 70
+origin = "Ruby"
+language = "English"
+method = "BACD_R_A"
+trainer = { name = "10 ANIV", gender = "S7", id = 6808 }
+
+[[gift]]
+species = "Typhlosion"
+event = "E048"
+moves = ["Quick Attack", "Flame Wheel", "Swift", "Flamethrower"]
+
+[[gift]]
+species = "Espeon"
+event = "E049"
+moves = ["Psybeam", "Psych Up", "Psychic", "Morning Sun"]
+
+[[gift]]
+species = "Umbreon"
+event = "E050"
+moves = ["Feint Attack", "Mean Look", "Screech", "Moonlight"]
+
+[[gift]]
+species = "Tyranitar"
+event = "E054"
+moves = ["Thrash", "Scary Face", "Crunch", "Earthquake"]
+
+[[gift]]
+species = "Blaziken"
+event = "E055"
+moves = ["Blaze Kick", "Slash", "Mirror Move", "Sky Uppercut"]
+
+[[gift]]
+species = "Absol"
+event = "E056"
+moves = ["Double Team", "Slash", "Future Sight", "Perish Song"]

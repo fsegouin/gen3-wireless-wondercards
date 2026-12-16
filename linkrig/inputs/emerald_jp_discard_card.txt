@@ -1,0 +1,28 @@
+# Japanese Emerald: discard the saved WONDER CARD from the Mystery Gift menu;
+# the game clears it and what goes with it and saves. check_layout.py reads
+# what it cleared.
+wait 600
+press A                 # skip the intro
+wait 500
+press START             # title screen
+wait 500
+press DOWN 2            # ふしぎな おくりもの (Mystery Gift)
+press A
+wait 180
+press A                 # ふしぎなカード: the saved card
+wait 120
+shot card
+press A                 # "カードを どうしますか?" よみこむ, おくる, すてる, やめる
+wait 90
+press DOWN 2            # すてる (discard)
+press A
+wait 90
+shot discard            # "カードを すてると できごとも なくなりますが よいですか?"
+press A                 # はい
+wait 420
+shot saved              # "レポートを かきこみました! Aボタンを おしてください"
+press A
+wait 120
+shot discarded          # "ふしぎなカードを すてました"
+press A
+wait 120

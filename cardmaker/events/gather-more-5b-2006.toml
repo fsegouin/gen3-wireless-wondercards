@@ -1,0 +1,71 @@
+# A Japanese Pokemon Center "Gather More Pokemon!" campaign (PKHeX
+# EncounterGift3JPN, BACD_R_A): the player picks one, with the moves the
+# page lists. The trainer is one of the campaign's stores, the trainer's
+# gender bit 7 of the call after the IVs, inverted.
+label = "PCJP Gather More 5 (2 of 2)"
+
+[card]
+title = "GATHER MORE POKéMON 5"
+subtitle = "Pick one (2 of 2)"
+body = [
+    "PLUSLE, MINUN, ROSELIA, ZANGOOSE,",
+    "SEVIPER, LUNATONE, SOLROCK",
+    "or CHIMECHO",
+]
+footer = ["See the deliveryman to choose."]
+icon = "Plusle"
+background = 1
+flag_id = 1152
+
+[card.japanese]
+title = "ポケモンを あつめよう"
+subtitle = "だい5かい 2"
+body = ["ポケモンセンターの", "ポケモンを ひとつ どうぞ！"]
+footer = ["はいたついんで えらんでね"]
+
+[pokemon]
+level = 10
+origin = "Ruby"
+language = "Japanese"
+method = "BACD_R_A"
+trainer = { name = { pick = ["トウキョー", "ヨコハマ", "ナゴヤ", "オーサカ", "フクオカ", "サッポロ"] }, gender = "S7", id = 60321 }
+
+[[gift]]
+species = "Plusle"
+event = "E187"
+moves = ["Growl", "Thunder Wave", "Quick Attack"]
+
+[[gift]]
+species = "Minun"
+event = "E188"
+moves = ["Growl", "Thunder Wave", "Quick Attack"]
+
+[[gift]]
+species = "Roselia"
+event = "E189"
+moves = ["Absorb", "Growth", "Poison Sting"]
+
+[[gift]]
+species = "Zangoose"
+event = "E190"
+moves = ["Scratch", "Leer", "Quick Attack", "Swords Dance"]
+
+[[gift]]
+species = "Seviper"
+event = "E191"
+moves = ["Wrap", "Lick", "Bite"]
+
+[[gift]]
+species = "Lunatone"
+event = "E192"
+moves = ["Tackle", "Harden", "Confusion"]
+
+[[gift]]
+species = "Solrock"
+event = "E193"
+moves = ["Tackle", "Harden", "Confusion"]
+
+[[gift]]
+species = "Chimecho"
+event = "E194"
+moves = ["Wrap", "Growl", "Astonish"]

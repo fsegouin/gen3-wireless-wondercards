@@ -1,0 +1,22 @@
+# Ask for a WONDER CARD over the Wireless Adapter, from a save that holds a
+# different one, and agree to throw the old one away. Ends on the outcome's
+# last message.
+wait 600
+press A                 # skip the intro
+wait 500
+press START             # title screen
+wait 500
+press DOWN 2            # MYSTERY GIFT
+press A
+wait 120
+press A                 # WONDER CARDS: shows the card held
+wait 120
+press A                 # its menu
+wait 60
+press A                 # RECEIVE
+wait 60
+press A                 # WIRELESS COMMUNICATION
+wait 600
+shot prompt             # "Throw away the WONDER CARD and input a new CARD?"
+press A                 # YES
+wait 1800               # the game receives the new card and saves

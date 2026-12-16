@@ -1,0 +1,53 @@
+# The Egg Pokemon Present of 2004 in Japan (PKHeX EncountersWC3,
+# Method_2, fateful, FireRed and LeafGreen): the player picks one. The
+# trainer is the player.
+label = "Egg Pokémon Present 2004"
+games = ["FireRed", "LeafGreen"]
+
+[card]
+title = "EGG POKéMON PRESENT"
+subtitle = "Pick one"
+body = [
+    "An EGG of the 2004 Japanese",
+    "present: ODDISH, MEOWTH,",
+    "POLIWAG or BELLSPROUT, each with",
+    "a special move.",
+]
+footer = ["See the deliveryman to choose."]
+icon = "Egg"
+background = 5
+flag_id = 1129
+
+[card.japanese]
+title = "タマゴ プレゼント"
+subtitle = "ひとつ えらんでね"
+body = ["2004ねんの タマゴを", "ひとつ どうぞ！"]
+footer = ["はいたついんで えらんでね"]
+
+[pokemon]
+method = "Method_2"
+fateful = true
+
+[[gift]]
+species = "Oddish"
+event = "E092"
+egg = true
+moves = ["Absorb", "Leech Seed"]
+
+[[gift]]
+species = "Meowth"
+event = "E093"
+egg = true
+moves = ["Scratch", "Growl", "Petal Dance"]
+
+[[gift]]
+species = "Poliwag"
+event = "E094"
+egg = true
+moves = ["Bubble", "Sweet Kiss"]
+
+[[gift]]
+species = "Bellsprout"
+event = "E095"
+egg = true
+moves = ["Vine Whip", "Teeter Dance"]

@@ -1,0 +1,55 @@
+# A Japanese Pokemon Center "Gather More Pokemon!" campaign (PKHeX
+# EncounterGift3JPN, BACD_R_A): the player picks one, with the moves the
+# page lists. The trainer is one of the campaign's stores, the trainer's
+# gender bit 7 of the call after the IVs, inverted.
+label = "PCJP Gather More 3 (1 of 4)"
+
+[card]
+title = "GATHER MORE POKéMON 3"
+subtitle = "Pick one (1 of 4)"
+body = [
+    "EKANS, PIKACHU, MEOWTH, GROWLITHE",
+    "or BELLSPROUT",
+]
+footer = ["See the deliveryman to choose."]
+icon = "Ekans"
+background = 1
+flag_id = 1146
+
+[card.japanese]
+title = "ポケモンを あつめよう"
+subtitle = "だい3かい 1"
+body = ["ポケモンセンターの", "ポケモンを ひとつ どうぞ！"]
+footer = ["はいたついんで えらんでね"]
+
+[pokemon]
+level = 10
+origin = "Ruby"
+language = "Japanese"
+method = "BACD_R_A"
+trainer = { name = { pick = ["トウキョー", "ヨコハマ", "ナゴヤ", "オーサカ", "フクオカ", "サッポロ"] }, gender = "S7", id = 60114 }
+
+[[gift]]
+species = "Ekans"
+event = "E198"
+moves = ["Wrap", "Leer", "Poison Sting"]
+
+[[gift]]
+species = "Pikachu"
+event = "E199"
+moves = ["Thunder Shock", "Growl", "Tail Whip", "Thunder Wave"]
+
+[[gift]]
+species = "Meowth"
+event = "E200"
+moves = ["Scratch", "Growl", "Bite"]
+
+[[gift]]
+species = "Growlithe"
+event = "E201"
+moves = ["Bite", "Roar", "Ember"]
+
+[[gift]]
+species = "Bellsprout"
+event = "E202"
+moves = ["Vine Whip", "Growth"]

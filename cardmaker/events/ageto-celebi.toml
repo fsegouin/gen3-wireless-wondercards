@@ -1,0 +1,36 @@
+# The Celebi of the Japanese Colosseum bonus disc (PKHeX
+# EncounterGift3Colo): COLOSSEUM's random numbers, never shiny, its
+# Japanese names padded as the GameCube writes them.
+label = "Ageto Celebi (JP)"
+
+[card]
+title = "AGETO CELEBI"
+subtitle = "Bonus disc gift"
+body = [
+    "A Japanese CELEBI from the COLOSSEUM",
+    "bonus disc, at level 10.",
+]
+footer = ["See the deliveryman to collect it."]
+icon = "Celebi"
+background = 3
+flag_id = 1072
+
+[card.japanese]
+title = "アゲト セレビィ"
+subtitle = "ボーナスディスク"
+body = ["アゲトの セレビィを", "プレゼント！"]
+footer = ["はいたついんから うけとってね"]
+
+[[gift]]
+species = "Celebi"
+event = "E224"
+level = 10
+moves = ["Confusion", "Recover", "Heal Bell", "Safeguard"]
+origin = "Ruby"
+language = "Japanese"
+method = "CXD"
+
+[gift.trainer]
+name = "アゲト"
+gender = "female"
+id = 31121

@@ -1,0 +1,51 @@
+# A Pokemon Center New York distribution (PKHeX EncounterGift3NY,
+# BACD_U_AX): the player picks one; the trainer name is one of the
+# machines this distribution used, the trainer id one from 1 to 2999 (the
+# range PKHeX accepts) and the trainer's gender the player's.
+# Machines: PCNYb, PCNYc.
+label = "PCNY EX Dragon 2003"
+languages = ["English", "French", "Italian", "German", "Spanish"]
+
+[card]
+title = "PCNY EX DRAGON"
+subtitle = "Pick one"
+body = [
+    "FLYGON, SALAMENCE, ALTARIA or a",
+    "SEADRA holding a DRAGON SCALE,",
+    "for the card game's EX Dragon.",
+]
+footer = ["See the deliveryman to choose."]
+icon = "Flygon"
+background = 6
+flag_id = 1136
+
+[pokemon]
+origin = "Ruby"
+language = "English"
+method = "BACD_U_AX"
+trainer = { name = { pick = ["PCNYb", "PCNYc"] }, gender = "player", id = [1, 2999] }
+
+[[gift]]
+species = "Flygon"
+event = "E133"
+level = 45
+moves = ["Sand Tomb", "Crunch", "Dragon Breath", "Screech"]
+
+[[gift]]
+species = "Salamence"
+event = "E141"
+level = 50
+moves = ["Protect", "Dragon Breath", "Scary Face", "Fly"]
+
+[[gift]]
+species = "Altaria"
+event = "E142"
+level = 45
+moves = ["Take Down", "Dragon Breath", "Dragon Dance", "Refresh"]
+
+[[gift]]
+species = "Seadra"
+event = "E143"
+level = 32
+moves = ["Smokescreen", "Leer", "Water Gun", "Twister"]
+held_item = "Dragon Scale"

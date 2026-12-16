@@ -1,0 +1,30 @@
+# Japanese Emerald: from blank flash to the first save, in the moving truck.
+# The player is a boy named あかさ (three keys of the naming screen's first
+# column: あ, か, さ).
+wait 600
+press A                 # skip the intro
+wait 300
+press START             # title screen
+wait 300
+press A                 # さいしょから はじめる (new game)
+wait 120
+press A 46              # Birch's speech, おとこのこ (boy), up to the naming screen
+wait 60
+press A                 # あ
+press DOWN
+press A                 # か
+press DOWN
+press A                 # さ
+press START             # cursor to おわる (done)
+press A                 # done
+wait 60
+press A 20              # "あかさくん だね?" はい (yes), closing speech
+wait 900
+press START             # in the truck: start menu
+wait 120
+press DOWN 2            # レポート (save)
+press A
+wait 240
+press A                 # "...ポケモンレポートに かきこみますか?" はい
+wait 600
+shot saved

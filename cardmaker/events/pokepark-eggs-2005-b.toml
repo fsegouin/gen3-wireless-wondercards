@@ -1,0 +1,71 @@
+# The PokéPark Eggs of 2005, as the Wonder Card gave them (PKHeX
+# EncountersWC3: Method_2, fateful, the trainer the player; the DS Download
+# Play copies, BACD_R with trainer ポケパーク, are another encounter). The
+# event picked one of fifteen; the player picks one of these.
+label = "PokéPark Eggs 2005 (2 of 2)"
+
+[card]
+title = "POKéPARK EGGS 2005"
+subtitle = "Pick one (2 of 2)"
+body = [
+    "An EGG of the 2005 POKéPARK:",
+    "PLUSLE, MINUN, SPOINK,",
+    "SPINDA, CACNEA, CORPHISH or",
+    "WYNAUT.",
+]
+footer = ["See the deliveryman to choose."]
+icon = "Egg"
+background = 5
+flag_id = 1131
+
+[card.japanese]
+title = "ポケパークの タマゴ"
+subtitle = "その2"
+body = ["2005ねんの タマゴを", "ひとつ どうぞ！"]
+footer = ["はいたついんで えらんでね"]
+
+[pokemon]
+method = "Method_2"
+fateful = true
+
+[[gift]]
+species = "Plusle"
+event = "E110"
+egg = true
+moves = ["Growl", "Thunder Wave", "Water Sport"]
+
+[[gift]]
+species = "Minun"
+event = "E111"
+egg = true
+moves = ["Growl", "Thunder Wave", "Mud Sport"]
+
+[[gift]]
+species = "Spoink"
+event = "E112"
+egg = true
+moves = ["Splash", "Uproar"]
+
+[[gift]]
+species = "Spinda"
+event = "E113"
+egg = true
+moves = ["Tackle", "Uproar", "Sing"]
+
+[[gift]]
+species = "Cacnea"
+event = "E114"
+egg = true
+moves = ["Poison Sting", "Leer", "Absorb", "Encore"]
+
+[[gift]]
+species = "Corphish"
+event = "E115"
+egg = true
+moves = ["Bubble", "Water Sport"]
+
+[[gift]]
+species = "Wynaut"
+event = "E116"
+egg = true
+moves = ["Splash", "Charm", "Encore", "Tickle"]

@@ -1,0 +1,410 @@
+diff --git a/asm/macros/mg.inc b/asm/macros/mg.inc
+index 50e585f..5804073 100644
+--- a/asm/macros/mg.inc
++++ b/asm/macros/mg.inc
+@@ -58,6 +58,8 @@
+ 	.set SVR_FIND_NEWS, 30          @ finds the current WONDER NEWS for the game
+ 	.set SVR_COPY_FOUND_NEWS, 31    @ copies it to send
+ 	.set SVR_NOP, 32
++	@ This sender's own
++	.set SVR_SELECT_CARD, 33        @ loads the selected event's card for the game, 0 if none
+ 
+ @ Client commands (the ones used here)
+ 	.set CLI_RETURN, 1
+diff --git a/data/rodata.s b/data/rodata.s
+index 50601ce..37bde3f 100644
+--- a/data/rodata.s
++++ b/data/rodata.s
+@@ -30,7 +30,7 @@ sSaveBlockSizes:
+ 
+ 	.global sExpiryDate
+ sExpiryDate:
+-	.byte 0x00, 0x01, 0x01, 0x00
++	.byte 0xFF, 0xFF, 0xFF, 0xFF  @ never: the sender does not expire
+ 
+ 	.global sSaveMagic
+ sSaveMagic:
+@@ -300,7 +300,7 @@ sText_NoBattleRecord:
+ 	.global sMainCallbacks
+ sMainCallbacks:
+ 	.4byte MainState_None
+-	.4byte TitleScreen_Main
++	.4byte KioskMain
+ 	.4byte SlotTasks_Main
+ 	.4byte SetupMenu_Main
+ 
+@@ -570,14 +570,14 @@ sCardServerName:
+ 
+ 	.global sCardServerScript
+ sCardServerScript:
+-	server_cmd SVR_COPY_CARD, 0, sWonderCard
+-	server_cmd SVR_SET_RAM_SCRIPT, 0x400, sAuroraTicketScript
+ 	server_cmd SVR_LOAD_CLIENT_SCRIPT, 0x20, sClientScript_SendGameData
+ 	server_cmd SVR_SEND
+ 	server_cmd SVR_RECV, MG_LINKID_GAME_DATA
+ 	server_cmd SVR_COPY_GAME_DATA
+ 	server_cmd SVR_CHECK_GAME_DATA
+ 	server_cmd SVR_GOTO_IF_EQ, 0, sServerScript_InvalidGameData
++	server_cmd SVR_SELECT_CARD  @ 0: the selected event has no card for this game
++	server_cmd SVR_GOTO_IF_EQ, 0, sServerScript_InvalidGameData
+ 	server_cmd SVR_CHECK_EXISTING_CARD  @ 0: no card, 1: this card, 2: another card
+ 	server_cmd SVR_GOTO_IF_EQ, 2, sServerScript_AskToss
+ 	server_cmd SVR_GOTO_IF_EQ, 0, sServerScript_SendCard
+@@ -615,8 +615,9 @@ sClientScript_NoNews:
+ 
+ sClientScript_HasCard:
+ 	client_cmd CLI_SEND_READY_END
+-	client_cmd CLI_RETURN
++	client_cmd CLI_RETURN, 5  @ "You already had that WONDER CARD."
+ 
++	.global sClientScript_ReceiveCard
+ sClientScript_ReceiveCard:
+ 	client_cmd CLI_RECV, MG_LINKID_CARD
+ 	client_cmd CLI_SAVE_CARD
+@@ -625,6 +626,15 @@ sClientScript_ReceiveCard:
+ 	client_cmd CLI_SEND_READY_END
+ 	client_cmd CLI_RETURN, 2
+ 
++@ For a card without a RAM script: the game drops the one it receives.
++	.global sClientScript_ReceiveCardOnly
++sClientScript_ReceiveCardOnly:
++	client_cmd CLI_RECV, MG_LINKID_CARD
++	client_cmd CLI_SAVE_CARD
++	client_cmd CLI_RECV, MG_LINKID_RAM_SCRIPT
++	client_cmd CLI_SEND_READY_END
++	client_cmd CLI_RETURN, 2
++
+ sClientScript_ReceiveNews:
+ 	client_cmd CLI_RECV, MG_LINKID_NEWS
+ 	client_cmd CLI_SAVE_NEWS
+@@ -686,9 +696,8 @@ sServerScript_Unused_Return9:
+ 	server_cmd SVR_RETURN, 9
+ 
+ sServerScript_TossDeclined:
+-	server_cmd SVR_LOAD_CLIENT_SCRIPT, 0x20, sClientScript_ShowMessage
+-	server_cmd SVR_SEND
+-	server_cmd SVR_LOAD_MSG, 0x16, sText_CardCancelled
++	@ The game prints its own "communication canceled" message, in its language.
++	server_cmd SVR_LOAD_CLIENT_SCRIPT, 0x10, sClientScript_Unused_Return9
+ 	server_cmd SVR_SEND
+ 	server_cmd SVR_RECV, MG_LINKID_READY_END
+ 	server_cmd SVR_RETURN, 9
+@@ -713,7 +722,7 @@ sServerScript_SendNews:
+ 	server_cmd SVR_RETURN, 3
+ 
+ sServerScript_SendCard:
+-	server_cmd SVR_LOAD_CLIENT_SCRIPT, 0x30, sClientScript_ReceiveCard
++	server_cmd SVR_LOAD_CLIENT_SCRIPT  @ the one SVR_SELECT_CARD chose
+ 	server_cmd SVR_SEND
+ 	server_cmd SVR_LOAD_CARD
+ 	server_cmd SVR_SEND
+diff --git a/include/mg.h b/include/mg.h
+index 934b00a..086d838 100644
+--- a/include/mg.h
++++ b/include/mg.h
+@@ -2,6 +2,7 @@
+ #define GUARD_MG_H
+ 
+ #include "content.h"
++#include "wondercards.h"
+ 
+ // Server script commands (MysteryGiftServer_Run), as pokeemerald's. The data's
+ // scripts use the same values (asm/macros/mg.inc).
+@@ -36,6 +37,8 @@
+ #define SVR_FIND_NEWS             30
+ #define SVR_COPY_FOUND_NEWS       31
+ #define SVR_NOP                   32
++// This sender's own
++#define SVR_SELECT_CARD           33
+ 
+ // What a link transfer carries
+ #define MG_LINKID_CLIENT_SCRIPT   0x10
+@@ -115,6 +118,12 @@ struct MysteryGiftLink
+     const void *sendBuffer;
+ };
+ 
++struct MysteryGiftClientCmd
++{
++    u32 instr;
++    u32 parameter;
++};
++
+ struct MysteryGiftServerCmd
+ {
+     u32 instr;
+@@ -190,11 +199,11 @@ struct MgLinkGameData
+     /*0x1E*/ u16 filler1E;
+     /*0x20*/ struct WonderCardMetadata cardMetadata;
+     /*0x44*/ u8 maxStamps;
+-    /*0x45*/ u8 playerName[8];
+-    /*0x4D*/ u8 playerTrainerId[4];
+-    /*0x52*/ u16 easyChatProfile[6];
+-    /*0x5E*/ u8 romHeaderGameCode[4];
+-    /*0x62*/ u8 romHeaderSoftwareVersion;
++    /*0x45*/ u8 playerName[7];
++    /*0x4C*/ u8 playerTrainerId[4];
++    /*0x50*/ u16 easyChatProfile[6];
++    /*0x5C*/ u8 romHeaderGameCode[4];
++    /*0x60*/ u8 romHeaderSoftwareVersion;
+ };
+ 
+ struct MgEntry
+@@ -231,10 +240,12 @@ struct MgWork
+     /*0x0B10*/ const struct MysteryGiftServerCmd *script;
+     /*0x0B14*/ u16 entryIndex;
+     /*0x0B18*/ struct MysteryGiftServer server;
+-    /*0x12CC*/ u8 filler_12CC[8];
++    /*0x12CC*/ u32 cardSize;         // the selected card's length, which SVR_LOAD_CARD sends
++    /*0x12D0*/ u8 filler_12D0[4];
+     /*0x12D4*/ u16 numEntries;
+     /*0x12D8*/ struct MgEntry *entries;
+-    /*0x12DC*/ struct MgEntry entryBuffer[1];
++    /*0x12DC*/ u8 ramScript[WONDERCARD_SCRIPT_MAX_SIZE]; // the selected card's, zero-padded
++    /*0x16C0*/ struct MgEntry entryBuffer[1];
+ };
+ 
+ extern struct MgWork *gMgWork;
+@@ -242,6 +253,8 @@ extern const struct MgScriptInfo sMgScripts[];
+ extern const struct MgHeader sMgServerInfoHeader;
+ extern const u16 sCrcTable[256];
+ extern const u8 sNoContentHeader[8];
++extern const struct MysteryGiftClientCmd sClientScript_ReceiveCard[6];
++extern const struct MysteryGiftClientCmd sClientScript_ReceiveCardOnly[5];
+ 
+ void StartMgServer(const u8 *gameName, const u8 *userName, struct ContentSlot *slots, u8 type);
+ void SetMgState(void (*func)(void));
+@@ -277,5 +290,6 @@ u16 MysteryGift_GetCardStat(const u8 *data, u32 stat);
+ s8 MysteryGift_DoesQuestionnaireMatch(const u8 *data, const u16 *words);
+ u32 MysteryGiftServer_Compare(const void *a, const void *b);
+ s8 MysteryGift_FindEntry(const u8 *data);
++bool32 MysteryGift_SelectCard(struct MysteryGiftServer *svr);
+ 
+ #endif // GUARD_MG_H
+diff --git a/include/rfu.h b/include/rfu.h
+index 2ce803c..516523b 100644
+--- a/include/rfu.h
++++ b/include/rfu.h
+@@ -15,7 +15,6 @@
+ #define RFU_STATUS_SENDING      (1 << 14)
+ #define RFU_STATUS_RECV_READY   (1 << 15)
+ 
+-#define RFU_SERIAL_NO      0x7F7D // this cartridge's serial number
+ #define RFU_UNI_PACKET_SIZE 14
+ #define RFU_UNI_FRAME_SIZE  70
+ #define RFU_NI_FAIL_LIMIT   600
+diff --git a/objs.mk b/objs.mk
+index 2eb70f5..dbf0896 100644
+--- a/objs.mk
++++ b/objs.mk
+@@ -15,11 +15,15 @@ OBJS := \
+ 	src/ctrl.o \
+ 	src/librfu_stwi.o \
+ 	src/librfu_intr.o \
+-	data/event_script.o \
+ 	data/rodata.o \
+ 	data/graphics.o \
+ 	src/librfu_rfu.o \
+ 	src/librfu_sio32id.o \
+ 	src/siirtc.o \
+ 	src/agb_flash.o \
+-	asm/libagbsyscall.o
++	asm/libagbsyscall.o \
++	src/event_select.o \
++	src/kiosk.o \
++	src/kiosk_screen.o \
++	data/kiosk_graphics.o \
++	data/wondercards.o
+diff --git a/src/main.c b/src/main.c
+index 5e288b6..f5f19e7 100644
+--- a/src/main.c
++++ b/src/main.c
+@@ -31,7 +31,7 @@ void ShowExpiredScreen(void);
+ bool8 InitRfu(void);
+ bool8 IsDebugScreenActive(void);
+ void ReadKeys(void);
+-void UpdateDistributionScreen(void);
++void ScreenVBlank(void);
+ void FadeInScreen(void (*func)(void), int a, void *b);
+ void rfu_LMAN_syncVBlank(void);
+ 
+@@ -64,7 +64,7 @@ void VBlankIntr(void)
+     }
+     else
+     {
+-        UpdateDistributionScreen();
++        ScreenVBlank();
+     }
+     rfu_LMAN_syncVBlank();
+     gVBlankDone = 1;
+@@ -135,7 +135,6 @@ void InitMain(void)
+     REG_IME = 1;
+     srand(REG_TM0CNT_L);
+     gPrevMainState = 0;
+-    FadeInScreen(WaitForVBlank, 2, gIntrTable + 6);
+ }
+ 
+ void UpdateMainState(void)
+diff --git a/src/mg.c b/src/mg.c
+index 2cfc364..15f7833 100644
+--- a/src/mg.c
++++ b/src/mg.c
+@@ -4,6 +4,7 @@
+ #include "link.h"
+ #include "misc.h"
+ #include "mg.h"
++#include "event_select.h"
+ 
+ #define MG_ASSERT(cond)           \
+     if (!(cond))                  \
+@@ -473,7 +474,7 @@ void MgInitServerInfo(u8 *data)
+     memcpy(body->userName, sRfuUserName, sizeof(body->userName));
+     body->unk13 = 1;
+     body->unk14 = 0;
+-    body->unk1A = 2;
++    body->unk1A = gSenderLanguage;
+     body->unk0 = 0x4004;
+     body->unk2 = 0x8000;
+     body->unk10 = 0;
+@@ -792,7 +793,8 @@ void MysteryGiftServer_Run(struct MysteryGiftServer *svr)
+             ptr = cmd->ptr;
+         else
+             ptr = svr->card;
+-        MysteryGiftLink_InitSend(link, MG_LINKID_CARD, ptr, sizeof(svr->card));
++        // The selected card goes with its own length: the Japanese games' is shorter.
++        MysteryGiftLink_InitSend(link, MG_LINKID_CARD, ptr, cmd->ptr != NULL ? sizeof(svr->card) : gMgWork->cardSize);
+         break;
+     case SVR_LOAD_NEWS:
+         MG_ASSERT(cmd->parameter == 0);
+@@ -864,6 +866,11 @@ void MysteryGiftServer_Run(struct MysteryGiftServer *svr)
+     case SVR_NOP:
+         MysteryGiftServer_Unused(svr);
+         break;
++    case SVR_SELECT_CARD:
++        MG_ASSERT(cmd->parameter == 0);
++        MG_ASSERT(cmd->ptr == NULL);
++        svr->param = MysteryGift_SelectCard(svr);
++        break;
+     default:
+         MG_ASSERT(FALSE);
+     }
+@@ -877,11 +884,15 @@ s8 MysteryGift_ValidateLinkGameData(const u8 *data)
+ {
+     const struct MgLinkGameData *gameData = (const struct MgLinkGameData *)data;
+ 
+-    if (gameData->validationVar == 0x101
+-     && (gameData->validationGameVersion & 0xF)
+-     && (gameData->validationFlag1 & 1)
+-     && (gameData->validationFlag2 & 1)
+-     && (gameData->validationFlag3 & 1))
++    if (gameData->validationVar != 0x101
++     || !(gameData->validationFlag1 & 1)
++     || !(gameData->validationFlag2 & 1))
++        return FALSE;
++    // FireRed and LeafGreen ask for a card with 1 and their version code
++    if ((gameData->validationFlag3 & 1) && (gameData->validationGameVersion & 0xF))
++        return TRUE;
++    // Emerald with 4 and 0x200, and accepts 0x100 or 0x80 in place of 0x200
++    if ((gameData->validationFlag3 & 4) && (gameData->validationGameVersion & 0x380))
+         return TRUE;
+     return FALSE;
+ }
+@@ -1009,3 +1020,38 @@ s8 MysteryGift_FindEntry(const u8 *data)
+     }
+     return FALSE;
+ }
++
++// Loads the selected event's WONDER CARD and RAM script for the game whose
++// data has arrived, and the client script that receives them. FALSE if the
++// event has no card for that game.
++bool32 MysteryGift_SelectCard(struct MysteryGiftServer *svr)
++{
++    const struct MgLinkGameData *gameData = (const struct MgLinkGameData *)svr->linkGameData;
++    const struct WonderCardVariant *variant;
++
++    variant = FindWonderCard(gSelectedEvent, gameData->romHeaderGameCode, gameData->romHeaderSoftwareVersion);
++    if (variant == NULL)
++        return FALSE;
++    memset(svr->card, 0, sizeof(svr->card));
++    memcpy(svr->card, gWonderCardData + variant->cardOffset, variant->cardLength);
++    gMgWork->cardSize = variant->cardLength;
++    // The game saves the whole of the script area it receives into, which
++    // still holds what it received before, so the script goes zero-padded.
++    memset(gMgWork->ramScript, 0, sizeof(gMgWork->ramScript));
++    memcpy(gMgWork->ramScript, gWonderCardData + variant->scriptOffset, variant->scriptLength);
++    svr->ramScript = gMgWork->ramScript;
++    svr->ramScriptSize = sizeof(gMgWork->ramScript);
++    // A card without a RAM script must leave the game without one, so the
++    // game receives the zeros sent in its place and drops them.
++    if (variant->scriptLength != 0)
++    {
++        svr->clientScript = sClientScript_ReceiveCard;
++        svr->clientScriptSize = sizeof(sClientScript_ReceiveCard);
++    }
++    else
++    {
++        svr->clientScript = sClientScript_ReceiveCardOnly;
++        svr->clientScriptSize = sizeof(sClientScript_ReceiveCardOnly);
++    }
++    return TRUE;
++}
+diff --git a/src/misc.c b/src/misc.c
+index 9f36835..2185c0d 100644
+--- a/src/misc.c
++++ b/src/misc.c
+@@ -5,6 +5,7 @@
+ #include "link.h"
+ #include "misc.h"
+ #include "mg.h"
++#include "event_select.h"
+ 
+ void TitleScreen_Main(void)
+ {
+@@ -212,7 +213,7 @@ void SetRfuGameData(bool8 full)
+     int isFull = value;
+ 
+     memset(&data, 0, sizeof(data));
+-    data.language = 2;
++    data.language = gSenderLanguage;
+     data.unknown = TRUE;
+     data.version = 4;
+     data.playerGender = 1;
+diff --git a/src/rfu.c b/src/rfu.c
+index d71de54..4a573f8 100644
+--- a/src/rfu.c
++++ b/src/rfu.c
+@@ -3,6 +3,7 @@
+ #include "rfu.h"
+ #include "link.h"
+ #include "misc.h"
++#include "event_select.h"
+ 
+ extern IntrFunc gIntrTable[];
+ 
+@@ -53,6 +54,9 @@ void RfuMain(void)
+ {
+     while (gRfuBusy == 1)
+         ;
++    // The sender shows the adapter as lost rather than restarting.
++    if (gRfuFatalError)
++        return;
+     RfuCheckReset();
+     if (RfuUpdatePause())
+         return;
+@@ -131,7 +135,7 @@ void InitRfuParams(void)
+     sRfuInitParam.MC_TimerCount = 32;
+     sRfuInitParam.availSlot_flag = 0;
+     sRfuInitParam.mboot_flag = 0;
+-    sRfuInitParam.serialNo = RFU_SERIAL_NO;
++    sRfuInitParam.serialNo = SenderSerialNo();
+     sRfuInitParam.gameName = gRfuGameName;
+     sRfuInitParam.userName = gRfuUserName;
+     sRfuInitParam.fastSearchParent_flag = 0;
+@@ -443,7 +447,7 @@ void RfuUpdateGameData(void)
+         SetRfuGameData(allConnected);
+         while (gRfuBusy == 1)
+             ;
+-        rfu_REQ_configGameData(0, RFU_SERIAL_NO, gRfuGameName, gRfuUserName);
++        rfu_REQ_configGameData(0, SenderSerialNo(), gRfuGameName, gRfuUserName);
+         sRfuGameDataTimer = 0;
+         gRfuPrevState = gRfuState;
+         gRfuState = RFU_STATE_PAUSE;

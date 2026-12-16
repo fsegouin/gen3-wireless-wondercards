@@ -1,0 +1,5 @@
+# The sender: keep its menu on the international games and send the first
+# event listed. Each press takes 60 frames.
+wait 120
+press A                 # start sending
+shot sending

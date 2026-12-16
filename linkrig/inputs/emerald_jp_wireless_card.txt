@@ -1,0 +1,34 @@
+# Japanese Emerald: ask for a WONDER CARD over the Wireless Adapter and record
+# the outcome. Starts from a save with Mystery Gift enabled and no card. The
+# game lists ふしぎな おくりもの only when it finds the adapter at power on.
+wait 600
+press A                 # skip the intro
+wait 500
+press START             # title screen
+wait 500
+shot main_menu
+press DOWN 2            # ふしぎな おくりもの (Mystery Gift)
+press A
+wait 180
+shot gift_menu
+press A                 # ふしぎなカード (WONDER CARDS)
+wait 90
+shot no_card            # "ふしぎなカードを もっていないので あたらしく カードを よみこみます"
+press A
+wait 90
+shot source_menu        # "どちらから ふしぎなカードを よみこみ ますか?"
+press A                 # ジョイスポット (the wireless spot)
+wait 120
+shot searching          # "ジョイスポットを さがしています しばらく おまちください"
+wait 360
+shot connecting         # "ジョイスポットからの へんじを まっています", then "つうしん しています..."
+wait 1200
+shot saving             # "レポートを かいています" (saving), or already saved
+wait 600
+shot result             # "レポートを かきこみました! Aボタンを おしてください"
+press A
+wait 120
+shot card               # the card received
+press B                 # leave it
+wait 120
+shot after_result

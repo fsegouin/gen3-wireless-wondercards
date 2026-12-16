@@ -1,0 +1,51 @@
+# A Pokemon Center New York distribution (PKHeX EncounterGift3NY,
+# BACD_U_AX): the player picks one; the trainer name is one of the
+# machines this distribution used, the trainer id one from 1 to 2999 (the
+# range PKHeX accepts) and the trainer's gender the player's.
+# Machines: PCNYd.
+label = "PCNY Ancient & Aliens 2004"
+languages = ["English", "French", "Italian", "German", "Spanish"]
+
+[card]
+title = "PCNY ANCIENT & ALIENS"
+subtitle = "Pick one"
+body = [
+    "ARMALDO, SABLEYE, MAWILE or",
+    "CRADILY from the POKéMON CENTER",
+    "NEW YORK.",
+]
+footer = ["See the deliveryman to choose."]
+icon = "Armaldo"
+background = 7
+flag_id = 1142
+
+[pokemon]
+origin = "Ruby"
+language = "English"
+method = "BACD_U_AX"
+trainer = { name = { pick = ["PCNYd"] }, gender = "player", id = [1, 2999] }
+
+[[gift]]
+species = "Armaldo"
+event = "E121"
+level = 40
+moves = ["Water Gun", "Metal Claw", "Protect", "Ancient Power"]
+
+[[gift]]
+species = "Sableye"
+event = "E122"
+level = 18
+moves = ["Foresight", "Night Shade", "Astonish", "Fury Swipes"]
+held_item = { pick = ["BrightPowder", "none"], weights = [1, 4] }
+
+[[gift]]
+species = "Mawile"
+event = "E123"
+level = 18
+moves = ["Astonish", "Fake Tears", "Bite", "Sweet Scent"]
+
+[[gift]]
+species = "Cradily"
+event = "E124"
+level = 40
+moves = ["Acid", "Ingrain", "Confuse Ray", "Amnesia"]

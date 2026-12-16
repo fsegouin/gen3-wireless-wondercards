@@ -1,0 +1,35 @@
+# The shiny Zigzagoon the Ruby and Sapphire Berry Program Update gave away
+# in American game shops from 2004 (PKHeX EncountersWC3: Berry Fix). Its
+# trainer is RUBY (female) or SAPHIRE (male), from the same random call.
+label = "Berry Fix Zigzagoon (EN)"
+languages = ["English", "French", "Italian", "German", "Spanish"]
+
+[card]
+title = "Berry Fix ZIGZAGOON"
+subtitle = "Always shiny"
+body = [
+    "The shiny ZIGZAGOON of the Berry",
+    "Program Update, from RUBY or SAPHIRE,",
+    "holding a LIECHI BERRY.",
+    "Collect it from the deliveryman.",
+]
+footer = ["Pokémon Center 2F"]
+icon = "Zigzagoon"
+background = 3
+flag_id = 1101
+
+[[gift]]
+species = "Zigzagoon"
+event = "E025"
+level = 5
+moves = ["Tackle", "Growl", "Tail Whip"]
+origin = "Sapphire"
+language = "English"
+method = "BACD_RBCD"
+held_item = "Liechi Berry"
+shiny = "always"
+
+[gift.trainer]
+name = { by = "D3", values = ["SAPHIRE", "RUBY"] }
+gender = "D3"
+id = 30317

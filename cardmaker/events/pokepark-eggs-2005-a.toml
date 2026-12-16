@@ -1,0 +1,77 @@
+# The PokéPark Eggs of 2005, as the Wonder Card gave them (PKHeX
+# EncountersWC3: Method_2, fateful, the trainer the player; the DS Download
+# Play copies, BACD_R with trainer ポケパーク, are another encounter). The
+# event picked one of fifteen; the player picks one of these.
+label = "PokéPark Eggs 2005 (1 of 2)"
+
+[card]
+title = "POKéPARK EGGS 2005"
+subtitle = "Pick one (1 of 2)"
+body = [
+    "An EGG of the 2005 POKéPARK:",
+    "PSYDUCK, PICHU, IGGLYBUFF,",
+    "CORSOLA, TAILLOW, SURSKIT,",
+    "WHISMUR or SKITTY.",
+]
+footer = ["See the deliveryman to choose."]
+icon = "Egg"
+background = 5
+flag_id = 1130
+
+[card.japanese]
+title = "ポケパークの タマゴ"
+subtitle = "その1"
+body = ["2005ねんの タマゴを", "ひとつ どうぞ！"]
+footer = ["はいたついんで えらんでね"]
+
+[pokemon]
+method = "Method_2"
+fateful = true
+
+[[gift]]
+species = "Psyduck"
+event = "E102"
+egg = true
+moves = ["Water Sport", "Scratch", "Tail Whip", "Mud Sport"]
+
+[[gift]]
+species = "Pichu"
+event = "E103"
+egg = true
+moves = ["Thunder Shock", "Charm", "Follow Me"]
+
+[[gift]]
+species = "Igglybuff"
+event = "E104"
+egg = true
+moves = ["Sing", "Charm", "Defense Curl", "Tickle"]
+
+[[gift]]
+species = "Corsola"
+event = "E105"
+egg = true
+moves = ["Tackle", "Mud Sport"]
+
+[[gift]]
+species = "Taillow"
+event = "E106"
+egg = true
+moves = ["Peck", "Growl", "Focus Energy", "Feather Dance"]
+
+[[gift]]
+species = "Surskit"
+event = "E107"
+egg = true
+moves = ["Bubble", "Mud Sport"]
+
+[[gift]]
+species = "Whismur"
+event = "E108"
+egg = true
+moves = ["Pound", "Uproar", "Teeter Dance"]
+
+[[gift]]
+species = "Skitty"
+event = "E109"
+egg = true
+moves = ["Growl", "Tackle", "Tail Whip", "Rollout"]

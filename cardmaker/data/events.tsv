@@ -1,0 +1,237 @@
+event	campaign	species	level	egg	trainer	trainer_gender	trainer_id	secret_id	language	origin	moves	item	ball	met_level	met_location	ribbon	fateful	shiny	method	seed	pid	ivs	stats
+E001	MYSTRY Mew	Mew	10	no	MYSTRY	D3	6930	0	English	Ruby	Pound; Transform		Poké Ball	10	255		yes	never	BACD_M				
+E002	WISHMKR Jirachi	Jirachi	5	no	WISHMKR	male	20043	0	English	Ruby	Wish; Confusion; Rest	D3: Salac Berry|Ganlon Berry	Poké Ball	5	255		no	random	BACD_R				
+E003	Pokemon Channel Jirachi	Jirachi	5	no	CHANNEL	Channel	40122	any	non-Japanese	Ruby|Sapphire	Wish; Confusion; Rest	Channel: Ganlon Berry|Salac Berry	Poké Ball	0	255		no	random	Channel				
+E004	Berry Program Update Zigzagoon	Zigzagoon	5	no	サファイア|ルビー	D3	21121	0	Japanese	Sapphire	Tackle; Growl; Tail Whip	Liechi Berry	Poké Ball	5	255		no	always	BACD_RBCD				
+E005	Wishing Star Jirachi (Negai Boshi)	Jirachi	5	no	ネガイボシ	male	30719	0	Japanese	Ruby	Wish; Confusion; Rest	Salac Berry|Ganlon Berry	Poké Ball	5	255		no	never	BACD_TA				
+E006	2004 Tanabata Jirachi	Jirachi	5	no	タナバタ	female	40707	0	Japanese	Ruby	Wish; Confusion; Rest	Petaya Berry|Apicot Berry	Poké Ball	5	255		no	never	BACD_R_A				
+E007	All Nippon Airways Pikachu	Pikachu	10	no	ＡＮＡ	male	41205	0	Japanese	Ruby	Fly; Thunder Shock; Tail Whip; Thunder Wave	Light Ball	Poké Ball	10	255		no	never	BACD_R_A				
+E008	PokéPark Meowth	Meowth	5	no	ポケパーク	male	50318	0	Japanese	Ruby	Scratch; Growl	Glitter Mail	Poké Ball	5	255		no	never	BACD_R_A				
+E009	Yokohama Pikachu	Pikachu	10	no	ヨコハマ	male	50319	0	Japanese	Ruby	Thunder Shock; Growl; Thunder Wave; Surf	Light Ball	Poké Ball	10	255		no	never	BACD_R_A				
+E010	Hadō Mew	Mew	10	no	ハドウ	D3	50716	0	Japanese	Ruby	Pound; Transform		Poké Ball	10	255		yes	never	BACD_R_A				
+E011	GW Pikachu	Pikachu	10	no	ＧＷ	S3	50425	0	Japanese	Ruby	Growl; Tail Whip; Thunder Wave; Fly		Poké Ball	10	255		no	never	BACD_R_A				
+E012	Sapporo Pikachu	Pikachu	10	no	サッポロ	male	50701	0	Japanese	Ruby	Growl; Tail Whip; Thunder Wave; Fly	Light Ball	Poké Ball	10	255		no	never	BACD_R_A				
+E013	Pokémon Festa 2005 Pokémon	Jirachi	5	no	タナバタ	female	50707	0	Japanese	Ruby	Wish; Confusion; Rest	Petaya Berry|Apicot Berry	Poké Ball	5	255		no	never	BACD_R_A				
+E014	Rocks America / Pokemon Festa Metang	Metang	30	no	ROCKS|フェスタ	male	2005	0	English|Japanese	Ruby	Take Down; Confusion; Metal Claw; Refresh		Poké Ball	30	255	National	no	never	BACD_R_A				
+E015	Pokémon Festa 2005 Pokémon	Wobbuffet	5	no	サンデー	S3	50701	0	Japanese	Ruby	Counter; Mirror Coat; Safeguard; Destiny Bond	Fab Mail	Poké Ball	5	255		no	never	BACD_R_A				
+E016	Hadō legendary giants	Regirock	40	no	ハドウ	SG15	50901	0	Japanese	Ruby	Curse; Superpower; Ancient Power; Hyper Beam		Poké Ball	40	255		no	never	BACD_R_A				
+E017	Hadō legendary giants	Regice	40	no	ハドウ	SG15	50901	0	Japanese	Ruby	Curse; Superpower; Ancient Power; Hyper Beam		Poké Ball	40	255		no	never	BACD_R_A				
+E018	Hadō legendary giants	Registeel	40	no	ハドウ	SG15	50901	0	Japanese	Ruby	Curse; Superpower; Ancient Power; Hyper Beam		Poké Ball	40	255		no	never	BACD_R_A				
+E019	PokéPark Mew	Mew	30	no	ポケパーク	D3	60510	0	Japanese	Ruby	Pound; Transform; Mega Punch; Metronome		Poké Ball	30	255		yes	never	BACD_R_A				
+E020	PokéPark Celebi	Celebi	30	no	ポケパーク	S7	60623	0	Japanese	Ruby	Heal Bell; Safeguard; Ancient Power; Future Sight		Poké Ball	30	255		no	never	BACD_R_A				
+E021	2006 Tanabata Jirachi	Jirachi	5	no	タナバタ	S7	60707	0	Japanese	Ruby	Wish; Confusion; Rest	Salac Berry|Ganlon Berry	Poké Ball	5	255		no	never	BACD_R_A				
+E022	Mitsurin Celebi	Celebi	10	no	ミツリン	S7	60720	0	Japanese	Ruby	Leech Seed; Recover; Heal Bell; Safeguard		Poké Ball	10	255		no	never	BACD_R_A				
+E023	PokéPark Jirachi	Jirachi	30	no	ポケパーク	D3	60731	0	Japanese	Ruby	Wish; Psychic; Helping Hand; Rest		Poké Ball	30	255		no	never	BACD_R_A				
+E024	PokéPark Jirachi	Jirachi	30	no	ポケパーク	D3	60830	0	Japanese	Ruby	Wish; Psychic; Helping Hand; Rest		Poké Ball	30	255		no	never	BACD_R_A				
+E025	Berry Program Update Zigzagoon	Zigzagoon	5	no	RUBY|SAPHIRE	D3	30317	0	English	Sapphire	Tackle; Growl; Tail Whip	Liechi Berry	Poké Ball	5	255		no	always	BACD_RBCD				
+E026	Top 10 Distribution Pokemon (10th Anniversary, Europe)	Charizard	70	no	10ANIV|10ANNI|10ANNIV|10JAHRE	S7	6227	0	receiving	Ruby	Wing Attack; Slash; Dragon Rage; Fire Spin		Poké Ball	70	255		no	never	BACD_R_A				
+E027	Top 10 Distribution Pokemon (10th Anniversary, Europe)	Pikachu	70	no	10ANIV|10ANNI|10ANNIV|10JAHRE	S7	6227	0	receiving	Ruby	Thunderbolt; Agility; Thunder; Light Screen	Light Ball	Poké Ball	70	255		no	never	BACD_R_A				
+E028	Top 10 Distribution Pokemon (10th Anniversary, Europe)	Articuno	70	no	10ANIV|10ANNI|10ANNIV|10JAHRE	S7	6227	0	receiving	Ruby	Agility; Mind Reader; Ice Beam; Reflect		Poké Ball	70	255		no	never	BACD_R_A				
+E029	Top 10 Distribution Pokemon (10th Anniversary, Europe)	Raikou	70	no	10ANIV|10ANNI|10ANNIV|10JAHRE	S7	6227	0	receiving	Ruby	Quick Attack; Spark; Reflect; Crunch		Poké Ball	70	255		no	never	BACD_R_A				
+E030	Top 10 Distribution Pokemon (10th Anniversary, Europe)	Entei	70	no	10ANIV|10ANNI|10ANNIV|10JAHRE	S7	6227	0	receiving	Ruby	Fire Spin; Stomp; Flamethrower; Swagger		Poké Ball	70	255		no	never	BACD_R_A				
+E031	Top 10 Distribution Pokemon (10th Anniversary, Europe)	Suicune	70	no	10ANIV|10ANNI|10ANNIV|10JAHRE	S7	6227	0	receiving	Ruby	Gust; Aurora Beam; Mist; Mirror Coat		Poké Ball	70	255		no	never	BACD_R_A				
+E032	Top 10 Distribution Pokemon (10th Anniversary, Europe)	Lugia	70	no	10ANIV|10ANNI|10ANNIV|10JAHRE	S7	6227	0	receiving	Ruby	Recover; Hydro Pump; Rain Dance; Swift		Poké Ball	70	255		no	never	BACD_R_A				
+E033	Top 10 Distribution Pokemon (10th Anniversary, Europe)	Ho-Oh	70	no	10ANIV|10ANNI|10ANNIV|10JAHRE	S7	6227	0	receiving	Ruby	Recover; Fire Blast; Sunny Day; Swift		Poké Ball	70	255		no	never	BACD_R_A				
+E034	Top 10 Distribution Pokemon (10th Anniversary, Europe)	Latias	70	no	10ANIV|10ANNI|10ANNIV|10JAHRE	S7	6227	0	receiving	Ruby	Mist Ball; Psychic; Recover; Charm		Poké Ball	70	255		no	never	BACD_R_A				
+E035	Top 10 Distribution Pokemon (10th Anniversary, Europe)	Latios	70	no	10ANIV|10ANNI|10ANNIV|10JAHRE	S7	6227	0	receiving	Ruby	Luster Purge; Psychic; Recover; Dragon Dance		Poké Ball	70	255		no	never	BACD_R_A				
+E036	Aura Mew	Mew	10	no	Aura	S7	20078	0	receiving	Ruby	Pound; Transform		Poké Ball	10	255		yes	never	BACD_R_A				
+E037	DOEL Deoxys	Deoxys	70	no	DOEL	S7	28606	0	English	Ruby	Cosmic Power; Recover; Psycho Boost; Hyper Beam		Poké Ball	70	255		yes	never	BACD_R_A				
+E038	Space Center Deoxys	Deoxys	70	no	SPACE C	S7	10	0	English	Ruby	Cosmic Power; Recover; Psycho Boost; Hyper Beam		Poké Ball	70	255		yes	never	BACD_R_A				
+E039	Party of the Decade	Bulbasaur	70	no	10 ANIV	S7	6808	0	English	Ruby	Sweet Scent; Growth; Solar Beam; Synthesis		Poké Ball	70	255		no	never	BACD_R_A				
+E040	Party of the Decade	Charizard	70	no	10 ANIV	S7	6808	0	English	Ruby	Wing Attack; Slash; Dragon Rage; Fire Spin		Poké Ball	70	255		no	never	BACD_R_A				
+E041	Party of the Decade	Blastoise	70	no	10 ANIV	S7	6808	0	English	Ruby	Protect; Rain Dance; Skull Bash; Hydro Pump		Poké Ball	70	255		no	never	BACD_R_A				
+E042	Party of the Decade	Pikachu	70	no	10 ANIV	S7	6808	0	English	Ruby	Thunderbolt; Thunder; Light Screen; Fly		Poké Ball	70	255		no	never	BACD_R_A				
+E043	Party of the Decade	Alakazam	70	no	10 ANIV	S7	6808	0	English	Ruby	Future Sight; Calm Mind; Psychic; Trick		Poké Ball	70	255		no	never	BACD_R_A				
+E044	Party of the Decade	Articuno	70	no	10 ANIV	S7	6808	0	English	Ruby	Agility; Mind Reader; Ice Beam; Reflect		Poké Ball	70	255		no	never	BACD_R_A				
+E045	Party of the Decade	Zapdos	70	no	10 ANIV	S7	6808	0	English	Ruby	Agility; Detect; Drill Peck; Charge		Poké Ball	70	255		no	never	BACD_R_A				
+E046	Party of the Decade	Moltres	70	no	10 ANIV	S7	6808	0	English	Ruby	Agility; Endure; Flamethrower; Safeguard		Poké Ball	70	255		no	never	BACD_R_A				
+E047	Party of the Decade	Dragonite	70	no	10 ANIV	S7	6808	0	English	Ruby	Agility; Safeguard; Wing Attack; Outrage		Poké Ball	70	255		no	never	BACD_R_A				
+E048	Party of the Decade	Typhlosion	70	no	10 ANIV	S7	6808	0	English	Ruby	Quick Attack; Flame Wheel; Swift; Flamethrower		Poké Ball	70	255		no	never	BACD_R_A				
+E049	Party of the Decade	Espeon	70	no	10 ANIV	S7	6808	0	English	Ruby	Psybeam; Psych Up; Psychic; Morning Sun		Poké Ball	70	255		no	never	BACD_R_A				
+E050	Party of the Decade	Umbreon	70	no	10 ANIV	S7	6808	0	English	Ruby	Feint Attack; Mean Look; Screech; Moonlight		Poké Ball	70	255		no	never	BACD_R_A				
+E051	Party of the Decade	Raikou	70	no	10 ANIV	S7	6808	0	English	Ruby	Quick Attack; Spark; Reflect; Crunch		Poké Ball	70	255		no	never	BACD_R_A				
+E052	Party of the Decade	Entei	70	no	10 ANIV	S7	6808	0	English	Ruby	Fire Spin; Stomp; Flamethrower; Swagger		Poké Ball	70	255		no	never	BACD_R_A				
+E053	Party of the Decade	Suicune	70	no	10 ANIV	S7	6808	0	English	Ruby	Gust; Aurora Beam; Mist; Mirror Coat		Poké Ball	70	255		no	never	BACD_R_A				
+E054	Party of the Decade	Tyranitar	70	no	10 ANIV	S7	6808	0	English	Ruby	Thrash; Scary Face; Crunch; Earthquake		Poké Ball	70	255		no	never	BACD_R_A				
+E055	Party of the Decade	Blaziken	70	no	10 ANIV	S7	6808	0	English	Ruby	Blaze Kick; Slash; Mirror Move; Sky Uppercut		Poké Ball	70	255		no	never	BACD_R_A				
+E056	Party of the Decade	Absol	70	no	10 ANIV	S7	6808	0	English	Ruby	Double Team; Slash; Future Sight; Perish Song		Poké Ball	70	255		no	never	BACD_R_A				
+E057	Party of the Decade	Latias	70	no	10 ANIV	S7	6808	0	English	Ruby	Mist Ball; Psychic; Recover; Charm		Poké Ball	70	255		no	never	BACD_R_A				
+E058	Party of the Decade	Latios	70	no	10 ANIV	S7	6808	0	English	Ruby	Luster Purge; Psychic; Recover; Dragon Dance		Poké Ball	70	255		no	never	BACD_R_A				
+E059	Journey Across America	Bulbasaur	70	no	10 ANIV	S7	10	0	English	Ruby	Sweet Scent; Growth; Solar Beam; Synthesis		Poké Ball	70	255		no	never	BACD_R_A				
+E060	Journey Across America	Charizard	70	no	10 ANIV	S7	10	0	English	Ruby	Wing Attack; Slash; Dragon Rage; Fire Spin		Poké Ball	70	255		no	never	BACD_R_A				
+E061	Journey Across America	Blastoise	70	no	10 ANIV	S7	10	0	English	Ruby	Protect; Rain Dance; Skull Bash; Hydro Pump		Poké Ball	70	255		no	never	BACD_R_A				
+E062	Journey Across America	Pikachu	70	no	10 ANIV	S7	10	0	English	Ruby	Thunderbolt; Agility; Thunder; Light Screen		Poké Ball	70	255		no	never	BACD_R_A				
+E063	Journey Across America	Alakazam	70	no	10 ANIV	S7	10	0	English	Ruby	Future Sight; Calm Mind; Psychic; Trick		Poké Ball	70	255		no	never	BACD_R_A				
+E064	Journey Across America	Articuno	70	no	10 ANIV	S7	10	0	English	Ruby	Agility; Mind Reader; Ice Beam; Reflect		Poké Ball	70	255		no	never	BACD_R_A				
+E065	Journey Across America	Zapdos	70	no	10 ANIV	S7	10	0	English	Ruby	Agility; Detect; Drill Peck; Charge		Poké Ball	70	255		no	never	BACD_R_A				
+E066	Journey Across America	Moltres	70	no	10 ANIV	S7	10	0	English	Ruby	Agility; Endure; Flamethrower; Safeguard		Poké Ball	70	255		no	never	BACD_R_A				
+E067	Journey Across America	Dragonite	70	no	10 ANIV	S7	10	0	English	Ruby	Agility; Safeguard; Wing Attack; Outrage		Poké Ball	70	255		no	never	BACD_R_A				
+E068	Journey Across America	Typhlosion	70	no	10 ANIV	S7	10	0	English	Ruby	Quick Attack; Flame Wheel; Swift; Flamethrower		Poké Ball	70	255		no	never	BACD_R_A				
+E069	Journey Across America	Espeon	70	no	10 ANIV	S7	10	0	English	Ruby	Psybeam; Psych Up; Psychic; Morning Sun		Poké Ball	70	255		no	never	BACD_R_A				
+E070	Journey Across America	Umbreon	70	no	10 ANIV	S7	10	0	English	Ruby	Feint Attack; Mean Look; Screech; Moonlight		Poké Ball	70	255		no	never	BACD_R_A				
+E071	Journey Across America	Raikou	70	no	10 ANIV	S7	10	0	English	Ruby	Quick Attack; Spark; Reflect; Crunch		Poké Ball	70	255		no	never	BACD_R_A				
+E072	Journey Across America	Entei	70	no	10 ANIV	S7	10	0	English	Ruby	Fire Spin; Stomp; Flamethrower; Swagger		Poké Ball	70	255		no	never	BACD_R_A				
+E073	Journey Across America	Suicune	70	no	10 ANIV	S7	10	0	English	Ruby	Gust; Aurora Beam; Mist; Mirror Coat		Poké Ball	70	255		no	never	BACD_R_A				
+E074	Journey Across America	Tyranitar	70	no	10 ANIV	S7	10	0	English	Ruby	Thrash; Scary Face; Crunch; Earthquake		Poké Ball	70	255		no	never	BACD_R_A				
+E075	Journey Across America	Celebi	70	no	10 ANIV	S7	10	0	English	Ruby	Ancient Power; Future Sight; Baton Pass; Perish Song		Poké Ball	70	255		no	never	BACD_R_A				
+E076	Journey Across America	Blaziken	70	no	10 ANIV	S7	10	0	English	Ruby	Blaze Kick; Slash; Mirror Move; Sky Uppercut		Poké Ball	70	255		no	never	BACD_R_A				
+E077	Journey Across America	Absol	70	no	10 ANIV	S7	10	0	English	Ruby	Double Team; Slash; Future Sight; Perish Song		Poké Ball	70	255		no	never	BACD_R_A				
+E078	Journey Across America	Latias	70	no	10 ANIV	S7	10	0	English	Ruby	Mist Ball; Psychic; Recover; Charm		Poké Ball	70	255		no	never	BACD_R_A				
+E079	Journey Across America	Latios	70	no	10 ANIV	S7	10	0	English	Ruby	Luster Purge; Psychic; Recover; Dragon Dance		Poké Ball	70	255		no	never	BACD_R_A				
+E080	Pokemon Box eggs	Swablu	5	yes	ＡＺＵＳＡ	female	player	player	receiving	receiving	Peck; Growl; False Swipe		Poké Ball	0	255		no	random	BACD_U				
+E081	Pokemon Box eggs	Zigzagoon	5	yes	ＡＺＵＳＡ	female	player	player	receiving	receiving	Tackle; Growl; Tail Whip; Extreme Speed		Poké Ball	0	255		no	random	BACD_U				
+E082	Pokemon Box eggs	Skitty	5	yes	ＡＺＵＳＡ	female	player	player	receiving	receiving	Growl; Tackle; Tail Whip; Pay Day		Poké Ball	0	255		no	random	BACD_U				
+E083	Pokemon Box eggs	Pichu	5	yes	ＡＺＵＳＡ	female	player	player	receiving	receiving	Thunder Shock; Charm; Surf		Poké Ball	0	255		no	random	BACD_U				
+E084	Pokemon Center 5th Anniversary eggs (Japan)	Pichu	5	yes	オヤＮＡＭＥ	male	player	player	receiving	Ruby	Thunder Shock; Charm; Teeter Dance		Poké Ball	0	255		no	table	BACD_TA|BACD_TS				
+E085	Pokemon Center 5th Anniversary eggs (Japan)	Pichu	5	yes	オヤＮＡＭＥ	male	player	player	receiving	Ruby	Thunder Shock; Charm; Wish		Poké Ball	0	255		no	table	BACD_TA|BACD_TS				
+E086	Pokemon Center 5th Anniversary eggs (Japan)	Ralts	5	yes	オヤＮＡＭＥ	male	player	player	receiving	Ruby	Growl; Charm		Poké Ball	0	255		no	never	BACD_TA				
+E087	Pokemon Center 5th Anniversary eggs (Japan)	Ralts	5	yes	オヤＮＡＭＥ	male	player	player	receiving	Ruby	Growl; Wish		Poké Ball	0	255		no	never	BACD_TA				
+E088	Pokemon Center 5th Anniversary eggs (Japan)	Absol	5	yes	オヤＮＡＭＥ	male	player	player	receiving	Ruby	Scratch; Leer; Spite		Poké Ball	0	255		no	never	BACD_TA				
+E089	Pokemon Center 5th Anniversary eggs (Japan)	Absol	5	yes	オヤＮＡＭＥ	male	player	player	receiving	Ruby	Scratch; Leer; Wish		Poké Ball	0	255		no	never	BACD_TA				
+E090	Pokemon Center 5th Anniversary eggs (Japan)	Bagon	5	yes	オヤＮＡＭＥ	male	player	player	receiving	Ruby	Rage; Bite; Iron Defense		Poké Ball	0	255		no	never	BACD_TA				
+E091	Pokemon Center 5th Anniversary eggs (Japan)	Bagon	5	yes	オヤＮＡＭＥ	male	player	player	receiving	Ruby	Rage; Bite; Wish		Poké Ball	0	255		no	never	BACD_TA				
+E092	Egg Pokemon Present (Japan, 2004)	Oddish	5	yes		player	player	player	receiving	receiving	Absorb; Leech Seed		Poké Ball	0	255		yes	random	Method_2				
+E093	Egg Pokemon Present (Japan, 2004)	Meowth	5	yes		player	player	player	receiving	receiving	Scratch; Growl; Petal Dance		Poké Ball	0	255		yes	random	Method_2				
+E094	Egg Pokemon Present (Japan, 2004)	Poliwag	5	yes		player	player	player	receiving	receiving	Bubble; Sweet Kiss		Poké Ball	0	255		yes	random	Method_2				
+E095	Egg Pokemon Present (Japan, 2004)	Bellsprout	5	yes		player	player	player	receiving	receiving	Vine Whip; Teeter Dance		Poké Ball	0	255		yes	random	Method_2				
+E096	PCNY Wish eggs	Farfetch'd	5	yes		player	player	player	receiving	receiving	Yawn; Wish		Poké Ball	0	255		yes	random	Method_2				
+E097	PCNY Wish eggs	Drowzee	5	yes		player	player	player	receiving	receiving	Belly Drum; Wish		Poké Ball	0	255		yes	random	Method_2				
+E098	PCNY Wish eggs	Exeggcute	5	yes		player	player	player	receiving	receiving	Sweet Scent; Wish		Poké Ball	0	255		yes	random	Method_2				
+E099	PCNY Wish eggs	Lickitung	5	yes		player	player	player	receiving	receiving	Heal Bell; Wish		Poké Ball	0	255		yes	random	Method_2				
+E100	PCNY Wish eggs	Chansey	5	yes		player	player	player	receiving	receiving	Sweet Scent; Wish		Poké Ball	0	255		yes	random	Method_2				
+E101	PCNY Wish eggs	Kangaskhan	5	yes		player	player	player	receiving	receiving	Yawn; Wish		Poké Ball	0	255		yes	random	Method_2				
+E102	PokePark eggs (Japan, 2005)	Psyduck	5	yes		player	player	player	receiving	receiving	Water Sport; Scratch; Tail Whip; Mud Sport		Poké Ball	0	255		yes	random	Method_2				
+E103	PokePark eggs (Japan, 2005)	Pichu	5	yes		player	player	player	receiving	receiving	Thunder Shock; Charm; Follow Me		Poké Ball	0	255		yes	random	Method_2				
+E104	PokePark eggs (Japan, 2005)	Igglybuff	5	yes		player	player	player	receiving	receiving	Sing; Charm; Defense Curl; Tickle		Poké Ball	0	255		yes	random	Method_2				
+E105	PokePark eggs (Japan, 2005)	Corsola	5	yes		player	player	player	receiving	receiving	Tackle; Mud Sport		Poké Ball	0	255		yes	random	Method_2				
+E106	PokePark eggs (Japan, 2005)	Taillow	5	yes		player	player	player	receiving	receiving	Peck; Growl; Focus Energy; Feather Dance		Poké Ball	0	255		yes	random	Method_2				
+E107	PokePark eggs (Japan, 2005)	Surskit	5	yes		player	player	player	receiving	receiving	Bubble; Mud Sport		Poké Ball	0	255		yes	random	Method_2				
+E108	PokePark eggs (Japan, 2005)	Whismur	5	yes		player	player	player	receiving	receiving	Pound; Uproar; Teeter Dance		Poké Ball	0	255		yes	random	Method_2				
+E109	PokePark eggs (Japan, 2005)	Skitty	5	yes		player	player	player	receiving	receiving	Growl; Tackle; Tail Whip; Rollout		Poké Ball	0	255		yes	random	Method_2				
+E110	PokePark eggs (Japan, 2005)	Plusle	5	yes		player	player	player	receiving	receiving	Growl; Thunder Wave; Water Sport		Poké Ball	0	255		yes	random	Method_2				
+E111	PokePark eggs (Japan, 2005)	Minun	5	yes		player	player	player	receiving	receiving	Growl; Thunder Wave; Mud Sport		Poké Ball	0	255		yes	random	Method_2				
+E112	PokePark eggs (Japan, 2005)	Spoink	5	yes		player	player	player	receiving	receiving	Splash; Uproar		Poké Ball	0	255		yes	random	Method_2				
+E113	PokePark eggs (Japan, 2005)	Spinda	5	yes		player	player	player	receiving	receiving	Tackle; Uproar; Sing		Poké Ball	0	255		yes	random	Method_2				
+E114	PokePark eggs (Japan, 2005)	Cacnea	5	yes		player	player	player	receiving	receiving	Poison Sting; Leer; Absorb; Encore		Poké Ball	0	255		yes	random	Method_2				
+E115	PokePark eggs (Japan, 2005)	Corphish	5	yes		player	player	player	receiving	receiving	Bubble; Water Sport		Poké Ball	0	255		yes	random	Method_2				
+E116	PokePark eggs (Japan, 2005)	Wynaut	5	yes		player	player	player	receiving	receiving	Splash; Charm; Encore; Tickle		Poké Ball	0	255		yes	random	Method_2				
+E117	PCNY: Campaign 6	Machamp	30	no	PCNYd	any	1-2999	0	English	Ruby|Sapphire	Karate Chop; Seismic Toss; Foresight; Revenge	Choice Band 20%	Poké Ball	30	255		no	never	BACD_U_AX				
+E118	PCNY: Campaign 6	Ludicolo	20	no	PCNYd	any	1-2999	0	English	Ruby|Sapphire	Astonish; Growl; Absorb; Nature Power		Poké Ball	20	255		no	never	BACD_U_AX				
+E119	PCNY: Campaign 6	Shiftry	20	no	PCNYd	any	1-2999	0	English	Ruby|Sapphire	Pound; Harden; Growth; Nature Power		Poké Ball	20	255		no	never	BACD_U_AX				
+E120	PCNY: Campaign 6	Golem	30	no	PCNYd	any	1-2999	0	English	Ruby|Sapphire	Rock Throw; Magnitude; Self-Destruct; Rollout		Poké Ball	30	255		no	never	BACD_U_AX				
+E121	PCNY: Ancient & Aliens Week	Armaldo	40	no	PCNYd	any	1-2999	0	English	Ruby|Sapphire	Water Gun; Metal Claw; Protect; Ancient Power		Poké Ball	40	255		no	never	BACD_U_AX				
+E122	PCNY: Ancient & Aliens Week	Sableye	18	no	PCNYd	any	1-2999	0	English	Ruby|Sapphire	Foresight; Night Shade; Astonish; Fury Swipes	BrightPowder 20%	Poké Ball	18	255		no	never	BACD_U_AX				
+E123	PCNY: Ancient & Aliens Week	Mawile	18	no	PCNYd	any	1-2999	0	English	Ruby|Sapphire	Astonish; Fake Tears; Bite; Sweet Scent		Poké Ball	18	255		no	never	BACD_U_AX				
+E124	PCNY: Ancient & Aliens Week	Cradily	40	no	PCNYd	any	1-2999	0	English	Ruby|Sapphire	Acid; Ingrain; Confuse Ray; Amnesia		Poké Ball	40	255		no	never	BACD_U_AX				
+E125	PCNY: Slither & Swim Week	Zangoose	18	no	PCNYd	any	1-2999	0	English	Ruby|Sapphire	Leer; Quick Attack; Swords Dance; Fury Cutter	Quick Claw 20%	Poké Ball	18	255		no	never	BACD_U_AX				
+E126	PCNY: Slither & Swim Week	Seviper	18	no	PCNYd	any	1-2999	0	English	Ruby|Sapphire	Wrap; Lick; Bite; Poison Tail		Poké Ball	18	255		no	never	BACD_U_AX				
+E127	PCNY: Slither & Swim Week	Milotic	35	no	PCNYd	any	1-2999	0	English	Ruby|Sapphire	Water Pulse; Twister; Recover; Rain Dance		Poké Ball	35	255		no	never	BACD_U_AX				
+E128	PCNY: Slither & Swim Week	Kingdra	35	no	PCNYd	any	1-2999	0	English	Ruby|Sapphire	Smokescreen; Leer; Water Gun; Twister		Poké Ball	35	255		no	never	BACD_U_AX				
+E129	PCNY: Baby & Trade Week	Azurill	5	no	PCNYd	any	1-2999	0	English	Ruby|Sapphire	Splash; Charm	Soothe Bell 20%	Poké Ball	5	255		no	never	BACD_U_AX				
+E130	PCNY: Baby & Trade Week	Wynaut	5	no	PCNYd	any	1-2999	0	English	Ruby|Sapphire	Splash; Charm; Encore		Poké Ball	5	255		no	never	BACD_U_AX				
+E131	PCNY: Baby & Trade Week	Gorebyss	20	no	PCNYd	any	1-2999	0	English	Ruby|Sapphire	Whirlpool; Confusion; Agility		Poké Ball	20	255		no	never	BACD_U_AX				
+E132	PCNY: Baby & Trade Week	Huntail	20	no	PCNYd	any	1-2999	0	English	Ruby|Sapphire	Whirlpool; Bite; Screech		Poké Ball	20	255		no	never	BACD_U_AX				
+E133	PCNY: Pokémon Box Ruby & Sapphire Promotion; EX-Dragon TCG Prerelease Promotion	Flygon	45	no	PCNYb|PCNYc|PCNYd	any	1-2999	0	English	Ruby|Sapphire	Sand Tomb; Crunch; Dragon Breath; Screech		Poké Ball	45	255		no	never	BACD_U_AX				
+E134	PCNY: Pokémon Box Ruby & Sapphire Promotion	Seviper	30	no	PCNYc|PCNYd	any	1-2999	0	English	Ruby|Sapphire	Poison Tail; Screech; Glare; Crunch	Apicot Berry	Poké Ball	30	255		no	never	BACD_U_AX				
+E135	PCNY: Pokémon Box Ruby & Sapphire Promotion	Absol	35	no	PCNYc|PCNYd	any	1-2999	0	English	Ruby|Sapphire	Razor Wind; Bite; Swords Dance; Spite	Salac Berry	Poké Ball	35	255		no	never	BACD_U_AX				
+E136	PCNY: Pokémon Box Ruby & Sapphire Promotion	Absol	35	no	PCNYc|PCNYd	any	1-2999	0	English	Ruby|Sapphire	Razor Wind; Bite; Swords Dance; Wish	Ganlon Berry	Poké Ball	35	255		no	never	BACD_U_AX				
+E137	PCNY: Colosseum Tournament Promotion	Houndour	5	no	PCNYc|PCNYd	any	1-2999	0	English	Ruby|Sapphire	Leer; Ember		Poké Ball	5	255		no	never	BACD_U_AX				
+E138	PCNY: Colosseum Tournament Promotion	Mareep	5	no	PCNYc|PCNYd	any	1-2999	0	English	Ruby|Sapphire	Tackle; Growl		Poké Ball	5	255		no	never	BACD_U_AX				
+E139	PCNY: Unknown Spring	Gardevoir	35	no	PCNYc|PCNYd	any	1-2999	0	English	Ruby|Sapphire	Teleport; Calm Mind; Psychic; Imprison	Ganlon Berry|Salac Berry	Poké Ball	35	255		no	never	BACD_U_AX				
+E140	PCNY: Unknown Spring	Tropius	30	no	PCNYc|PCNYd	any	1-2999	0	English	Ruby|Sapphire	Razor Leaf; Stomp; Sweet Scent; Whirlwind	Petaya Berry	Poké Ball	30	255		no	never	BACD_U_AX				
+E141	PCNY: Unknown Spring; EX-Dragon TCG Prerelease Promotion	Salamence	50	no	PCNYb|PCNYc|PCNYd	any	1-2999	0	English	Ruby|Sapphire	Protect; Dragon Breath; Scary Face; Fly		Poké Ball	50	255		no	never	BACD_U_AX				
+E142	PCNY: EX-Dragon TCG Prerelease Promotion	Altaria	45	no	PCNYb|PCNYc	any	1-2999	0	English	Ruby|Sapphire	Take Down; Dragon Breath; Dragon Dance; Refresh		Poké Ball	45	255		no	never	BACD_U_AX				
+E143	PCNY: EX-Dragon TCG Prerelease Promotion	Seadra	32	no	PCNYb|PCNYc	any	1-2999	0	English	Ruby|Sapphire	Smokescreen; Leer; Water Gun; Twister	Dragon Scale	Poké Ball	32	255		no	never	BACD_U_AX				
+E144	PCNY: Halloween Bash Monster	Exploud	50	no	PCNYb|PCNYc	any	1-2999	0	English	Ruby|Sapphire	Stomp; Hyper Voice; Shadow Ball; Roar		Poké Ball	50	255		no	never	BACD_U_AX				
+E145	PCNY: Halloween Bash Monster	Exploud	100	no	PCNYb|PCNYc	any	1-2999	0	English	Ruby|Sapphire	Roar; Shadow Ball; Brick Break; Hyper Voice		Poké Ball	100	255		no	never	BACD_U_AX				
+E146	PCNY: Halloween Bash Monster	Aggron	50	no	PCNYb|PCNYc	any	1-2999	0	English	Ruby|Sapphire	Taunt; Iron Tail; Protect; Metal Claw		Poké Ball	50	255		no	never	BACD_U_AX				
+E147	PCNY: Halloween Bash Monster	Aggron	100	no	PCNYb|PCNYc	any	1-2999	0	English	Ruby|Sapphire	Iron Tail; Dragon Claw; Ice Beam; Double-Edge		Poké Ball	100	255		no	never	BACD_U_AX				
+E148	PCNY: Halloween Bash Monster	Wailord	50	no	PCNYb|PCNYc	any	1-2999	0	English	Ruby|Sapphire	Water Pulse; Blizzard; Rest; Water Spout		Poké Ball	50	255		no	never	BACD_U_AX				
+E149	PCNY: Halloween Bash Monster	Wailord	100	no	PCNYb|PCNYc	any	1-2999	0	English	Ruby|Sapphire	Blizzard; Water Spout; Earthquake; Hydro Pump		Poké Ball	100	255		no	never	BACD_U_AX				
+E150	PCNY: Halloween Bash Monster	Crawdaunt	50	no	PCNYb|PCNYc	any	1-2999	0	English	Ruby|Sapphire	Dig; Bubble Beam; Crabhammer; Swords Dance		Poké Ball	50	255		no	never	BACD_U_AX				
+E151	PCNY: Halloween Bash Monster	Crawdaunt	100	no	PCNYb|PCNYc	any	1-2999	0	English	Ruby|Sapphire	Toxic; Crabhammer; Hail; Guillotine		Poké Ball	100	255		no	never	BACD_U_AX				
+E152	PCNY: Monster Week 1	Shedinja	50	no	PCNYb|PCNYc	any	1-2999	0	English	Ruby|Sapphire	Spite; Confuse Ray; Shadow Ball; Grudge		Poké Ball	50	255		no	never	BACD_U_AX				
+E153	PCNY: Monster Week 1	Cacturne	50	no	PCNYb|PCNYc	any	1-2999	0	English	Ruby|Sapphire	Feint Attack; Spikes; Needle Arm; Cotton Spore		Poké Ball	50	255		no	never	BACD_U_AX				
+E154	PCNY: Monster Week 1	Shuppet	25	no	PCNYb|PCNYc	any	1-2999	0	English	Ruby|Sapphire	Screech; Night Shade; Curse; Spite		Poké Ball	25	255		no	never	BACD_U_AX				
+E155	PCNY: Monster Week 1	Duskull	25	no	PCNYb|PCNYc	any	1-2999	0	English	Ruby|Sapphire	Disable; Foresight; Astonish; Confuse Ray		Poké Ball	25	255		no	never	BACD_U_AX				
+E156	PCNY: Dragon Week	Seadra	45	no	PCNYc|PCNYd	any	1-2999	0	English	Ruby|Sapphire	Dragon Rage; Hydro Pump; Twister; Ice Beam	Dragon Scale	Poké Ball	45	255		no	never	BACD_U_AX				
+E157	PCNY: Dragon Week	Seadra	45	no	PCNYc|PCNYd	any	1-2999	0	English	Ruby|Sapphire	Dragon Rage; Hydro Pump; Twister; Leer	Dragon Scale	Poké Ball	45	255		no	never	BACD_U_AX				
+E158	PCNY: Dragon Week	Flygon	45	no	PCNYc|PCNYd	any	1-2999	0	English	Ruby|Sapphire	Sand Tomb; Crunch; Dragon Breath; Flamethrower	Dragon Fang	Poké Ball	45	255		no	never	BACD_U_AX				
+E159	PCNY: Dragon Week	Altaria	45	no	PCNYc|PCNYd	any	1-2999	0	English	Ruby|Sapphire	Aerial Ace; Dragon Breath; Dragon Dance; Flamethrower	Dragon Fang	Poké Ball	45	255		no	never	BACD_U_AX				
+E160	PCNY: Dragon Week	Altaria	45	no	PCNYc|PCNYd	any	1-2999	0	English	Ruby|Sapphire	Take Down; Dragon Breath; Dragon Dance; Ice Beam	Dragon Fang	Poké Ball	45	255		no	never	BACD_U_AX				
+E161	PCNY: Dragon Week	Salamence	50	no	PCNYc|PCNYd	any	1-2999	0	English	Ruby|Sapphire	Protect; Dragon Breath; Thrash; Fly	Dragon Fang	Poké Ball	50	255		no	never	BACD_U_AX				
+E162	PCNY: Evolution Stone Promotion	Pikachu	50	no	PCNYb|PCNYc	any	1-2999	0	English	Ruby|Sapphire	Thunderbolt; Agility; Thunder; Light Screen	Thunder Stone	Poké Ball	50	255		no	never	BACD_U_AX				
+E163	PCNY: Evolution Stone Promotion	Gloom	50	no	PCNYb|PCNYc	any	1-2999	0	English	Ruby|Sapphire	Sleep Powder; Acid; Moonlight; Petal Dance	Leaf Stone|Sun Stone	Poké Ball	50	255		no	never	BACD_U_AX				
+E164	PCNY: Evolution Stone Promotion	Staryu	50	no	PCNYb|PCNYc	any	1-2999	0	English	Ruby|Sapphire	Minimize; Light Screen; Cosmic Power; Hydro Pump	Water Stone	Poké Ball	50	255		no	never	BACD_U_AX				
+E165	Pokemon Center Gather More Pokemon! Sixth campaign	Pikachu	10	no	トウキョー|ヨコハマ|ナゴヤ|オーサカ|フクオカ	S7	60505	0	Japanese	Ruby	Thunder Shock; Growl; Tail Whip; Thunder Wave		Poké Ball	10	255		no	never	BACD_R_A				
+E166	Pokemon Center Gather More Pokemon! Sixth campaign	Hoothoot	10	no	トウキョー|ヨコハマ|ナゴヤ|オーサカ|フクオカ	S7	60505	0	Japanese	Ruby	Tackle; Growl; Foresight		Poké Ball	10	255		no	never	BACD_R_A				
+E167	Pokemon Center Gather More Pokemon! Sixth campaign	Mareep	10	no	トウキョー|ヨコハマ|ナゴヤ|オーサカ|フクオカ	S7	60505	0	Japanese	Ruby	Tackle; Growl; Thunder Shock		Poké Ball	10	255		no	never	BACD_R_A				
+E168	Pokemon Center Gather More Pokemon! Sixth campaign	Aipom	10	no	トウキョー|ヨコハマ|ナゴヤ|オーサカ|フクオカ	S7	60505	0	Japanese	Ruby	Scratch; Tail Whip; Sand Attack		Poké Ball	10	255		no	never	BACD_R_A				
+E169	Pokemon Center Gather More Pokemon! Sixth campaign	Sunkern	10	no	トウキョー|ヨコハマ|ナゴヤ|オーサカ|フクオカ	S7	60505	0	Japanese	Ruby	Absorb; Growth		Poké Ball	10	255		no	never	BACD_R_A				
+E170	Pokemon Center Gather More Pokemon! Sixth campaign	Wobbuffet	10	no	トウキョー|ヨコハマ|ナゴヤ|オーサカ|フクオカ	S7	60505	0	Japanese	Ruby	Counter; Mirror Coat; Safeguard; Destiny Bond		Poké Ball	10	255		no	never	BACD_R_A				
+E171	Pokemon Center Gather More Pokemon! Sixth campaign	Pineco	10	no	トウキョー|ヨコハマ|ナゴヤ|オーサカ|フクオカ	S7	60505	0	Japanese	Ruby	Tackle; Protect; Self-Destruct		Poké Ball	10	255		no	never	BACD_R_A				
+E172	Pokemon Center Gather More Pokemon! Sixth campaign	Gligar	10	no	トウキョー|ヨコハマ|ナゴヤ|オーサカ|フクオカ	S7	60505	0	Japanese	Ruby	Poison Sting; Sand Attack		Poké Ball	10	255		no	never	BACD_R_A				
+E173	Pokemon Center Gather More Pokemon! Sixth campaign	Snubbull	10	no	トウキョー|ヨコハマ|ナゴヤ|オーサカ|フクオカ	S7	60505	0	Japanese	Ruby	Tackle; Scary Face; Tail Whip; Charm		Poké Ball	10	255		no	never	BACD_R_A				
+E174	Pokemon Center Gather More Pokemon! Sixth campaign	Shuckle	10	no	トウキョー|ヨコハマ|ナゴヤ|オーサカ|フクオカ	S7	60505	0	Japanese	Ruby	Constrict; Withdraw; Wrap		Poké Ball	10	255		no	never	BACD_R_A				
+E175	Pokemon Center Gather More Pokemon! Sixth campaign	Teddiursa	10	no	トウキョー|ヨコハマ|ナゴヤ|オーサカ|フクオカ	S7	60505	0	Japanese	Ruby	Scratch; Leer; Lick		Poké Ball	10	255		no	never	BACD_R_A				
+E176	Pokemon Center Gather More Pokemon! Sixth campaign	Houndour	10	no	トウキョー|ヨコハマ|ナゴヤ|オーサカ|フクオカ	S7	60505	0	Japanese	Ruby	Leer; Ember; Howl		Poké Ball	10	255		no	never	BACD_R_A				
+E177	Pokemon Center Gather More Pokemon! Sixth campaign	Stantler	10	no	トウキョー|ヨコハマ|ナゴヤ|オーサカ|フクオカ	S7	60505	0	Japanese	Ruby	Tackle; Leer		Poké Ball	10	255		no	never	BACD_R_A				
+E178	Pokemon Center Gather More Pokemon! Sixth campaign	Smeargle	10	no	トウキョー|ヨコハマ|ナゴヤ|オーサカ|フクオカ	S7	60505	0	Japanese	Ruby	Sketch		Poké Ball	10	255		no	never	BACD_R_A				
+E179	Pokemon Center Gather More Pokemon! Fifth campaign	Pikachu	10	no	トウキョー|ヨコハマ|ナゴヤ|オーサカ|フクオカ|サッポロ	S7	60321	0	Japanese	Ruby	Thunder Shock; Growl; Tail Whip; Thunder Wave		Poké Ball	10	255		no	never	BACD_R_A				
+E180	Pokemon Center Gather More Pokemon! Fifth campaign	Lotad	10	no	トウキョー|ヨコハマ|ナゴヤ|オーサカ|フクオカ|サッポロ	S7	60321	0	Japanese	Ruby	Astonish; Growl; Absorb		Poké Ball	10	255		no	never	BACD_R_A				
+E181	Pokemon Center Gather More Pokemon! Fifth campaign	Seedot	10	no	トウキョー|ヨコハマ|ナゴヤ|オーサカ|フクオカ|サッポロ	S7	60321	0	Japanese	Ruby	Bide; Harden; Growth		Poké Ball	10	255		no	never	BACD_R_A				
+E182	Pokemon Center Gather More Pokemon! Fifth campaign	Surskit	10	no	トウキョー|ヨコハマ|ナゴヤ|オーサカ|フクオカ|サッポロ	S7	60321	0	Japanese	Ruby	Bubble; Quick Attack		Poké Ball	10	255		no	never	BACD_R_A				
+E183	Pokemon Center Gather More Pokemon! Fifth campaign	Skitty	10	no	トウキョー|ヨコハマ|ナゴヤ|オーサカ|フクオカ|サッポロ	S7	60321	0	Japanese	Ruby	Growl; Tackle; Tail Whip; Attract		Poké Ball	10	255		no	never	BACD_R_A				
+E184	Pokemon Center Gather More Pokemon! Fifth campaign	Sableye	10	no	トウキョー|ヨコハマ|ナゴヤ|オーサカ|フクオカ|サッポロ	S7	60321	0	Japanese	Ruby	Leer; Scratch; Foresight; Night Shade		Poké Ball	10	255		no	never	BACD_R_A				
+E185	Pokemon Center Gather More Pokemon! Fifth campaign	Mawile	10	no	トウキョー|ヨコハマ|ナゴヤ|オーサカ|フクオカ|サッポロ	S7	60321	0	Japanese	Ruby	Astonish; Fake Tears		Poké Ball	10	255		no	never	BACD_R_A				
+E186	Pokemon Center Gather More Pokemon! Fifth campaign	Meditite	10	no	トウキョー|ヨコハマ|ナゴヤ|オーサカ|フクオカ|サッポロ	S7	60321	0	Japanese	Ruby	Bide; Meditate; Confusion		Poké Ball	10	255		no	never	BACD_R_A				
+E187	Pokemon Center Gather More Pokemon! Fifth campaign	Plusle	10	no	トウキョー|ヨコハマ|ナゴヤ|オーサカ|フクオカ|サッポロ	S7	60321	0	Japanese	Ruby	Growl; Thunder Wave; Quick Attack		Poké Ball	10	255		no	never	BACD_R_A				
+E188	Pokemon Center Gather More Pokemon! Fifth campaign	Minun	10	no	トウキョー|ヨコハマ|ナゴヤ|オーサカ|フクオカ|サッポロ	S7	60321	0	Japanese	Ruby	Growl; Thunder Wave; Quick Attack		Poké Ball	10	255		no	never	BACD_R_A				
+E189	Pokemon Center Gather More Pokemon! Fifth campaign	Roselia	10	no	トウキョー|ヨコハマ|ナゴヤ|オーサカ|フクオカ|サッポロ	S7	60321	0	Japanese	Ruby	Absorb; Growth; Poison Sting		Poké Ball	10	255		no	never	BACD_R_A				
+E190	Pokemon Center Gather More Pokemon! Fifth campaign	Zangoose	10	no	トウキョー|ヨコハマ|ナゴヤ|オーサカ|フクオカ|サッポロ	S7	60321	0	Japanese	Ruby	Scratch; Leer; Quick Attack; Swords Dance		Poké Ball	10	255		no	never	BACD_R_A				
+E191	Pokemon Center Gather More Pokemon! Fifth campaign	Seviper	10	no	トウキョー|ヨコハマ|ナゴヤ|オーサカ|フクオカ|サッポロ	S7	60321	0	Japanese	Ruby	Wrap; Lick; Bite		Poké Ball	10	255		no	never	BACD_R_A				
+E192	Pokemon Center Gather More Pokemon! Fifth campaign	Lunatone	10	no	トウキョー|ヨコハマ|ナゴヤ|オーサカ|フクオカ|サッポロ	S7	60321	0	Japanese	Ruby	Tackle; Harden; Confusion		Poké Ball	10	255		no	never	BACD_R_A				
+E193	Pokemon Center Gather More Pokemon! Fifth campaign	Solrock	10	no	トウキョー|ヨコハマ|ナゴヤ|オーサカ|フクオカ|サッポロ	S7	60321	0	Japanese	Ruby	Tackle; Harden; Confusion		Poké Ball	10	255		no	never	BACD_R_A				
+E194	Pokemon Center Gather More Pokemon! Fifth campaign	Chimecho	10	no	トウキョー|ヨコハマ|ナゴヤ|オーサカ|フクオカ|サッポロ	S7	60321	0	Japanese	Ruby	Wrap; Growl; Astonish		Poké Ball	10	255		no	never	BACD_R_A				
+E195	Pokemon Center Gather More Pokemon! Fourth campaign	Bulbasaur	10	no	トウキョー|ヨコハマ|ナゴヤ|オーサカ|フクオカ|サッポロ	S7	60227	0	Japanese	Ruby	Tackle; Growl; Leech Seed; Vine Whip		Poké Ball	10	255		no	never	BACD_R_A				
+E196	Pokemon Center Gather More Pokemon! Fourth campaign	Charmander	10	no	トウキョー|ヨコハマ|ナゴヤ|オーサカ|フクオカ|サッポロ	S7	60227	0	Japanese	Ruby	Scratch; Growl; Ember		Poké Ball	10	255		no	never	BACD_R_A				
+E197	Pokemon Center Gather More Pokemon! Fourth campaign	Squirtle	10	no	トウキョー|ヨコハマ|ナゴヤ|オーサカ|フクオカ|サッポロ	S7	60227	0	Japanese	Ruby	Tackle; Tail Whip; Bubble; Withdraw		Poké Ball	10	255		no	never	BACD_R_A				
+E198	Pokemon Center Gather More Pokemon! Third campaign	Ekans	10	no	トウキョー|ヨコハマ|ナゴヤ|オーサカ|フクオカ|サッポロ	S7	60114	0	Japanese	Ruby	Wrap; Leer; Poison Sting		Poké Ball	10	255		no	never	BACD_R_A				
+E199	Pokemon Center Gather More Pokemon! Third campaign	Pikachu	10	no	トウキョー|ヨコハマ|ナゴヤ|オーサカ|フクオカ|サッポロ	S7	60114	0	Japanese	Ruby	Thunder Shock; Growl; Tail Whip; Thunder Wave		Poké Ball	10	255		no	never	BACD_R_A				
+E200	Pokemon Center Gather More Pokemon! Third campaign	Meowth	10	no	トウキョー|ヨコハマ|ナゴヤ|オーサカ|フクオカ|サッポロ	S7	60114	0	Japanese	Ruby	Scratch; Growl; Bite		Poké Ball	10	255		no	never	BACD_R_A				
+E201	Pokemon Center Gather More Pokemon! Third campaign	Growlithe	10	no	トウキョー|ヨコハマ|ナゴヤ|オーサカ|フクオカ|サッポロ	S7	60114	0	Japanese	Ruby	Bite; Roar; Ember		Poké Ball	10	255		no	never	BACD_R_A				
+E202	Pokemon Center Gather More Pokemon! Third campaign	Bellsprout	10	no	トウキョー|ヨコハマ|ナゴヤ|オーサカ|フクオカ|サッポロ	S7	60114	0	Japanese	Ruby	Vine Whip; Growth		Poké Ball	10	255		no	never	BACD_R_A				
+E203	Pokemon Center Gather More Pokemon! Third campaign	Slowpoke	10	no	トウキョー|ヨコハマ|ナゴヤ|オーサカ|フクオカ|サッポロ	S7	60114	0	Japanese	Ruby	Curse; Yawn; Tackle; Growl		Poké Ball	10	255		no	never	BACD_R_A				
+E204	Pokemon Center Gather More Pokemon! Third campaign	Shellder	10	no	トウキョー|ヨコハマ|ナゴヤ|オーサカ|フクオカ|サッポロ	S7	60114	0	Japanese	Ruby	Tackle; Withdraw; Icicle Spear		Poké Ball	10	255		no	never	BACD_R_A				
+E205	Pokemon Center Gather More Pokemon! Third campaign	Chansey	10	no	トウキョー|ヨコハマ|ナゴヤ|オーサカ|フクオカ|サッポロ	S7	60114	0	Japanese	Ruby	Pound; Growl; Tail Whip; Refresh		Poké Ball	10	255		no	never	BACD_R_A				
+E206	Pokemon Center Gather More Pokemon! Third campaign	Kangaskhan	10	no	トウキョー|ヨコハマ|ナゴヤ|オーサカ|フクオカ|サッポロ	S7	60114	0	Japanese	Ruby	Comet Punch; Leer; Bite		Poké Ball	10	255		no	never	BACD_R_A				
+E207	Pokemon Center Gather More Pokemon! Third campaign	Scyther	10	no	トウキョー|ヨコハマ|ナゴヤ|オーサカ|フクオカ|サッポロ	S7	60114	0	Japanese	Ruby	Quick Attack; Leer; Focus Energy		Poké Ball	10	255		no	never	BACD_R_A				
+E208	Pokemon Center Gather More Pokemon! Third campaign	Electabuzz	10	no	トウキョー|ヨコハマ|ナゴヤ|オーサカ|フクオカ|サッポロ	S7	60114	0	Japanese	Ruby	Quick Attack; Leer; Thunder Punch		Poké Ball	10	255		no	never	BACD_R_A				
+E209	Pokemon Center Gather More Pokemon! Third campaign	Magmar	10	no	トウキョー|ヨコハマ|ナゴヤ|オーサカ|フクオカ|サッポロ	S7	60114	0	Japanese	Ruby	Ember; Leer; Smog; Fire Punch		Poké Ball	10	255		no	never	BACD_R_A				
+E210	Pokemon Center Gather More Pokemon! Third campaign	Tauros	10	no	トウキョー|ヨコハマ|ナゴヤ|オーサカ|フクオカ|サッポロ	S7	60114	0	Japanese	Ruby	Tackle; Tail Whip; Rage; Horn Attack		Poké Ball	10	255		no	never	BACD_R_A				
+E211	Pokemon Center Gather More Pokemon! Third campaign	Murkrow	10	no	トウキョー|ヨコハマ|ナゴヤ|オーサカ|フクオカ|サッポロ	S7	60114	0	Japanese	Ruby	Peck; Astonish		Poké Ball	10	255		no	never	BACD_R_A				
+E212	Pokemon Center Gather More Pokemon! Third campaign	Misdreavus	10	no	トウキョー|ヨコハマ|ナゴヤ|オーサカ|フクオカ|サッポロ	S7	60114	0	Japanese	Ruby	Growl; Psywave; Spite		Poké Ball	10	255		no	never	BACD_R_A				
+E213	Pokemon Center Gather More Pokemon! Third campaign	Qwilfish	10	no	トウキョー|ヨコハマ|ナゴヤ|オーサカ|フクオカ|サッポロ	S7	60114	0	Japanese	Ruby	Tackle; Poison Sting; Harden; Minimize		Poké Ball	10	255		no	never	BACD_R_A				
+E214	Pokemon Center Gather More Pokemon! Third campaign	Sneasel	10	no	トウキョー|ヨコハマ|ナゴヤ|オーサカ|フクオカ|サッポロ	S7	60114	0	Japanese	Ruby	Scratch; Leer; Taunt; Quick Attack		Poké Ball	10	255		no	never	BACD_R_A				
+E215	Pokemon Center Gather More Pokemon! Third campaign	Delibird	10	no	トウキョー|ヨコハマ|ナゴヤ|オーサカ|フクオカ|サッポロ	S7	60114	0	Japanese	Ruby	Present		Poké Ball	10	255		no	never	BACD_R_A				
+E216	Pokemon Center Gather More Pokemon! Third campaign	Mantine	10	no	トウキョー|ヨコハマ|ナゴヤ|オーサカ|フクオカ|サッポロ	S7	60114	0	Japanese	Ruby	Tackle; Bubble; Supersonic		Poké Ball	10	255		no	never	BACD_R_A				
+E217	Pokemon Center Gather More Pokemon! Second campaign	Chikorita	10	no	トウキョー|ヨコハマ|ナゴヤ|オーサカ|フクオカ|サッポロ	S7	51224	0	Japanese	Ruby	Tackle; Growl; Razor Leaf		Poké Ball	10	255		no	never	BACD_R_A				
+E218	Pokemon Center Gather More Pokemon! Second campaign	Cyndaquil	10	no	トウキョー|ヨコハマ|ナゴヤ|オーサカ|フクオカ|サッポロ	S7	51224	0	Japanese	Ruby	Tackle; Leer; Smokescreen		Poké Ball	10	255		no	never	BACD_R_A				
+E219	Pokemon Center Gather More Pokemon! Second campaign	Totodile	10	no	トウキョー|ヨコハマ|ナゴヤ|オーサカ|フクオカ|サッポロ	S7	51224	0	Japanese	Ruby	Scratch; Leer; Rage		Poké Ball	10	255		no	never	BACD_R_A				
+E220	Pokemon Center Gather More Pokemon! First campaign	Treecko	10	no	トウキョー|ヨコハマ|ナゴヤ|オーサカ|フクオカ|サッポロ	S7	51126	0	Japanese	Ruby	Pound; Leer; Absorb		Poké Ball	10	255		no	never	BACD_R_A				
+E221	Pokemon Center Gather More Pokemon! First campaign	Torchic	10	no	トウキョー|ヨコハマ|ナゴヤ|オーサカ|フクオカ|サッポロ	S7	51126	0	Japanese	Ruby	Scratch; Growl; Focus Energy; Ember		Poké Ball	10	255		no	never	BACD_R_A				
+E222	Pokemon Center Gather More Pokemon! First campaign	Mudkip	10	no	トウキョー|ヨコハマ|ナゴヤ|オーサカ|フクオカ|サッポロ	S7	51126	0	Japanese	Ruby	Tackle; Growl; Mud-Slap; Water Gun		Poké Ball	10	255		no	never	BACD_R_A				
+E223	Colosseum Bonus Disc (Japan)	Pikachu	10	no	コロシアム	male	31121	0	Japanese	Ruby	Thunder Shock; Growl; Tail Whip; Thunder Wave		Poké Ball	10	255		no	never	CXD				
+E224	Colosseum Bonus Disc (Japan)	Celebi	10	no	アゲト	female	31121	0	Japanese	Ruby	Confusion; Recover; Heal Bell; Safeguard		Poké Ball	10	255		no	never	CXD				
+E225	Mattle Ho-Oh (Colosseum Mt. Battle prize)	Ho-Oh	70	no	バトルやま|MATTLE|MT BATA|MONTE L|DUELLBE|ERNESTO	male	10048	0	receiving	Sapphire	Recover; Fire Blast; Sunny Day; Swift		Poké Ball	70	255		no	never	CXD				
+E226	Pokemon Trade and Battle Day	Ekans	14	no	JEREMY	female	24680	0	English	FireRed	Wrap; Leer; Poison Sting; Bite		Poké Ball	14	111		no	seed	Method_4	0x8c824e55	0xe9d9b217	26/28/6/11/14/30	37/25/18/21/18/24
+E227	Pokemon Trade and Battle Day	Sandshrew	12	no	JEREMY	male	13579	0	English	LeafGreen	Scratch; Defense Curl; Sand Attack		Poké Ball	12	111		no	seed	Method_1	0xfdab5030	0x215f6980		
+E228	Pokemon Trade and Battle Day	Vulpix	18	no	JEREMY	male	13579	0	English	LeafGreen	Tail Whip; Roar; Quick Attack; Will-O-Wisp		Poké Ball	18	107		no	seed	Method_4	0xc8711f9c	0x65a0de74	15/6/3/22/25/13	44/20/19/32/27/30
+E229	Pokemon Trade and Battle Day	Oddish	26	no	JEREMY	female	24680	0	English	FireRed	Poison Powder; Stun Spore; Sleep Powder; Acid		Poké Ball	26	115		no	seed	Method_4	0xbf1befae	0xa23e7080	11/9/31/1/14/26	62/33/41/20/47/45
+E230	Pokemon Trade and Battle Day	Psyduck	27	no	JEREMY	female	24680	0	English	FireRed	Tail Whip; Disable; Confusion; Screech		Poké Ball	27	139		no	seed	Method_4	0xdbe36b4e	0xebaeb6da	31/16/12/14/29/31	72/37/37/38/47/36
+E231	Pokemon Trade and Battle Day	Growlithe	32	no	JEREMY	female	24680	0	English	FireRed	Leer; Odor Sleuth; Take Down; Flame Wheel		Poké Ball	32	135		no	seed	Method_1	0x4d98af62	0xd6a3173e	11/24/28/2/1/20	80/57/42/39/55/43
+E232	Pokemon Trade and Battle Day	Machoke	38	no	JEREMY	male	13579	0	English	LeafGreen	Seismic Toss; Foresight; Revenge; Vital Throw		Poké Ball	38	175		no	seed	Method_4	0x11a090cc	0xf48c3744	9/23/25/10/20/15	112/89/67/38/55/56
+E233	Pokemon Trade and Battle Day	Slowpoke	31	no	JEREMY	male	13579	0	English	LeafGreen	Water Gun; Confusion; Disable; Headbutt		Poké Ball	31	177		no	seed	Method_1	0x803e9e5b	0x5a06444b		
+E235	Pokemon Trade and Battle Day	Haunter	23	no	JEREMY	male	13579	0	English	LeafGreen	Spite; Curse; Night Shade; Confuse Ray		Poké Ball	23	140		no	seed	Method_1	0xdce21b94	0x227ad925	19/14/0/27/14/17	58/31/25/54/61/34
+E236	Pokemon Trade and Battle Day	Staryu	18	no	JEREMY	male	13579	0	English	LeafGreen	Harden; Water Gun; Rapid Spin; Recover		Poké Ball	18	96		no	seed	Method_4	0xb8224f22	0xeaafb104	10/3/22/18/24/3	40/18/28/41/34/25
+E237	Pokemon Trade and Battle Day	Tauros	25	no	JEREMY	male	13579	0	English	LeafGreen	Rage; Horn Attack; Scary Face; Pursuit		Safari Ball	25	136		no	seed	Method_4	0xc2a5a71f	0xa5967a6d	14/19/12/26/17/5	76/59/55/66/29/41

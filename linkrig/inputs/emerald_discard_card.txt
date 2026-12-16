@@ -1,0 +1,28 @@
+# Emerald: discard the saved WONDER CARD from the Mystery Gift menu;
+# the game clears it and what goes with it and saves. check_layout.py reads
+# what it cleared.
+wait 600
+press A                 # skip the intro
+wait 500
+press START             # title screen
+wait 500
+press DOWN 2            # MYSTERY GIFT
+press A
+wait 180
+press A                 # WONDER CARDS: the saved card
+wait 120
+shot card
+press A                 # the card menu: RECEIVE, SEND, TOSS, CANCEL
+wait 90
+press DOWN 2            # TOSS
+press A
+wait 90
+shot discard            # the toss confirmation
+press A                 # YES
+wait 420
+shot saved              # save completed
+press A
+wait 120
+shot discarded          # the card was tossed
+press A
+wait 120

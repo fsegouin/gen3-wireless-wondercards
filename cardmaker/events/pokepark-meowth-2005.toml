@@ -1,0 +1,41 @@
+# The PokéPark Meowth of 2005 (PKHeX EncountersWC3, BACD_R_A). It holds
+# Glitter Mail with the event's message, so it goes to the party only.
+# The words are the Easy Chat words closest in meaning to the message
+# "この なつ やっぱり ポケモン えいが！！ ぜったい みて ね".
+label = "PokéPark Meowth 2005"
+
+[card]
+title = "POKéPARK MEOWTH"
+subtitle = "From Japan"
+body = [
+    "A MEOWTH from the 2005 POKéPARK,",
+    "holding GLITTER MAIL. Make room",
+    "in your party for it.",
+]
+footer = ["See the deliveryman to collect it."]
+icon = "Meowth"
+background = 5
+flag_id = 1110
+
+[card.japanese]
+title = "ポケパーク ニャース"
+subtitle = "プレゼント"
+body = ["キラキラメールを もった", "ニャースを プレゼント！", "てもちを あけておいてね"]
+footer = ["はいたついんから うけとってね"]
+
+[[gift]]
+species = "Meowth"
+event = "E008"
+level = 5
+moves = ["Scratch", "Growl"]
+held_item = "Glitter Mail"
+origin = "Ruby"
+language = "Japanese"
+method = "BACD_R_A"
+[gift.trainer]
+name = "ポケパーク"
+gender = "male"
+id = 50318
+[gift.mail]
+words = ["THIS", "SUMMER", "RIGHT", "POKEMON", "MOVIE", "EXCL_EXCL", "ABSOLUTELY", "SEE", "EXCL"]
+author = "ポケパーク"

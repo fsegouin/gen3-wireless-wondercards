@@ -1,0 +1,36 @@
+# The Ho-Oh won at COLOSSEUM's Mt. Battle (PKHeX EncounterGift3Colo):
+# COLOSSEUM's random numbers, never shiny.
+label = "Mt. Battle Ho-Oh"
+
+[card]
+title = "MT. BATTLE HO-OH"
+subtitle = "COLOSSEUM prize"
+body = [
+    "The HO-OH that 100 straight wins on",
+    "MT. BATTLE earned, at level 70.",
+]
+footer = ["See the deliveryman to collect it."]
+icon = "Ho-Oh"
+background = 7
+flag_id = 1073
+
+[card.japanese]
+title = "バトルやまの ホウオウ"
+subtitle = "コロシアム"
+body = ["バトルやまの ホウオウを", "プレゼント！"]
+footer = ["はいたついんから うけとってね"]
+
+[[gift]]
+species = "Ho-Oh"
+event = "E225"
+level = 70
+moves = ["Recover", "Fire Blast", "Sunny Day", "Swift"]
+origin = "Sapphire"
+method = "CXD"
+
+# COLOSSEUM writes its own language's name for Mt. Battle, which the move to
+# a GBA game cuts to 7 characters (5 in Japanese).
+[gift.trainer]
+name = { Japanese = "バトルやま", English = "MATTLE", French = "MT BATA", Italian = "MONTE L", German = "DUELLBE", Spanish = "ERNESTO" }
+gender = "male"
+id = 10048

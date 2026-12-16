@@ -1,0 +1,53 @@
+# A Pokemon Center New York distribution (PKHeX EncounterGift3NY,
+# BACD_U_AX): the player picks one; the trainer name is one of the
+# machines this distribution used, the trainer id one from 1 to 2999 (the
+# range PKHeX accepts) and the trainer's gender the player's.
+# Machines: PCNYc, PCNYd.
+label = "PCNY Pokémon Box 2004"
+languages = ["English", "French", "Italian", "German", "Spanish"]
+
+[card]
+title = "PCNY POKéMON BOX"
+subtitle = "Pick one"
+body = [
+    "FLYGON, SEVIPER with an APICOT",
+    "BERRY, or ABSOL with a SALAC or",
+    "(with WISH) a GANLON BERRY.",
+]
+footer = ["See the deliveryman to choose."]
+icon = "Absol"
+background = 5
+flag_id = 1139
+
+[pokemon]
+origin = "Ruby"
+language = "English"
+method = "BACD_U_AX"
+trainer = { name = { pick = ["PCNYc", "PCNYd"] }, gender = "player", id = [1, 2999] }
+
+[[gift]]
+species = "Flygon"
+event = "E133"
+level = 45
+moves = ["Sand Tomb", "Crunch", "Dragon Breath", "Screech"]
+
+[[gift]]
+species = "Seviper"
+event = "E134"
+level = 30
+moves = ["Poison Tail", "Screech", "Glare", "Crunch"]
+held_item = "Apicot Berry"
+
+[[gift]]
+species = "Absol"
+event = "E135"
+level = 35
+moves = ["Razor Wind", "Bite", "Swords Dance", "Spite"]
+held_item = "Salac Berry"
+
+[[gift]]
+species = "Absol"
+event = "E136"
+level = 35
+moves = ["Razor Wind", "Bite", "Swords Dance", "Wish"]
+held_item = "Ganlon Berry"

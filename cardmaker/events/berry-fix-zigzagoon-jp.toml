@@ -1,0 +1,37 @@
+# The shiny Zigzagoon of the Japanese Berry Program Update (PKHeX
+# EncountersWC3): its trainer is サファイア (male) or ルビー (female),
+# from the same random call.
+label = "Berry Fix Zigzagoon (JP)"
+
+[card]
+title = "Berry Fix ZIGZAGOON"
+subtitle = "From Japan"
+body = [
+    "The shiny ZIGZAGOON of the Japanese",
+    "Berry Program Update, holding a",
+    "LIECHI BERRY.",
+]
+footer = ["See the deliveryman to collect it."]
+icon = "Zigzagoon"
+background = 3
+flag_id = 1107
+
+[card.japanese]
+title = "きのみ プログラム"
+subtitle = "ジグザグマ"
+body = ["いろちがいの ジグザグマ", "チイラのみを もっているよ"]
+footer = ["はいたついんから うけとってね"]
+
+[[gift]]
+species = "Zigzagoon"
+event = "E004"
+level = 5
+moves = ["Tackle", "Growl", "Tail Whip"]
+held_item = "Liechi Berry"
+origin = "Sapphire"
+language = "Japanese"
+method = "BACD_RBCD"
+[gift.trainer]
+name = { by = "D3", values = ["サファイア", "ルビー"] }
+gender = "D3"
+id = 21121

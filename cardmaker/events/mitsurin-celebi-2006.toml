@@ -1,0 +1,33 @@
+# The Mitsurin Celebi of 2006 (PKHeX EncountersWC3, BACD_R_A).
+label = "Mitsurin Celebi 2006"
+
+[card]
+title = "MITSURIN CELEBI"
+subtitle = "From Japan"
+body = [
+    "A CELEBI from its trainer MITSURIN,",
+    "given in the summer of 2006.",
+]
+footer = ["See the deliveryman to collect it."]
+icon = "Celebi"
+background = 4
+flag_id = 1122
+
+[card.japanese]
+title = "ミツリン セレビィ"
+subtitle = "プレゼント"
+body = ["ミツリンの セレビィを", "プレゼント！"]
+footer = ["はいたついんから うけとってね"]
+
+[[gift]]
+species = "Celebi"
+event = "E022"
+level = 10
+moves = ["Leech Seed", "Recover", "Heal Bell", "Safeguard"]
+origin = "Ruby"
+language = "Japanese"
+method = "BACD_R_A"
+[gift.trainer]
+name = "ミツリン"
+gender = "S7"
+id = 60720

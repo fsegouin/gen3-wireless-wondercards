@@ -1,0 +1,36 @@
+# The 2006 Tanabata Jirachi (PKHeX EncountersWC3, BACD_R_A).
+# Its berry is one of two; the split is not known, so even.
+label = "Tanabata Jirachi 2006"
+
+[card]
+title = "TANABATA JIRACHI 2006"
+subtitle = "From Japan"
+body = [
+    "The JIRACHI of the 2006 Tanabata",
+    "festival, holding a SALAC or a",
+    "GANLON BERRY.",
+]
+footer = ["See the deliveryman to collect it."]
+icon = "Jirachi"
+background = 2
+flag_id = 1121
+
+[card.japanese]
+title = "たなばた ジラーチ"
+subtitle = "プレゼント"
+body = ["2006ねんの たなばたの", "ジラーチを プレゼント！", "カムラか リュガのみを", "もっているよ"]
+footer = ["はいたついんから うけとってね"]
+
+[[gift]]
+species = "Jirachi"
+event = "E021"
+level = 5
+moves = ["Wish", "Confusion", "Rest"]
+held_item = { pick = ["Salac Berry", "Ganlon Berry"] }
+origin = "Ruby"
+language = "Japanese"
+method = "BACD_R_A"
+[gift.trainer]
+name = "タナバタ"
+gender = "S7"
+id = 60707

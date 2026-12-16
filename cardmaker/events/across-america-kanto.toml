@@ -1,0 +1,61 @@
+# The 10th anniversary tour of America (PKHeX EncountersWC3, trainer id 10):
+# the player picks one. Never shiny; the trainer's gender is bit 7 of the call
+# after the IVs, inverted.
+label = "Across America Kanto"
+
+[card]
+title = "ACROSS AMERICA: KANTO"
+subtitle = "Pick one"
+body = [
+    "BULBASAUR, CHARIZARD, BLASTOISE,",
+    "PIKACHU, ALAKAZAM or DRAGONITE",
+    "of the 10th anniversary tour,",
+    "each at level 70.",
+]
+footer = ["See the deliveryman to choose."]
+icon = "Charizard"
+background = 4
+flag_id = 1125
+
+[card.japanese]
+title = "10しゅうねん ツアー"
+subtitle = "カントー"
+body = ["アメリカ ツアーの ポケモン", "すきな 1ぴきを どうぞ！"]
+footer = ["はいたついんで えらんでね"]
+
+[pokemon]
+level = 70
+origin = "Ruby"
+language = "English"
+method = "BACD_R_A"
+trainer = { name = "10 ANIV", gender = "S7", id = 10 }
+
+[[gift]]
+species = "Bulbasaur"
+event = "E059"
+moves = ["Sweet Scent", "Growth", "Solar Beam", "Synthesis"]
+
+[[gift]]
+species = "Charizard"
+event = "E060"
+moves = ["Wing Attack", "Slash", "Dragon Rage", "Fire Spin"]
+
+[[gift]]
+species = "Blastoise"
+event = "E061"
+moves = ["Protect", "Rain Dance", "Skull Bash", "Hydro Pump"]
+
+[[gift]]
+species = "Pikachu"
+event = "E062"
+moves = ["Thunderbolt", "Agility", "Thunder", "Light Screen"]
+
+[[gift]]
+species = "Alakazam"
+event = "E063"
+moves = ["Future Sight", "Calm Mind", "Psychic", "Trick"]
+
+[[gift]]
+species = "Dragonite"
+event = "E067"
+moves = ["Agility", "Safeguard", "Wing Attack", "Outrage"]

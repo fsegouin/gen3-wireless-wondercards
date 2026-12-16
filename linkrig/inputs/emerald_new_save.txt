@@ -1,0 +1,22 @@
+# Emerald: from blank flash to the first save, in the moving truck.
+wait 600
+press A                 # skip the intro
+wait 300
+press START             # title screen
+wait 300
+press A                 # NEW GAME
+wait 120
+press A 60              # Birch's speech, BOY, up to the naming screen
+wait 120
+press A                 # naming screen: type "A"
+press START             # cursor to OK
+press A                 # OK
+press A 29              # "So it's A?" YES, closing speech
+wait 900
+press START             # in the truck: start menu
+press DOWN 2            # SAVE
+press A
+wait 240
+press A                 # "Would you like to save the game?" YES
+wait 600
+shot saved

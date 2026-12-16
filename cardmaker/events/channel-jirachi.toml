@@ -1,0 +1,35 @@
+# The Jirachi of the Pokemon Channel bonus (PKHeX EncountersWC3, Channel):
+# GameCube random numbers pick its secret id, PID, berry, game, trainer's
+# gender and IVs.
+label = "Pokémon Channel Jirachi"
+
+[card]
+title = "CHANNEL JIRACHI"
+subtitle = "Pokémon Channel gift"
+body = [
+    "The JIRACHI of POKéMON CHANNEL,",
+    "holding a SALAC or GANLON BERRY.",
+]
+footer = ["See the deliveryman to collect it."]
+icon = "Jirachi"
+background = 2
+flag_id = 1069
+
+[card.japanese]
+title = "CHANNEL ジラーチ"
+subtitle = "ポケモンチャンネル"
+body = ["ポケモンチャンネルの", "ジラーチを プレゼント！"]
+footer = ["はいたついんから うけとってね"]
+
+[[gift]]
+species = "Jirachi"
+event = "E003"
+level = 5
+moves = ["Wish", "Confusion", "Rest"]
+language = "English"
+met_level = 0
+method = "Channel"
+
+[gift.trainer]
+name = "CHANNEL"
+id = 40122

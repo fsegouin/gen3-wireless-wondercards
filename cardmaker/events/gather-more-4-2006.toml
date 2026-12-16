@@ -1,0 +1,44 @@
+# A Japanese Pokemon Center "Gather More Pokemon!" campaign (PKHeX
+# EncounterGift3JPN, BACD_R_A): the player picks one, with the moves the
+# page lists. The trainer is one of the campaign's stores, the trainer's
+# gender bit 7 of the call after the IVs, inverted.
+label = "PCJP Gather More 4 (2006)"
+
+[card]
+title = "GATHER MORE POKéMON 4"
+subtitle = "Pick one"
+body = [
+    "BULBASAUR, CHARMANDER or SQUIRTLE",
+]
+footer = ["See the deliveryman to choose."]
+icon = "Bulbasaur"
+background = 1
+flag_id = 1150
+
+[card.japanese]
+title = "ポケモンを あつめよう"
+subtitle = "だい4かい"
+body = ["ポケモンセンターの", "ポケモンを ひとつ どうぞ！"]
+footer = ["はいたついんで えらんでね"]
+
+[pokemon]
+level = 10
+origin = "Ruby"
+language = "Japanese"
+method = "BACD_R_A"
+trainer = { name = { pick = ["トウキョー", "ヨコハマ", "ナゴヤ", "オーサカ", "フクオカ", "サッポロ"] }, gender = "S7", id = 60227 }
+
+[[gift]]
+species = "Bulbasaur"
+event = "E195"
+moves = ["Tackle", "Growl", "Leech Seed", "Vine Whip"]
+
+[[gift]]
+species = "Charmander"
+event = "E196"
+moves = ["Scratch", "Growl", "Ember"]
+
+[[gift]]
+species = "Squirtle"
+event = "E197"
+moves = ["Tackle", "Tail Whip", "Bubble", "Withdraw"]

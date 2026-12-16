@@ -1,0 +1,60 @@
+# The Pokemon Trade and Battle Day of 2004 in American Toys R Us stores: a
+# cartridge of Pokemon caught in the wild, traded one each. The card gives
+# each the PID and IVs its stored seed makes (Method 1 or 4), as caught.
+# The FireRed cartridge's Pokemon.
+label = "Trade & Battle Day 2004 FR"
+languages = ["English", "French", "Italian", "German", "Spanish"]
+
+[card]
+title = "TRADE & BATTLE DAY"
+subtitle = "FireRed set: pick one"
+body = [
+    "EKANS, ODDISH, PSYDUCK or",
+    "GROWLITHE, caught by JEREMY in",
+    "FIRERED.",
+]
+footer = ["See the deliveryman to choose."]
+icon = "Growlithe"
+background = 3
+flag_id = 1155
+
+[pokemon]
+origin = "FireRed"
+language = "English"
+trainer = { name = "JEREMY", gender = "female", id = 24680 }
+
+[[gift]]
+species = "Ekans"
+event = "E226"
+level = 14
+moves = ["Wrap", "Leer", "Poison Sting", "Bite"]
+met_location = 111
+method = "Method_4"
+seed = 0x8c824e55
+
+[[gift]]
+species = "Oddish"
+event = "E229"
+level = 26
+moves = ["Poison Powder", "Stun Spore", "Sleep Powder", "Acid"]
+met_location = 115
+method = "Method_4"
+seed = 0xbf1befae
+
+[[gift]]
+species = "Psyduck"
+event = "E230"
+level = 27
+moves = ["Tail Whip", "Disable", "Confusion", "Screech"]
+met_location = 139
+method = "Method_4"
+seed = 0xdbe36b4e
+
+[[gift]]
+species = "Growlithe"
+event = "E231"
+level = 32
+moves = ["Leer", "Odor Sleuth", "Take Down", "Flame Wheel"]
+met_location = 135
+method = "Method_1"
+seed = 0x4d98af62

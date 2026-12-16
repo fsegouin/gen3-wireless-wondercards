@@ -1,0 +1,71 @@
+# Party of the Decade, Legends: the 10th anniversary gifts of the American
+# Pokemon Center (PKHeX EncountersWC3, trainer id 6808). The player
+# picks one. Never shiny; the trainer's gender is bit 7 of the call after
+# the IVs, inverted.
+label = "Party of Decade Legends"
+
+[card]
+title = "PARTY OF THE DECADE: LEGENDS"
+subtitle = "Pick one"
+body = [
+    "ARTICUNO, ZAPDOS, MOLTRES, RAIKOU,",
+    "ENTEI, SUICUNE, LATIAS or LATIOS,",
+    "each at level 70.",
+]
+footer = ["See the deliveryman to choose."]
+icon = "Articuno"
+background = 6
+flag_id = 1049
+
+[card.japanese]
+title = "10しゅうねん でんせつ"
+subtitle = "ひとつ えらんでね"
+body = ["10しゅうねんの ポケモンから", "すきな 1ぴきを どうぞ！"]
+footer = ["はいたついんから うけとってね"]
+
+[pokemon]
+level = 70
+origin = "Ruby"
+language = "English"
+method = "BACD_R_A"
+trainer = { name = "10 ANIV", gender = "S7", id = 6808 }
+
+[[gift]]
+species = "Articuno"
+event = "E044"
+moves = ["Agility", "Mind Reader", "Ice Beam", "Reflect"]
+
+[[gift]]
+species = "Zapdos"
+event = "E045"
+moves = ["Agility", "Detect", "Drill Peck", "Charge"]
+
+[[gift]]
+species = "Moltres"
+event = "E046"
+moves = ["Agility", "Endure", "Flamethrower", "Safeguard"]
+
+[[gift]]
+species = "Raikou"
+event = "E051"
+moves = ["Quick Attack", "Spark", "Reflect", "Crunch"]
+
+[[gift]]
+species = "Entei"
+event = "E052"
+moves = ["Fire Spin", "Stomp", "Flamethrower", "Swagger"]
+
+[[gift]]
+species = "Suicune"
+event = "E053"
+moves = ["Gust", "Aurora Beam", "Mist", "Mirror Coat"]
+
+[[gift]]
+species = "Latias"
+event = "E057"
+moves = ["Mist Ball", "Psychic", "Recover", "Charm"]
+
+[[gift]]
+species = "Latios"
+event = "E058"
+moves = ["Luster Purge", "Psychic", "Recover", "Dragon Dance"]

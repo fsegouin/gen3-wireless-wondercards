@@ -1,0 +1,65 @@
+# A Japanese Pokemon Center "Gather More Pokemon!" campaign (PKHeX
+# EncounterGift3JPN, BACD_R_A): the player picks one, with the moves the
+# page lists. The trainer is one of the campaign's stores, the trainer's
+# gender bit 7 of the call after the IVs, inverted.
+label = "PCJP Gather More 6 (1 of 2)"
+
+[card]
+title = "GATHER MORE POKéMON 6"
+subtitle = "Pick one (1 of 2)"
+body = [
+    "PIKACHU, HOOTHOOT, MAREEP, AIPOM,",
+    "SUNKERN, WOBBUFFET or PINECO",
+]
+footer = ["See the deliveryman to choose."]
+icon = "Pikachu"
+background = 1
+flag_id = 1153
+
+[card.japanese]
+title = "ポケモンを あつめよう"
+subtitle = "だい6かい 1"
+body = ["ポケモンセンターの", "ポケモンを ひとつ どうぞ！"]
+footer = ["はいたついんで えらんでね"]
+
+[pokemon]
+level = 10
+origin = "Ruby"
+language = "Japanese"
+method = "BACD_R_A"
+trainer = { name = { pick = ["トウキョー", "ヨコハマ", "ナゴヤ", "オーサカ", "フクオカ"] }, gender = "S7", id = 60505 }
+
+[[gift]]
+species = "Pikachu"
+event = "E165"
+moves = ["Thunder Shock", "Growl", "Tail Whip", "Thunder Wave"]
+
+[[gift]]
+species = "Hoothoot"
+event = "E166"
+moves = ["Tackle", "Growl", "Foresight"]
+
+[[gift]]
+species = "Mareep"
+event = "E167"
+moves = ["Tackle", "Growl", "Thunder Shock"]
+
+[[gift]]
+species = "Aipom"
+event = "E168"
+moves = ["Scratch", "Tail Whip", "Sand Attack"]
+
+[[gift]]
+species = "Sunkern"
+event = "E169"
+moves = ["Absorb", "Growth"]
+
+[[gift]]
+species = "Wobbuffet"
+event = "E170"
+moves = ["Counter", "Mirror Coat", "Safeguard", "Destiny Bond"]
+
+[[gift]]
+species = "Pineco"
+event = "E171"
+moves = ["Tackle", "Protect", "Self-Destruct"]

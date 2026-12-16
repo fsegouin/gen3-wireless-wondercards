@@ -1,0 +1,37 @@
+# The Deoxys of the DOEL distribution (PKHeX EncountersWC3). It needs
+# the fateful encounter flag to obey; never shiny; the trainer's gender is
+# bit 7 of the call after the IVs, inverted.
+label = "DOEL Deoxys 2006"
+
+[card]
+title = "DOEL DEOXYS"
+subtitle = "A visitor from space"
+body = [
+    "The DEOXYS of the DOEL tour, knowing",
+    "PSYCHO BOOST and RECOVER.",
+]
+footer = ["See the deliveryman to collect it."]
+icon = "Deoxys"
+background = 6
+flag_id = 1051
+
+[card.japanese]
+title = "DOEL デオキシス"
+subtitle = "うちゅうから"
+body = ["うちゅうから きた", "デオキシスを プレゼント！"]
+footer = ["はいたついんから うけとってね"]
+
+[[gift]]
+species = "Deoxys"
+event = "E037"
+level = 70
+moves = ["Cosmic Power", "Recover", "Psycho Boost", "Hyper Beam"]
+origin = "Ruby"
+language = "English"
+method = "BACD_R_A"
+fateful = true
+
+[gift.trainer]
+name = "DOEL"
+gender = "S7"
+id = 28606

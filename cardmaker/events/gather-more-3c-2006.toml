@@ -1,0 +1,55 @@
+# A Japanese Pokemon Center "Gather More Pokemon!" campaign (PKHeX
+# EncounterGift3JPN, BACD_R_A): the player picks one, with the moves the
+# page lists. The trainer is one of the campaign's stores, the trainer's
+# gender bit 7 of the call after the IVs, inverted.
+label = "PCJP Gather More 3 (3 of 4)"
+
+[card]
+title = "GATHER MORE POKéMON 3"
+subtitle = "Pick one (3 of 4)"
+body = [
+    "ELECTABUZZ, MAGMAR, TAUROS, MURKROW",
+    "or MISDREAVUS",
+]
+footer = ["See the deliveryman to choose."]
+icon = "Electabuzz"
+background = 1
+flag_id = 1148
+
+[card.japanese]
+title = "ポケモンを あつめよう"
+subtitle = "だい3かい 3"
+body = ["ポケモンセンターの", "ポケモンを ひとつ どうぞ！"]
+footer = ["はいたついんで えらんでね"]
+
+[pokemon]
+level = 10
+origin = "Ruby"
+language = "Japanese"
+method = "BACD_R_A"
+trainer = { name = { pick = ["トウキョー", "ヨコハマ", "ナゴヤ", "オーサカ", "フクオカ", "サッポロ"] }, gender = "S7", id = 60114 }
+
+[[gift]]
+species = "Electabuzz"
+event = "E208"
+moves = ["Quick Attack", "Leer", "Thunder Punch"]
+
+[[gift]]
+species = "Magmar"
+event = "E209"
+moves = ["Ember", "Leer", "Smog", "Fire Punch"]
+
+[[gift]]
+species = "Tauros"
+event = "E210"
+moves = ["Tackle", "Tail Whip", "Rage", "Horn Attack"]
+
+[[gift]]
+species = "Murkrow"
+event = "E211"
+moves = ["Peck", "Astonish"]
+
+[[gift]]
+species = "Misdreavus"
+event = "E212"
+moves = ["Growl", "Psywave", "Spite"]

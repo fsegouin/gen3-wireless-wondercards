@@ -1,0 +1,37 @@
+# The Deoxys of the SPACE C distribution (PKHeX EncountersWC3). It needs
+# the fateful encounter flag to obey; never shiny; the trainer's gender is
+# bit 7 of the call after the IVs, inverted.
+label = "SPACE C Deoxys 2006"
+
+[card]
+title = "SPACE C DEOXYS"
+subtitle = "A visitor from space"
+body = [
+    "The DEOXYS of SPACE C, knowing",
+    "PSYCHO BOOST and RECOVER.",
+]
+footer = ["See the deliveryman to collect it."]
+icon = "Deoxys"
+background = 5
+flag_id = 1052
+
+[card.japanese]
+title = "SPACE C デオキシス"
+subtitle = "うちゅうから"
+body = ["うちゅうから きた", "デオキシスを プレゼント！"]
+footer = ["はいたついんから うけとってね"]
+
+[[gift]]
+species = "Deoxys"
+event = "E038"
+level = 70
+moves = ["Cosmic Power", "Recover", "Psycho Boost", "Hyper Beam"]
+origin = "Ruby"
+language = "English"
+method = "BACD_R_A"
+fateful = true
+
+[gift.trainer]
+name = "SPACE C"
+gender = "S7"
+id = 10

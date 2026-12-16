@@ -1,0 +1,30 @@
+# FireRed / LeafGreen: collect the saved WONDER CARD's gift from the
+# deliveryman, then save. The save continues on the tile below him.
+wait 600
+press A                 # skip the intro
+wait 300
+press START             # title screen
+wait 300
+shot main_menu
+press A                 # CONTINUE
+wait 400
+shot arrived
+press UP                # face the deliveryman
+wait 30
+press A                 # talk to him
+wait 120
+shot talk
+# B moves the gift's messages on, and does nothing once they are closed.
+press B 20
+wait 60
+shot after_gift
+press START
+wait 120
+press DOWN 2            # SAVE
+press A
+wait 240
+press A                 # save the game: YES
+wait 240
+press A                 # overwrite the saved file: YES
+wait 600
+shot saved

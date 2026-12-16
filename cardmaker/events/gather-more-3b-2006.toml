@@ -1,0 +1,55 @@
+# A Japanese Pokemon Center "Gather More Pokemon!" campaign (PKHeX
+# EncounterGift3JPN, BACD_R_A): the player picks one, with the moves the
+# page lists. The trainer is one of the campaign's stores, the trainer's
+# gender bit 7 of the call after the IVs, inverted.
+label = "PCJP Gather More 3 (2 of 4)"
+
+[card]
+title = "GATHER MORE POKéMON 3"
+subtitle = "Pick one (2 of 4)"
+body = [
+    "SLOWPOKE, SHELLDER, CHANSEY,",
+    "KANGASKHAN or SCYTHER",
+]
+footer = ["See the deliveryman to choose."]
+icon = "Slowpoke"
+background = 1
+flag_id = 1147
+
+[card.japanese]
+title = "ポケモンを あつめよう"
+subtitle = "だい3かい 2"
+body = ["ポケモンセンターの", "ポケモンを ひとつ どうぞ！"]
+footer = ["はいたついんで えらんでね"]
+
+[pokemon]
+level = 10
+origin = "Ruby"
+language = "Japanese"
+method = "BACD_R_A"
+trainer = { name = { pick = ["トウキョー", "ヨコハマ", "ナゴヤ", "オーサカ", "フクオカ", "サッポロ"] }, gender = "S7", id = 60114 }
+
+[[gift]]
+species = "Slowpoke"
+event = "E203"
+moves = ["Curse", "Yawn", "Tackle", "Growl"]
+
+[[gift]]
+species = "Shellder"
+event = "E204"
+moves = ["Tackle", "Withdraw", "Icicle Spear"]
+
+[[gift]]
+species = "Chansey"
+event = "E205"
+moves = ["Pound", "Growl", "Tail Whip", "Refresh"]
+
+[[gift]]
+species = "Kangaskhan"
+event = "E206"
+moves = ["Comet Punch", "Leer", "Bite"]
+
+[[gift]]
+species = "Scyther"
+event = "E207"
+moves = ["Quick Attack", "Leer", "Focus Energy"]

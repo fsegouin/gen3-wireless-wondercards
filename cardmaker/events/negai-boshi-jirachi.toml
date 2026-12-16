@@ -1,0 +1,38 @@
+# The Japanese Negai Boshi (wishing star) Jirachi (PKHeX EncountersWC3,
+# BACD_TA): a Japanese Pokemon that any game receives as one. Never shiny.
+label = "Negai Boshi Jirachi 2003"
+
+[card]
+title = "NEGAI BOSHI JIRACHI"
+subtitle = "From Japan"
+body = [
+    "A Japanese JIRACHI, the wishing star",
+    "of NEGAI BOSHI, at level 5, holding a",
+    "SALAC or a GANLON BERRY.",
+]
+footer = ["See the deliveryman to collect it."]
+icon = "Jirachi"
+background = 2
+flag_id = 1103
+
+[card.japanese]
+title = "ネガイボシ ジラーチ"
+subtitle = "ねがいぼし"
+body = ["ねがいぼしの", "ジラーチを プレゼント！", "カムラか リュガのみを", "もっているよ"]
+footer = ["はいたついんから うけとってね"]
+
+[[gift]]
+species = "Jirachi"
+event = "E005"
+level = 5
+moves = ["Wish", "Confusion", "Rest"]
+origin = "Ruby"
+language = "Japanese"
+method = "BACD_TA"
+# One of the two berries; the event's split is not known, so even.
+held_item = { pick = ["Salac Berry", "Ganlon Berry"] }
+
+[gift.trainer]
+name = "ネガイボシ"
+gender = "male"
+id = 30719

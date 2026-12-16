@@ -1,0 +1,36 @@
+# The Jirachi of Pokémon Festa 2005 (PKHeX EncountersWC3, trainer タナバタ,
+# BACD_R_A). Its berry is one of two; the split is not known, so even.
+label = "Festa Jirachi 2005"
+
+[card]
+title = "FESTA JIRACHI 2005"
+subtitle = "From Japan"
+body = [
+    "The JIRACHI of Pokémon Festa 2005,",
+    "holding a PETAYA or an APICOT",
+    "BERRY.",
+]
+footer = ["See the deliveryman to collect it."]
+icon = "Jirachi"
+background = 2
+flag_id = 1115
+
+[card.japanese]
+title = "フェスタ ジラーチ"
+subtitle = "プレゼント"
+body = ["ポケモンフェスタ2005の", "ジラーチを プレゼント！", "ヤタピか ズアのみを", "もっているよ"]
+footer = ["はいたついんから うけとってね"]
+
+[[gift]]
+species = "Jirachi"
+event = "E013"
+level = 5
+moves = ["Wish", "Confusion", "Rest"]
+held_item = { pick = ["Petaya Berry", "Apicot Berry"] }
+origin = "Ruby"
+language = "Japanese"
+method = "BACD_R_A"
+[gift.trainer]
+name = "タナバタ"
+gender = "female"
+id = 50707

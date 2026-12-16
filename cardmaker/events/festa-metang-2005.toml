@@ -1,0 +1,35 @@
+# The Japanese Metang of Pokémon Festa 2005 (PKHeX EncountersWC3, trainer
+# フェスタ, BACD_R_A); ROCKS Metang is its American twin.
+label = "Festa Metang 2005"
+
+[card]
+title = "FESTA METANG"
+subtitle = "From Japan"
+body = [
+    "The METANG of Pokémon Festa 2005,",
+    "wearing the NATIONAL RIBBON.",
+]
+footer = ["See the deliveryman to collect it."]
+icon = "Metang"
+background = 7
+flag_id = 1117
+
+[card.japanese]
+title = "フェスタ メタング"
+subtitle = "リボンつき"
+body = ["ナショナルリボンを つけた", "メタングを プレゼント！"]
+footer = ["はいたついんから うけとってね"]
+
+[[gift]]
+species = "Metang"
+event = "E014"
+level = 30
+moves = ["Take Down", "Confusion", "Metal Claw", "Refresh"]
+ribbons = ["National"]
+origin = "Ruby"
+language = "Japanese"
+method = "BACD_R_A"
+[gift.trainer]
+name = "フェスタ"
+gender = "male"
+id = 2005

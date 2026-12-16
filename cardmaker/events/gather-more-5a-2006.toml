@@ -1,0 +1,70 @@
+# A Japanese Pokemon Center "Gather More Pokemon!" campaign (PKHeX
+# EncounterGift3JPN, BACD_R_A): the player picks one, with the moves the
+# page lists. The trainer is one of the campaign's stores, the trainer's
+# gender bit 7 of the call after the IVs, inverted.
+label = "PCJP Gather More 5 (1 of 2)"
+
+[card]
+title = "GATHER MORE POKéMON 5"
+subtitle = "Pick one (1 of 2)"
+body = [
+    "PIKACHU, LOTAD, SEEDOT, SURSKIT,",
+    "SKITTY, SABLEYE, MAWILE or MEDITITE",
+]
+footer = ["See the deliveryman to choose."]
+icon = "Pikachu"
+background = 1
+flag_id = 1151
+
+[card.japanese]
+title = "ポケモンを あつめよう"
+subtitle = "だい5かい 1"
+body = ["ポケモンセンターの", "ポケモンを ひとつ どうぞ！"]
+footer = ["はいたついんで えらんでね"]
+
+[pokemon]
+level = 10
+origin = "Ruby"
+language = "Japanese"
+method = "BACD_R_A"
+trainer = { name = { pick = ["トウキョー", "ヨコハマ", "ナゴヤ", "オーサカ", "フクオカ", "サッポロ"] }, gender = "S7", id = 60321 }
+
+[[gift]]
+species = "Pikachu"
+event = "E179"
+moves = ["Thunder Shock", "Growl", "Tail Whip", "Thunder Wave"]
+
+[[gift]]
+species = "Lotad"
+event = "E180"
+moves = ["Astonish", "Growl", "Absorb"]
+
+[[gift]]
+species = "Seedot"
+event = "E181"
+moves = ["Bide", "Harden", "Growth"]
+
+[[gift]]
+species = "Surskit"
+event = "E182"
+moves = ["Bubble", "Quick Attack"]
+
+[[gift]]
+species = "Skitty"
+event = "E183"
+moves = ["Growl", "Tackle", "Tail Whip", "Attract"]
+
+[[gift]]
+species = "Sableye"
+event = "E184"
+moves = ["Leer", "Scratch", "Foresight", "Night Shade"]
+
+[[gift]]
+species = "Mawile"
+event = "E185"
+moves = ["Astonish", "Fake Tears"]
+
+[[gift]]
+species = "Meditite"
+event = "E186"
+moves = ["Bide", "Meditate", "Confusion"]

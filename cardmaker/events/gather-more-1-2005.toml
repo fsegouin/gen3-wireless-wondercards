@@ -1,0 +1,44 @@
+# A Japanese Pokemon Center "Gather More Pokemon!" campaign (PKHeX
+# EncounterGift3JPN, BACD_R_A): the player picks one, with the moves the
+# page lists. The trainer is one of the campaign's stores, the trainer's
+# gender bit 7 of the call after the IVs, inverted.
+label = "PCJP Gather More 1 (2005)"
+
+[card]
+title = "GATHER MORE POKéMON 1"
+subtitle = "Pick one"
+body = [
+    "TREECKO, TORCHIC or MUDKIP",
+]
+footer = ["See the deliveryman to choose."]
+icon = "Treecko"
+background = 1
+flag_id = 1144
+
+[card.japanese]
+title = "ポケモンを あつめよう"
+subtitle = "だい1かい"
+body = ["ポケモンセンターの", "ポケモンを ひとつ どうぞ！"]
+footer = ["はいたついんで えらんでね"]
+
+[pokemon]
+level = 10
+origin = "Ruby"
+language = "Japanese"
+method = "BACD_R_A"
+trainer = { name = { pick = ["トウキョー", "ヨコハマ", "ナゴヤ", "オーサカ", "フクオカ", "サッポロ"] }, gender = "S7", id = 51126 }
+
+[[gift]]
+species = "Treecko"
+event = "E220"
+moves = ["Pound", "Leer", "Absorb"]
+
+[[gift]]
+species = "Torchic"
+event = "E221"
+moves = ["Scratch", "Growl", "Focus Energy", "Ember"]
+
+[[gift]]
+species = "Mudkip"
+event = "E222"
+moves = ["Tackle", "Growl", "Mud-Slap", "Water Gun"]

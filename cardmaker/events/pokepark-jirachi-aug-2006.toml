@@ -1,0 +1,33 @@
+# The second PokéPark Jirachi of 2006 (PKHeX EncountersWC3, trainer id 60830).
+label = "PokéPark Jirachi Aug 06 TW"
+
+[card]
+title = "POKéPARK JIRACHI"
+subtitle = "From Taiwan"
+body = [
+    "The JIRACHI of the POKéPARK in",
+    "Taiwan, August 2006, at level 30.",
+]
+footer = ["See the deliveryman to collect it."]
+icon = "Jirachi"
+background = 2
+flag_id = 1124
+
+[card.japanese]
+title = "ポケパーク ジラーチ"
+subtitle = "プレゼント"
+body = ["ポケパークの ジラーチを", "プレゼント！"]
+footer = ["はいたついんから うけとってね"]
+
+[[gift]]
+species = "Jirachi"
+event = "E024"
+level = 30
+moves = ["Wish", "Psychic", "Helping Hand", "Rest"]
+origin = "Ruby"
+language = "Japanese"
+method = "BACD_R_A"
+[gift.trainer]
+name = "ポケパーク"
+gender = "D3"
+id = 60830

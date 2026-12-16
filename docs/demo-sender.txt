@@ -1,0 +1,14 @@
+# The sender in the README's demo (docs/demo.gif), recorded with
+# linkrig/record.py --sender-input: from power on, it waits until Emerald's
+# side of the demo (docs/demo-emerald.txt) is on its main menu, where the GIF
+# starts, picks Berry Fix Zigzagoon (US) in the menu, and starts sending.
+wait 1750
+hold L 4                # UTILITIES: L goes round from the first section
+wait 26
+hold L 4                # EXTRAS
+wait 26
+hold L 4                # DISCS
+wait 40
+hold UP 4               # round to the section's last event, Berry Fix Zigzagoon (US)
+wait 50
+press A                 # start sending

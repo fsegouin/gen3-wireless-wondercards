@@ -1,0 +1,37 @@
+# The MYSTRY Mew (PKHeX EncountersWC3, BACD_M): one of the 86 seeds its
+# distribution used, one to four Mew along at five calls each; the trainer's
+# gender is (call / 3) & 1 of the call after the IVs.
+label = "MYSTRY Mew 2006"
+
+[card]
+title = "MYSTRY MEW"
+subtitle = "A rare visitor"
+body = [
+    "The MEW of the MYSTRY distribution,",
+    "at level 10.",
+]
+footer = ["See the deliveryman to collect it."]
+icon = "Mew"
+background = 1
+flag_id = 1054
+
+[card.japanese]
+title = "MYSTRY ミュウ"
+subtitle = "まぼろしの ポケモン"
+body = ["まぼろしの ポケモン", "ミュウを プレゼント！"]
+footer = ["はいたついんから うけとってね"]
+
+[[gift]]
+species = "Mew"
+event = "E001"
+level = 10
+moves = ["Pound", "Transform"]
+origin = "Ruby"
+language = "English"
+method = "BACD_M"
+fateful = true
+
+[gift.trainer]
+name = "MYSTRY"
+gender = "D3"
+id = 6930

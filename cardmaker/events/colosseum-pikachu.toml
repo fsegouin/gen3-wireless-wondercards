@@ -1,0 +1,36 @@
+# The Pikachu of the Japanese Colosseum bonus disc (PKHeX
+# EncounterGift3Colo): COLOSSEUM's random numbers, never shiny, its
+# Japanese names padded as the GameCube writes them.
+label = "Colosseum Pikachu (JP)"
+
+[card]
+title = "COLOSSEUM PIKACHU"
+subtitle = "Bonus disc gift"
+body = [
+    "A Japanese PIKACHU from the COLOSSEUM",
+    "bonus disc, at level 10.",
+]
+footer = ["See the deliveryman to collect it."]
+icon = "Pikachu"
+background = 5
+flag_id = 1071
+
+[card.japanese]
+title = "コロシアム ピカチュウ"
+subtitle = "ボーナスディスク"
+body = ["コロシアムの ピカチュウを", "プレゼント！"]
+footer = ["はいたついんから うけとってね"]
+
+[[gift]]
+species = "Pikachu"
+event = "E223"
+level = 10
+moves = ["Thunder Shock", "Growl", "Tail Whip", "Thunder Wave"]
+origin = "Ruby"
+language = "Japanese"
+method = "CXD"
+
+[gift.trainer]
+name = "コロシアム"
+gender = "male"
+id = 31121

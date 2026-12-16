@@ -1,0 +1,34 @@
+# The Yokohama Pikachu of 2005 (PKHeX EncountersWC3, BACD_R_A).
+label = "Yokohama Pikachu 2005"
+
+[card]
+title = "YOKOHAMA PIKACHU"
+subtitle = "From Japan"
+body = [
+    "The surfing PIKACHU of Yokohama,",
+    "holding a LIGHT BALL.",
+]
+footer = ["See the deliveryman to collect it."]
+icon = "Pikachu"
+background = 1
+flag_id = 1111
+
+[card.japanese]
+title = "ヨコハマ ピカチュウ"
+subtitle = "プレゼント"
+body = ["なみのり ピカチュウ", "でんきだまを もっているよ"]
+footer = ["はいたついんから うけとってね"]
+
+[[gift]]
+species = "Pikachu"
+event = "E009"
+level = 10
+moves = ["Thunder Shock", "Growl", "Thunder Wave", "Surf"]
+held_item = "Light Ball"
+origin = "Ruby"
+language = "Japanese"
+method = "BACD_R_A"
+[gift.trainer]
+name = "ヨコハマ"
+gender = "male"
+id = 50319

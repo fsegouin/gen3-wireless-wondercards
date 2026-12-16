@@ -1,0 +1,49 @@
+# The Wish Eggs of the Pokemon Center New York (PKHeX EncounterGift3NY,
+# Method_2), for FireRed and LeafGreen: the player picks one. Each Egg is
+# the player's, knows WISH and has the fateful encounter flag.
+label = "PCNY Wish Eggs 2004"
+games = ["FireRed", "LeafGreen"]
+languages = ["English", "French", "Italian", "German", "Spanish"]
+
+[card]
+title = "PCNY WISH EGGS"
+subtitle = "Pick one"
+body = [
+    "An EGG that knows WISH: FARFETCH'D,",
+    "DROWZEE, EXEGGCUTE, LICKITUNG,",
+    "CHANSEY or KANGASKHAN.",
+]
+footer = ["See the deliveryman to choose."]
+icon = "Egg"
+background = 4
+flag_id = 1104
+
+[pokemon]
+egg = true
+method = "Method_2"
+fateful = true
+
+[[gift]]
+species = "Farfetch'd"
+event = "E096"
+moves = ["Yawn", "Wish"]
+[[gift]]
+species = "Drowzee"
+event = "E097"
+moves = ["Belly Drum", "Wish"]
+[[gift]]
+species = "Exeggcute"
+event = "E098"
+moves = ["Sweet Scent", "Wish"]
+[[gift]]
+species = "Lickitung"
+event = "E099"
+moves = ["Heal Bell", "Wish"]
+[[gift]]
+species = "Chansey"
+event = "E100"
+moves = ["Sweet Scent", "Wish"]
+[[gift]]
+species = "Kangaskhan"
+event = "E101"
+moves = ["Yawn", "Wish"]

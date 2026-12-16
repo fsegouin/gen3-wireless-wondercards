@@ -1,0 +1,1225 @@
+{
+  "wishmkr-jirachi": {
+    "wc3": "Jirachi (WISHMKR Event).wc3",
+    "input": "pickup",
+    "source": "tools/native-cards/eventmon.s EVENT_WISHMKR_JIRACHI: TID 20043, level 5, F_WISHMKR_ITEM | F_ENGLISH",
+    "flags_set": ["mystery_gift_done"],
+    "pokemon": {
+      "species": 409,
+      "national_dex": 385,
+      "level": 5,
+      "ot_name": "WISHMKR",
+      "ot_id": 20043,
+      "secret_id": 0,
+      "moves": [273, 93, 156, 0],
+      "met_location": 255,
+      "met_level": 5,
+      "met_game": 2,
+      "ball": 4,
+      "egg": false,
+      "fateful": false,
+      "ribbons": 0,
+      "language": 2,
+      "held_item": [169, 170],
+      "ot_gender": 0
+    },
+    "rng": {
+      "seed": "16-bit",
+      "anti_shiny": false,
+      "extra": "wishmkr_item"
+    }
+  },
+  "10-aniv-celebi": {
+    "wc3": "Celebi (10 ANIV Event).wc3",
+    "input": "pickup",
+    "source": "tools/native-cards/eventmon.s EVENT_10_ANIV_CELEBI: TID 10, level 70, F_ANTI_SHINY | F_GENDER_BIT7 | F_ENGLISH",
+    "flags_set": ["mystery_gift_done"],
+    "pokemon": {
+      "species": 251,
+      "national_dex": 251,
+      "level": 70,
+      "ot_name": "10 ANIV",
+      "ot_id": 10,
+      "secret_id": 0,
+      "moves": [246, 248, 226, 195],
+      "met_location": 255,
+      "met_level": 70,
+      "met_game": 2,
+      "ball": 4,
+      "egg": false,
+      "fateful": false,
+      "ribbons": 0,
+      "language": 2,
+      "held_item": 0,
+      "ot_gender": [0, 1]
+    },
+    "rng": {
+      "seed": "16-bit",
+      "anti_shiny": true,
+      "extra": "ot_gender_bit7"
+    }
+  },
+  "10-aniv-kanto-bulbasaur": {
+    "wc3": "Party of the Decade - Kanto (10 ANIV Event).wc3",
+    "input": "pickup",
+    "source": "tools/native-cards/eventmon.s 10_ANIV_KANTO (Pokemon 1 offered): TID 6808, level 70, F_ANTI_SHINY | F_GENDER_BIT7 | F_ENGLISH; English name set for the first 6 (en_names)",
+    "flags_set": ["mystery_gift_done"],
+    "choice": 1,
+    "pokemon": {
+      "species": 1,
+      "national_dex": 1,
+      "level": 70,
+      "ot_name": "10 ANIV",
+      "ot_id": 6808,
+      "secret_id": 0,
+      "moves": [230, 74, 76, 235],
+      "met_location": 255,
+      "met_level": 70,
+      "met_game": 2,
+      "ball": 4,
+      "egg": false,
+      "fateful": false,
+      "ribbons": 0,
+      "language": 2,
+      "held_item": 0,
+      "ot_gender": [0, 1],
+      "nickname": "BULBASAUR"
+    },
+    "rng": {
+      "seed": "16-bit",
+      "anti_shiny": true,
+      "extra": "ot_gender_bit7"
+    }
+  },
+  "10-aniv-kanto-charizard": {
+    "wc3": "Party of the Decade - Kanto (10 ANIV Event).wc3",
+    "input": "pickup",
+    "source": "tools/native-cards/eventmon.s 10_ANIV_KANTO (Pokemon 2 offered): TID 6808, level 70, F_ANTI_SHINY | F_GENDER_BIT7 | F_ENGLISH; English name set for the first 6 (en_names)",
+    "flags_set": ["mystery_gift_done"],
+    "choice": 2,
+    "pokemon": {
+      "species": 6,
+      "national_dex": 6,
+      "level": 70,
+      "ot_name": "10 ANIV",
+      "ot_id": 6808,
+      "secret_id": 0,
+      "moves": [17, 163, 82, 83],
+      "met_location": 255,
+      "met_level": 70,
+      "met_game": 2,
+      "ball": 4,
+      "egg": false,
+      "fateful": false,
+      "ribbons": 0,
+      "language": 2,
+      "held_item": 0,
+      "ot_gender": [0, 1],
+      "nickname": "CHARIZARD"
+    },
+    "rng": {
+      "seed": "16-bit",
+      "anti_shiny": true,
+      "extra": "ot_gender_bit7"
+    }
+  },
+  "10-aniv-kanto-blastoise": {
+    "wc3": "Party of the Decade - Kanto (10 ANIV Event).wc3",
+    "input": "pickup",
+    "source": "tools/native-cards/eventmon.s 10_ANIV_KANTO (Pokemon 3 offered): TID 6808, level 70, F_ANTI_SHINY | F_GENDER_BIT7 | F_ENGLISH; English name set for the first 6 (en_names)",
+    "flags_set": ["mystery_gift_done"],
+    "choice": 3,
+    "pokemon": {
+      "species": 9,
+      "national_dex": 9,
+      "level": 70,
+      "ot_name": "10 ANIV",
+      "ot_id": 6808,
+      "secret_id": 0,
+      "moves": [182, 240, 130, 56],
+      "met_location": 255,
+      "met_level": 70,
+      "met_game": 2,
+      "ball": 4,
+      "egg": false,
+      "fateful": false,
+      "ribbons": 0,
+      "language": 2,
+      "held_item": 0,
+      "ot_gender": [0, 1],
+      "nickname": "BLASTOISE"
+    },
+    "rng": {
+      "seed": "16-bit",
+      "anti_shiny": true,
+      "extra": "ot_gender_bit7"
+    }
+  },
+  "10-aniv-kanto-pikachu": {
+    "wc3": "Party of the Decade - Kanto (10 ANIV Event).wc3",
+    "input": "pickup",
+    "source": "tools/native-cards/eventmon.s 10_ANIV_KANTO (Pokemon 4 offered): TID 6808, level 70, F_ANTI_SHINY | F_GENDER_BIT7 | F_ENGLISH; English name set for the first 6 (en_names)",
+    "flags_set": ["mystery_gift_done"],
+    "choice": 4,
+    "pokemon": {
+      "species": 25,
+      "national_dex": 25,
+      "level": 70,
+      "ot_name": "10 ANIV",
+      "ot_id": 6808,
+      "secret_id": 0,
+      "moves": [85, 87, 113, 19],
+      "met_location": 255,
+      "met_level": 70,
+      "met_game": 2,
+      "ball": 4,
+      "egg": false,
+      "fateful": false,
+      "ribbons": 0,
+      "language": 2,
+      "held_item": 0,
+      "ot_gender": [0, 1],
+      "nickname": "PIKACHU"
+    },
+    "rng": {
+      "seed": "16-bit",
+      "anti_shiny": true,
+      "extra": "ot_gender_bit7"
+    }
+  },
+  "10-aniv-kanto-alakazam": {
+    "wc3": "Party of the Decade - Kanto (10 ANIV Event).wc3",
+    "input": "pickup",
+    "source": "tools/native-cards/eventmon.s 10_ANIV_KANTO (Pokemon 5 offered): TID 6808, level 70, F_ANTI_SHINY | F_GENDER_BIT7 | F_ENGLISH; English name set for the first 6 (en_names)",
+    "flags_set": ["mystery_gift_done"],
+    "choice": 5,
+    "pokemon": {
+      "species": 65,
+      "national_dex": 65,
+      "level": 70,
+      "ot_name": "10 ANIV",
+      "ot_id": 6808,
+      "secret_id": 0,
+      "moves": [248, 347, 94, 271],
+      "met_location": 255,
+      "met_level": 70,
+      "met_game": 2,
+      "ball": 4,
+      "egg": false,
+      "fateful": false,
+      "ribbons": 0,
+      "language": 2,
+      "held_item": 0,
+      "ot_gender": [0, 1],
+      "nickname": "ALAKAZAM"
+    },
+    "rng": {
+      "seed": "16-bit",
+      "anti_shiny": true,
+      "extra": "ot_gender_bit7"
+    }
+  },
+  "10-aniv-kanto-dragonite": {
+    "wc3": "Party of the Decade - Kanto (10 ANIV Event).wc3",
+    "input": "pickup",
+    "source": "tools/native-cards/eventmon.s 10_ANIV_KANTO (Pokemon 6 offered): TID 6808, level 70, F_ANTI_SHINY | F_GENDER_BIT7 | F_ENGLISH; English name set for the first 6 (en_names)",
+    "flags_set": ["mystery_gift_done"],
+    "choice": 6,
+    "pokemon": {
+      "species": 149,
+      "national_dex": 149,
+      "level": 70,
+      "ot_name": "10 ANIV",
+      "ot_id": 6808,
+      "secret_id": 0,
+      "moves": [97, 219, 17, 200],
+      "met_location": 255,
+      "met_level": 70,
+      "met_game": 2,
+      "ball": 4,
+      "egg": false,
+      "fateful": false,
+      "ribbons": 0,
+      "language": 2,
+      "held_item": 0,
+      "ot_gender": [0, 1],
+      "nickname": "DRAGONITE"
+    },
+    "rng": {
+      "seed": "16-bit",
+      "anti_shiny": true,
+      "extra": "ot_gender_bit7"
+    }
+  },
+  "10-aniv-legends-articuno": {
+    "wc3": "Party of the Decade - Legends (10 ANIV Event).wc3",
+    "input": "pickup",
+    "source": "tools/native-cards/eventmon.s 10_ANIV_LEGENDS (Pokemon 1 offered): TID 6808, level 70, F_ANTI_SHINY | F_GENDER_BIT7 | F_ENGLISH; English name set for the first 3 (en_names)",
+    "flags_set": ["mystery_gift_done"],
+    "choice": 1,
+    "pokemon": {
+      "species": 144,
+      "national_dex": 144,
+      "level": 70,
+      "ot_name": "10 ANIV",
+      "ot_id": 6808,
+      "secret_id": 0,
+      "moves": [97, 170, 58, 115],
+      "met_location": 255,
+      "met_level": 70,
+      "met_game": 2,
+      "ball": 4,
+      "egg": false,
+      "fateful": false,
+      "ribbons": 0,
+      "language": 2,
+      "held_item": 0,
+      "ot_gender": [0, 1],
+      "nickname": "ARTICUNO"
+    },
+    "rng": {
+      "seed": "16-bit",
+      "anti_shiny": true,
+      "extra": "ot_gender_bit7"
+    }
+  },
+  "10-aniv-legends-zapdos": {
+    "wc3": "Party of the Decade - Legends (10 ANIV Event).wc3",
+    "input": "pickup",
+    "source": "tools/native-cards/eventmon.s 10_ANIV_LEGENDS (Pokemon 2 offered): TID 6808, level 70, F_ANTI_SHINY | F_GENDER_BIT7 | F_ENGLISH; English name set for the first 3 (en_names)",
+    "flags_set": ["mystery_gift_done"],
+    "choice": 2,
+    "pokemon": {
+      "species": 145,
+      "national_dex": 145,
+      "level": 70,
+      "ot_name": "10 ANIV",
+      "ot_id": 6808,
+      "secret_id": 0,
+      "moves": [97, 197, 65, 268],
+      "met_location": 255,
+      "met_level": 70,
+      "met_game": 2,
+      "ball": 4,
+      "egg": false,
+      "fateful": false,
+      "ribbons": 0,
+      "language": 2,
+      "held_item": 0,
+      "ot_gender": [0, 1],
+      "nickname": "ZAPDOS"
+    },
+    "rng": {
+      "seed": "16-bit",
+      "anti_shiny": true,
+      "extra": "ot_gender_bit7"
+    }
+  },
+  "10-aniv-legends-moltres": {
+    "wc3": "Party of the Decade - Legends (10 ANIV Event).wc3",
+    "input": "pickup",
+    "source": "tools/native-cards/eventmon.s 10_ANIV_LEGENDS (Pokemon 3 offered): TID 6808, level 70, F_ANTI_SHINY | F_GENDER_BIT7 | F_ENGLISH; English name set for the first 3 (en_names)",
+    "flags_set": ["mystery_gift_done"],
+    "choice": 3,
+    "pokemon": {
+      "species": 146,
+      "national_dex": 146,
+      "level": 70,
+      "ot_name": "10 ANIV",
+      "ot_id": 6808,
+      "secret_id": 0,
+      "moves": [97, 203, 53, 219],
+      "met_location": 255,
+      "met_level": 70,
+      "met_game": 2,
+      "ball": 4,
+      "egg": false,
+      "fateful": false,
+      "ribbons": 0,
+      "language": 2,
+      "held_item": 0,
+      "ot_gender": [0, 1],
+      "nickname": "MOLTRES"
+    },
+    "rng": {
+      "seed": "16-bit",
+      "anti_shiny": true,
+      "extra": "ot_gender_bit7"
+    }
+  },
+  "10-aniv-legends-raikou": {
+    "wc3": "Party of the Decade - Legends (10 ANIV Event).wc3",
+    "input": "pickup",
+    "source": "tools/native-cards/eventmon.s 10_ANIV_LEGENDS (Pokemon 4 offered): TID 6808, level 70, F_ANTI_SHINY | F_GENDER_BIT7 | F_ENGLISH; English name set for the first 3 (en_names)",
+    "flags_set": ["mystery_gift_done"],
+    "choice": 4,
+    "pokemon": {
+      "species": 243,
+      "national_dex": 243,
+      "level": 70,
+      "ot_name": "10 ANIV",
+      "ot_id": 6808,
+      "secret_id": 0,
+      "moves": [98, 209, 115, 242],
+      "met_location": 255,
+      "met_level": 70,
+      "met_game": 2,
+      "ball": 4,
+      "egg": false,
+      "fateful": false,
+      "ribbons": 0,
+      "language": 2,
+      "held_item": 0,
+      "ot_gender": [0, 1]
+    },
+    "rng": {
+      "seed": "16-bit",
+      "anti_shiny": true,
+      "extra": "ot_gender_bit7"
+    }
+  },
+  "10-aniv-legends-entei": {
+    "wc3": "Party of the Decade - Legends (10 ANIV Event).wc3",
+    "input": "pickup",
+    "source": "tools/native-cards/eventmon.s 10_ANIV_LEGENDS (Pokemon 5 offered): TID 6808, level 70, F_ANTI_SHINY | F_GENDER_BIT7 | F_ENGLISH; English name set for the first 3 (en_names)",
+    "flags_set": ["mystery_gift_done"],
+    "choice": 5,
+    "pokemon": {
+      "species": 244,
+      "national_dex": 244,
+      "level": 70,
+      "ot_name": "10 ANIV",
+      "ot_id": 6808,
+      "secret_id": 0,
+      "moves": [83, 23, 53, 207],
+      "met_location": 255,
+      "met_level": 70,
+      "met_game": 2,
+      "ball": 4,
+      "egg": false,
+      "fateful": false,
+      "ribbons": 0,
+      "language": 2,
+      "held_item": 0,
+      "ot_gender": [0, 1]
+    },
+    "rng": {
+      "seed": "16-bit",
+      "anti_shiny": true,
+      "extra": "ot_gender_bit7"
+    }
+  },
+  "10-aniv-legends-suicune": {
+    "wc3": "Party of the Decade - Legends (10 ANIV Event).wc3",
+    "input": "pickup",
+    "source": "tools/native-cards/eventmon.s 10_ANIV_LEGENDS (Pokemon 6 offered): TID 6808, level 70, F_ANTI_SHINY | F_GENDER_BIT7 | F_ENGLISH; English name set for the first 3 (en_names)",
+    "flags_set": ["mystery_gift_done"],
+    "choice": 6,
+    "pokemon": {
+      "species": 245,
+      "national_dex": 245,
+      "level": 70,
+      "ot_name": "10 ANIV",
+      "ot_id": 6808,
+      "secret_id": 0,
+      "moves": [16, 62, 54, 243],
+      "met_location": 255,
+      "met_level": 70,
+      "met_game": 2,
+      "ball": 4,
+      "egg": false,
+      "fateful": false,
+      "ribbons": 0,
+      "language": 2,
+      "held_item": 0,
+      "ot_gender": [0, 1]
+    },
+    "rng": {
+      "seed": "16-bit",
+      "anti_shiny": true,
+      "extra": "ot_gender_bit7"
+    }
+  },
+  "10-aniv-legends-latias": {
+    "wc3": "Party of the Decade - Legends (10 ANIV Event).wc3",
+    "input": "pickup",
+    "source": "tools/native-cards/eventmon.s 10_ANIV_LEGENDS (Pokemon 7 offered): TID 6808, level 70, F_ANTI_SHINY | F_GENDER_BIT7 | F_ENGLISH; English name set for the first 3 (en_names)",
+    "flags_set": ["mystery_gift_done"],
+    "choice": 7,
+    "pokemon": {
+      "species": 407,
+      "national_dex": 380,
+      "level": 70,
+      "ot_name": "10 ANIV",
+      "ot_id": 6808,
+      "secret_id": 0,
+      "moves": [296, 94, 105, 204],
+      "met_location": 255,
+      "met_level": 70,
+      "met_game": 2,
+      "ball": 4,
+      "egg": false,
+      "fateful": false,
+      "ribbons": 0,
+      "language": 2,
+      "held_item": 0,
+      "ot_gender": [0, 1]
+    },
+    "rng": {
+      "seed": "16-bit",
+      "anti_shiny": true,
+      "extra": "ot_gender_bit7"
+    }
+  },
+  "10-aniv-legends-latios": {
+    "wc3": "Party of the Decade - Legends (10 ANIV Event).wc3",
+    "input": "pickup",
+    "source": "tools/native-cards/eventmon.s 10_ANIV_LEGENDS (Pokemon 8 offered): TID 6808, level 70, F_ANTI_SHINY | F_GENDER_BIT7 | F_ENGLISH; English name set for the first 3 (en_names)",
+    "flags_set": ["mystery_gift_done"],
+    "choice": 8,
+    "pokemon": {
+      "species": 408,
+      "national_dex": 381,
+      "level": 70,
+      "ot_name": "10 ANIV",
+      "ot_id": 6808,
+      "secret_id": 0,
+      "moves": [295, 94, 105, 349],
+      "met_location": 255,
+      "met_level": 70,
+      "met_game": 2,
+      "ball": 4,
+      "egg": false,
+      "fateful": false,
+      "ribbons": 0,
+      "language": 2,
+      "held_item": 0,
+      "ot_gender": [0, 1]
+    },
+    "rng": {
+      "seed": "16-bit",
+      "anti_shiny": true,
+      "extra": "ot_gender_bit7"
+    }
+  },
+  "10-aniv-johto-hoenn-typhlosion": {
+    "wc3": "Party of the Decade - Johto & Hoenn (10 ANIV Event).wc3",
+    "input": "pickup",
+    "source": "tools/native-cards/eventmon.s 10_ANIV_JOHTO_HOENN (Pokemon 1 offered): TID 6808, level 70, F_ANTI_SHINY | F_GENDER_BIT7 | F_ENGLISH; English name set for the first 5 (en_names)",
+    "flags_set": ["mystery_gift_done"],
+    "choice": 1,
+    "pokemon": {
+      "species": 157,
+      "national_dex": 157,
+      "level": 70,
+      "ot_name": "10 ANIV",
+      "ot_id": 6808,
+      "secret_id": 0,
+      "moves": [98, 172, 129, 53],
+      "met_location": 255,
+      "met_level": 70,
+      "met_game": 2,
+      "ball": 4,
+      "egg": false,
+      "fateful": false,
+      "ribbons": 0,
+      "language": 2,
+      "held_item": 0,
+      "ot_gender": [0, 1],
+      "nickname": "TYPHLOSION"
+    },
+    "rng": {
+      "seed": "16-bit",
+      "anti_shiny": true,
+      "extra": "ot_gender_bit7"
+    }
+  },
+  "10-aniv-johto-hoenn-espeon": {
+    "wc3": "Party of the Decade - Johto & Hoenn (10 ANIV Event).wc3",
+    "input": "pickup",
+    "source": "tools/native-cards/eventmon.s 10_ANIV_JOHTO_HOENN (Pokemon 2 offered): TID 6808, level 70, F_ANTI_SHINY | F_GENDER_BIT7 | F_ENGLISH; English name set for the first 5 (en_names)",
+    "flags_set": ["mystery_gift_done"],
+    "choice": 2,
+    "pokemon": {
+      "species": 196,
+      "national_dex": 196,
+      "level": 70,
+      "ot_name": "10 ANIV",
+      "ot_id": 6808,
+      "secret_id": 0,
+      "moves": [60, 244, 94, 234],
+      "met_location": 255,
+      "met_level": 70,
+      "met_game": 2,
+      "ball": 4,
+      "egg": false,
+      "fateful": false,
+      "ribbons": 0,
+      "language": 2,
+      "held_item": 0,
+      "ot_gender": [0, 1],
+      "nickname": "ESPEON"
+    },
+    "rng": {
+      "seed": "16-bit",
+      "anti_shiny": true,
+      "extra": "ot_gender_bit7"
+    }
+  },
+  "10-aniv-johto-hoenn-umbreon": {
+    "wc3": "Party of the Decade - Johto & Hoenn (10 ANIV Event).wc3",
+    "input": "pickup",
+    "source": "tools/native-cards/eventmon.s 10_ANIV_JOHTO_HOENN (Pokemon 3 offered): TID 6808, level 70, F_ANTI_SHINY | F_GENDER_BIT7 | F_ENGLISH; English name set for the first 5 (en_names)",
+    "flags_set": ["mystery_gift_done"],
+    "choice": 3,
+    "pokemon": {
+      "species": 197,
+      "national_dex": 197,
+      "level": 70,
+      "ot_name": "10 ANIV",
+      "ot_id": 6808,
+      "secret_id": 0,
+      "moves": [185, 212, 103, 236],
+      "met_location": 255,
+      "met_level": 70,
+      "met_game": 2,
+      "ball": 4,
+      "egg": false,
+      "fateful": false,
+      "ribbons": 0,
+      "language": 2,
+      "held_item": 0,
+      "ot_gender": [0, 1],
+      "nickname": "UMBREON"
+    },
+    "rng": {
+      "seed": "16-bit",
+      "anti_shiny": true,
+      "extra": "ot_gender_bit7"
+    }
+  },
+  "10-aniv-johto-hoenn-tyranitar": {
+    "wc3": "Party of the Decade - Johto & Hoenn (10 ANIV Event).wc3",
+    "input": "pickup",
+    "source": "tools/native-cards/eventmon.s 10_ANIV_JOHTO_HOENN (Pokemon 4 offered): TID 6808, level 70, F_ANTI_SHINY | F_GENDER_BIT7 | F_ENGLISH; English name set for the first 5 (en_names)",
+    "flags_set": ["mystery_gift_done"],
+    "choice": 4,
+    "pokemon": {
+      "species": 248,
+      "national_dex": 248,
+      "level": 70,
+      "ot_name": "10 ANIV",
+      "ot_id": 6808,
+      "secret_id": 0,
+      "moves": [37, 184, 242, 89],
+      "met_location": 255,
+      "met_level": 70,
+      "met_game": 2,
+      "ball": 4,
+      "egg": false,
+      "fateful": false,
+      "ribbons": 0,
+      "language": 2,
+      "held_item": 0,
+      "ot_gender": [0, 1],
+      "nickname": "TYRANITAR"
+    },
+    "rng": {
+      "seed": "16-bit",
+      "anti_shiny": true,
+      "extra": "ot_gender_bit7"
+    }
+  },
+  "10-aniv-johto-hoenn-blaziken": {
+    "wc3": "Party of the Decade - Johto & Hoenn (10 ANIV Event).wc3",
+    "input": "pickup",
+    "source": "tools/native-cards/eventmon.s 10_ANIV_JOHTO_HOENN (Pokemon 5 offered): TID 6808, level 70, F_ANTI_SHINY | F_GENDER_BIT7 | F_ENGLISH; English name set for the first 5 (en_names)",
+    "flags_set": ["mystery_gift_done"],
+    "choice": 5,
+    "pokemon": {
+      "species": 282,
+      "national_dex": 257,
+      "level": 70,
+      "ot_name": "10 ANIV",
+      "ot_id": 6808,
+      "secret_id": 0,
+      "moves": [299, 163, 119, 327],
+      "met_location": 255,
+      "met_level": 70,
+      "met_game": 2,
+      "ball": 4,
+      "egg": false,
+      "fateful": false,
+      "ribbons": 0,
+      "language": 2,
+      "held_item": 0,
+      "ot_gender": [0, 1],
+      "nickname": "BLAZIKEN"
+    },
+    "rng": {
+      "seed": "16-bit",
+      "anti_shiny": true,
+      "extra": "ot_gender_bit7"
+    }
+  },
+  "10-aniv-johto-hoenn-absol": {
+    "wc3": "Party of the Decade - Johto & Hoenn (10 ANIV Event).wc3",
+    "input": "pickup",
+    "source": "tools/native-cards/eventmon.s 10_ANIV_JOHTO_HOENN (Pokemon 6 offered): TID 6808, level 70, F_ANTI_SHINY | F_GENDER_BIT7 | F_ENGLISH; English name set for the first 5 (en_names)",
+    "flags_set": ["mystery_gift_done"],
+    "choice": 6,
+    "pokemon": {
+      "species": 376,
+      "national_dex": 359,
+      "level": 70,
+      "ot_name": "10 ANIV",
+      "ot_id": 6808,
+      "secret_id": 0,
+      "moves": [104, 163, 248, 195],
+      "met_location": 255,
+      "met_level": 70,
+      "met_game": 2,
+      "ball": 4,
+      "egg": false,
+      "fateful": false,
+      "ribbons": 0,
+      "language": 2,
+      "held_item": 0,
+      "ot_gender": [0, 1]
+    },
+    "rng": {
+      "seed": "16-bit",
+      "anti_shiny": true,
+      "extra": "ot_gender_bit7"
+    }
+  },
+  "doel-deoxys": {
+    "wc3": "Deoxys (DOEL Event).wc3",
+    "input": "pickup",
+    "source": "tools/native-cards/eventmon.s EVENT_DOEL_DEOXYS: TID 28606, level 70, F_ANTI_SHINY | F_GENDER_BIT7 | F_FATEFUL | F_ENGLISH",
+    "flags_set": ["mystery_gift_done"],
+    "pokemon": {
+      "species": 410,
+      "national_dex": 386,
+      "level": 70,
+      "ot_name": "DOEL",
+      "ot_id": 28606,
+      "secret_id": 0,
+      "moves": [322, 105, 354, 63],
+      "met_location": 255,
+      "met_level": 70,
+      "met_game": 2,
+      "ball": 4,
+      "egg": false,
+      "fateful": true,
+      "ribbons": 0,
+      "language": 2,
+      "held_item": 0,
+      "ot_gender": [0, 1]
+    },
+    "rng": {
+      "seed": "16-bit",
+      "anti_shiny": true,
+      "extra": "ot_gender_bit7"
+    }
+  },
+  "space-c-deoxys": {
+    "wc3": "Deoxys (SPACE C Event).wc3",
+    "input": "pickup",
+    "source": "tools/native-cards/eventmon.s EVENT_SPACE_C_DEOXYS: TID 10, level 70, F_ANTI_SHINY | F_GENDER_BIT7 | F_FATEFUL | F_ENGLISH",
+    "flags_set": ["mystery_gift_done"],
+    "pokemon": {
+      "species": 410,
+      "national_dex": 386,
+      "level": 70,
+      "ot_name": "SPACE C",
+      "ot_id": 10,
+      "secret_id": 0,
+      "moves": [322, 105, 354, 63],
+      "met_location": 255,
+      "met_level": 70,
+      "met_game": 2,
+      "ball": 4,
+      "egg": false,
+      "fateful": true,
+      "ribbons": 0,
+      "language": 2,
+      "held_item": 0,
+      "ot_gender": [0, 1]
+    },
+    "rng": {
+      "seed": "16-bit",
+      "anti_shiny": true,
+      "extra": "ot_gender_bit7"
+    }
+  },
+  "aura-mew": {
+    "wc3": "Mew (Aura Event).wc3",
+    "input": "pickup",
+    "source": "tools/native-cards/eventmon.s EVENT_AURA_MEW: TID 20078, level 10, F_ANTI_SHINY | F_GENDER_BIT7 | F_FATEFUL; language left as the game's (English here)",
+    "flags_set": ["mystery_gift_done"],
+    "pokemon": {
+      "species": 151,
+      "national_dex": 151,
+      "level": 10,
+      "ot_name": "Aura",
+      "ot_id": 20078,
+      "secret_id": 0,
+      "moves": [1, 144, 0, 0],
+      "met_location": 255,
+      "met_level": 10,
+      "met_game": 2,
+      "ball": 4,
+      "egg": false,
+      "fateful": true,
+      "ribbons": 0,
+      "language": 2,
+      "held_item": 0,
+      "ot_gender": [0, 1]
+    },
+    "rng": {
+      "seed": "16-bit",
+      "anti_shiny": true,
+      "extra": "ot_gender_bit7"
+    }
+  },
+  "mystry-mew": {
+    "wc3": "Mew (MYSTRY Event).wc3",
+    "input": "pickup",
+    "source": "tools/native-cards/eventmon.s EVENT_MYSTRY_MEW: TID 6930, level 10, F_ANTI_SHINY | F_GENDER_DIV3 | F_FATEFUL | F_MYSTRY_SEEDS | F_ENGLISH",
+    "flags_set": ["mystery_gift_done"],
+    "pokemon": {
+      "species": 151,
+      "national_dex": 151,
+      "level": 10,
+      "ot_name": "MYSTRY",
+      "ot_id": 6930,
+      "secret_id": 0,
+      "moves": [1, 144, 0, 0],
+      "met_location": 255,
+      "met_level": 10,
+      "met_game": 2,
+      "ball": 4,
+      "egg": false,
+      "fateful": true,
+      "ribbons": 0,
+      "language": 2,
+      "held_item": 0,
+      "ot_gender": [0, 1]
+    },
+    "rng": {
+      "seed": "mystry",
+      "seeds": [1618, 2354, 3091, 3395, 3822, 4707, 5065, 5652, 7177, 7845, 8383, 9097, 10553, 12333, 12398, 13555, 17907, 18126, 18957, 19299, 19577, 20622, 20651, 21056, 21287, 22202, 22220, 22593, 23136, 23489, 24107, 24307, 24677, 25663, 25687, 26531, 26948, 28166, 28258, 30311, 30703, 30930, 34389, 35474, 35656, 37840, 37917, 38304, 38525, 38544, 39991, 40000, 40348, 40420, 40582, 41299, 42051, 43180, 44040, 45051, 45554, 47153, 48790, 49876, 50053, 50894, 51500, 51539, 51554, 52291, 52551, 52630, 53732, 57325, 58924, 59084, 59658, 59741, 59793, 60338, 61055, 61087, 61384, 61668, 65102, 65181],
+      "anti_shiny": true,
+      "extra": "ot_gender_div3"
+    }
+  },
+  "rocks-metang": {
+    "wc3": "Metang (ROCKS Event).wc3",
+    "input": "pickup",
+    "source": "tools/native-cards/eventmon.s EVENT_ROCKS_METANG: TID 2005, level 30, F_ANTI_SHINY | F_NATIONAL_RIBBON | F_ENGLISH; OT male (no gender flag); National Ribbon is ribbon bit 24",
+    "flags_set": ["mystery_gift_done"],
+    "pokemon": {
+      "species": 399,
+      "national_dex": 375,
+      "level": 30,
+      "ot_name": "ROCKS",
+      "ot_id": 2005,
+      "secret_id": 0,
+      "moves": [36, 93, 232, 287],
+      "met_location": 255,
+      "met_level": 30,
+      "met_game": 2,
+      "ball": 4,
+      "egg": false,
+      "fateful": false,
+      "ribbons": 16777216,
+      "language": 2,
+      "held_item": 0,
+      "ot_gender": 0
+    },
+    "rng": {
+      "seed": "16-bit",
+      "anti_shiny": true
+    }
+  },
+  "channel-jirachi": {
+    "wc3": "Jirachi (Pokémon Channel Event).wc3",
+    "input": "pickup",
+    "source": "tools/native-cards/eventmon.s EVENT_CHANNEL_JIRACHI: TID 40122, level 5, F_SEED_32 | F_CHANNEL | F_MET_LEVEL_0; secret id, berry, game and OT gender from the GameCube LCG; language left as the game's",
+    "flags_set": ["mystery_gift_done"],
+    "pokemon": {
+      "species": 409,
+      "national_dex": 385,
+      "level": 5,
+      "ot_name": "CHANNEL",
+      "ot_id": 40122,
+      "moves": [273, 93, 156, 0],
+      "met_location": 255,
+      "met_level": 0,
+      "met_game": [1, 2],
+      "ball": 4,
+      "egg": false,
+      "fateful": false,
+      "ribbons": 0,
+      "language": 2,
+      "held_item": [169, 170],
+      "ot_gender": [0, 1]
+    },
+    "rng": {
+      "method": "channel"
+    }
+  },
+  "box-eggs-swablu": {
+    "wc3": "Pokémon Box Eggs (Special Moves).wc3",
+    "input": "pickup",
+    "source": "tools/native-cards/eventmon.s EVENT_BOX_EGGS (Egg 1 offered, SWABLU): level 5, F_SEED_32 | F_EGG | F_JAPANESE | F_OT_FEMALE | F_MET_LEVEL_0, OT_ID_PLAYER_ID, OT AZUSA, named in Japanese; friendship = the species' eggCycles (src/data/pokemon/species_info.h)",
+    "flags_set": ["mystery_gift_done"],
+    "choice": 1,
+    "pokemon": {
+      "species": 358,
+      "national_dex": 333,
+      "level": 5,
+      "ot_name": "ＡＺＵＳＡ",
+      "ot_id": "player",
+      "secret_id": "player_secret",
+      "ot_gender": 1,
+      "nickname": "タマゴ",
+      "language": 1,
+      "moves": [64, 45, 206, 0],
+      "held_item": 0,
+      "met_location": 255,
+      "met_level": 0,
+      "met_game": "game",
+      "ball": 4,
+      "egg": true,
+      "egg_flag_box": true,
+      "friendship": 20,
+      "fateful": false,
+      "ribbons": 0
+    },
+    "rng": {
+      "seed": "32-bit",
+      "anti_shiny": false
+    }
+  },
+  "box-eggs-zigzagoon": {
+    "wc3": "Pokémon Box Eggs (Special Moves).wc3",
+    "input": "pickup",
+    "source": "tools/native-cards/eventmon.s EVENT_BOX_EGGS (Egg 2 offered, ZIGZAGOON): level 5, F_SEED_32 | F_EGG | F_JAPANESE | F_OT_FEMALE | F_MET_LEVEL_0, OT_ID_PLAYER_ID, OT AZUSA, named in Japanese; friendship = the species' eggCycles (src/data/pokemon/species_info.h)",
+    "flags_set": ["mystery_gift_done"],
+    "choice": 2,
+    "pokemon": {
+      "species": 288,
+      "national_dex": 263,
+      "level": 5,
+      "ot_name": "ＡＺＵＳＡ",
+      "ot_id": "player",
+      "secret_id": "player_secret",
+      "ot_gender": 1,
+      "nickname": "タマゴ",
+      "language": 1,
+      "moves": [33, 45, 39, 245],
+      "held_item": 0,
+      "met_location": 255,
+      "met_level": 0,
+      "met_game": "game",
+      "ball": 4,
+      "egg": true,
+      "egg_flag_box": true,
+      "friendship": 15,
+      "fateful": false,
+      "ribbons": 0
+    },
+    "rng": {
+      "seed": "32-bit",
+      "anti_shiny": false
+    }
+  },
+  "box-eggs-skitty": {
+    "wc3": "Pokémon Box Eggs (Special Moves).wc3",
+    "input": "pickup",
+    "source": "tools/native-cards/eventmon.s EVENT_BOX_EGGS (Egg 3 offered, SKITTY): level 5, F_SEED_32 | F_EGG | F_JAPANESE | F_OT_FEMALE | F_MET_LEVEL_0, OT_ID_PLAYER_ID, OT AZUSA, named in Japanese; friendship = the species' eggCycles (src/data/pokemon/species_info.h)",
+    "flags_set": ["mystery_gift_done"],
+    "choice": 3,
+    "pokemon": {
+      "species": 315,
+      "national_dex": 300,
+      "level": 5,
+      "ot_name": "ＡＺＵＳＡ",
+      "ot_id": "player",
+      "secret_id": "player_secret",
+      "ot_gender": 1,
+      "nickname": "タマゴ",
+      "language": 1,
+      "moves": [45, 33, 39, 6],
+      "held_item": 0,
+      "met_location": 255,
+      "met_level": 0,
+      "met_game": "game",
+      "ball": 4,
+      "egg": true,
+      "egg_flag_box": true,
+      "friendship": 15,
+      "fateful": false,
+      "ribbons": 0
+    },
+    "rng": {
+      "seed": "32-bit",
+      "anti_shiny": false
+    }
+  },
+  "box-eggs-pichu": {
+    "wc3": "Pokémon Box Eggs (Special Moves).wc3",
+    "input": "pickup",
+    "source": "tools/native-cards/eventmon.s EVENT_BOX_EGGS (Egg 4 offered, PICHU): level 5, F_SEED_32 | F_EGG | F_JAPANESE | F_OT_FEMALE | F_MET_LEVEL_0, OT_ID_PLAYER_ID, OT AZUSA, named in Japanese; friendship = the species' eggCycles (src/data/pokemon/species_info.h)",
+    "flags_set": ["mystery_gift_done"],
+    "choice": 4,
+    "pokemon": {
+      "species": 172,
+      "national_dex": 172,
+      "level": 5,
+      "ot_name": "ＡＺＵＳＡ",
+      "ot_id": "player",
+      "secret_id": "player_secret",
+      "ot_gender": 1,
+      "nickname": "タマゴ",
+      "language": 1,
+      "moves": [84, 204, 57, 0],
+      "held_item": 0,
+      "met_location": 255,
+      "met_level": 0,
+      "met_game": "game",
+      "ball": 4,
+      "egg": true,
+      "egg_flag_box": true,
+      "friendship": 10,
+      "fateful": false,
+      "ribbons": 0
+    },
+    "rng": {
+      "seed": "32-bit",
+      "anti_shiny": false
+    }
+  },
+  "colosseum-pikachu": {
+    "wc3": "Pikachu (Japanese Colosseum Bonus Disc).wc3",
+    "input": "pickup",
+    "source": "tools/native-cards/eventmon.s EVENT_COLOSSEUM_PIKACHU: TID 31121, level 10, F_SEED_32 | F_CXD | F_JAPANESE; OT and name in Japanese",
+    "flags_set": ["mystery_gift_done"],
+    "pokemon": {
+      "species": 25,
+      "national_dex": 25,
+      "level": 10,
+      "ot_name": "コロシアム",
+      "ot_id": 31121,
+      "secret_id": 0,
+      "moves": [84, 45, 39, 86],
+      "met_location": 255,
+      "met_level": 10,
+      "met_game": 2,
+      "ball": 4,
+      "egg": false,
+      "fateful": false,
+      "ribbons": 0,
+      "language": 1,
+      "held_item": 0,
+      "ot_gender": 0,
+      "nickname": "ピカチュウ"
+    },
+    "rng": {
+      "method": "colosseum"
+    }
+  },
+  "ageto-celebi": {
+    "wc3": "Celebi (Japanese Colosseum Bonus Disc).wc3",
+    "input": "pickup",
+    "source": "tools/native-cards/eventmon.s EVENT_AGETO_CELEBI: TID 31121, level 10, F_SEED_32 | F_CXD | F_JAPANESE | F_OT_FEMALE; OT and name in Japanese",
+    "flags_set": ["mystery_gift_done"],
+    "pokemon": {
+      "species": 251,
+      "national_dex": 251,
+      "level": 10,
+      "ot_name": "アゲト",
+      "ot_id": 31121,
+      "secret_id": 0,
+      "moves": [93, 105, 215, 219],
+      "met_location": 255,
+      "met_level": 10,
+      "met_game": 2,
+      "ball": 4,
+      "egg": false,
+      "fateful": false,
+      "ribbons": 0,
+      "language": 1,
+      "held_item": 0,
+      "ot_gender": 1,
+      "nickname": "セレビィ"
+    },
+    "rng": {
+      "method": "colosseum"
+    }
+  },
+  "mattle-ho-oh": {
+    "wc3": "Ho-Oh (Colosseum Mt. Battle Prize).wc3",
+    "input": "pickup",
+    "source": "tools/native-cards/eventmon.s EVENT_MATTLE_HO_OH: TID 10048, level 70, F_SEED_32 | F_CXD | F_ENGLISH, MET_GAME Sapphire",
+    "flags_set": ["mystery_gift_done"],
+    "pokemon": {
+      "species": 250,
+      "national_dex": 250,
+      "level": 70,
+      "ot_name": "MATTLE",
+      "ot_id": 10048,
+      "secret_id": 0,
+      "moves": [105, 126, 241, 129],
+      "met_location": 255,
+      "met_level": 70,
+      "met_game": 1,
+      "ball": 4,
+      "egg": false,
+      "fateful": false,
+      "ribbons": 0,
+      "language": 2,
+      "held_item": 0,
+      "ot_gender": 0
+    },
+    "rng": {
+      "method": "colosseum"
+    }
+  },
+  "starter-egg": {
+    "wc3": "Starter Egg (Random First Partner).wc3",
+    "input": "pickup",
+    "source": "tools/native-cards/starter.s pick_starter (Random() % 9 of BULBASAUR ... MUDKIP), then the game's giveegg (ScriptGiveEgg, CreateEgg in src/daycare.c: level 5, the player's OT, Japanese, named in Japanese, met at METLOC_SPECIAL_EGG 0xFD at level 0, POKE BALL, friendship = eggCycles 20 for all nine); tools/native-cards/build.mjs custom-starter-egg. Moves are the game's own for the species and are not checked",
+    "flags_set": ["mystery_gift_done"],
+    "pokemon": {
+      "species": [1, 4, 7, 152, 155, 158, 277, 280, 283],
+      "national_dex": {
+        "1": 1,
+        "4": 4,
+        "7": 7,
+        "152": 152,
+        "155": 155,
+        "158": 158,
+        "277": 252,
+        "280": 255,
+        "283": 258
+      },
+      "level": 5,
+      "ot_name": "player_name",
+      "ot_id": "player",
+      "secret_id": "player_secret",
+      "ot_gender": "player_gender",
+      "nickname": "タマゴ",
+      "language": 1,
+      "held_item": 0,
+      "met_location": 253,
+      "met_level": 0,
+      "met_game": "game",
+      "ball": 4,
+      "egg": true,
+      "egg_flag_box": true,
+      "friendship": 20,
+      "fateful": false,
+      "ribbons": 0
+    },
+    "rng": {
+      "method": "createmon",
+      "picks": [1, 4, 7, 152, 155, 158, 277, 280, 283]
+    }
+  },
+  "gift-box": {
+    "wc3": "Gift Box (Money, Rare Candies, Coins, BP).wc3",
+    "input": "pickup",
+    "source": "tools/native-cards/build.mjs custom-gift-box: FLAG_MYSTERY_GIFT_DONE, 100,000 money, 99 RARE CANDIES (item 68) with room in the bag, 1,000 COINS only with a COIN CASE (a new game has none), 100 BATTLE POINTS in Emerald only",
+    "flags_set": ["mystery_gift_done"],
+    "bag": {
+      "items": [[68, 99]]
+    },
+    "money": {
+      "money": 100000,
+      "coins": 0,
+      "battle_points": {
+        "frlg": null,
+        "emerald": 100
+      }
+    }
+  },
+  "rare-berries": {
+    "wc3": "Rare Event Berries.wc3",
+    "input": "pickup",
+    "source": "tools/native-cards/build.mjs custom-rare-berries: one ENIGMA (175), LANSAT (173) and STARF (174) BERRY, then FLAG_MYSTERY_GIFT_DONE",
+    "flags_set": ["mystery_gift_done"],
+    "bag": {
+      "berries": [[175, 1], [173, 1], [174, 1]]
+    }
+  },
+  "master-ball": {
+    "wc3": "Master Ball.wc3",
+    "input": "pickup",
+    "source": "src/events/custom-wondercards.js custom-master-ball (its script as tools/native-cards/build.mjs masterBallScript writes it): one MASTER BALL (item 1), then FLAG_MYSTERY_GIFT_DONE",
+    "flags_set": ["mystery_gift_done"],
+    "bag": {
+      "poke_balls": [[1, 1]]
+    }
+  },
+  "berry-fix-zigzagoon": {
+    "wc3": "Berry Fix Zigzagoon (EN).wc3",
+    "input": "pickup",
+    "source": "the card maker's cardmaker/events/berry-fix-zigzagoon.toml, row E025 of cardmaker/data/events.tsv: TID 30317, level 5, always shiny, trainer RUBY (female) or SAPHIRE (male), Liechi Berry",
+    "flags_set": ["mystery_gift_done"],
+    "pokemon": {
+      "species": 288,
+      "national_dex": 263,
+      "level": 5,
+      "ot_name": ["RUBY", "SAPHIRE"],
+      "ot_id": 30317,
+      "secret_id": 0,
+      "moves": [33, 45, 39, 0],
+      "met_location": 255,
+      "met_level": 5,
+      "met_game": 1,
+      "ball": 4,
+      "egg": false,
+      "fateful": false,
+      "ribbons": 0,
+      "language": 2,
+      "held_item": 168,
+      "ot_gender": [0, 1]
+    }
+  },
+  "aurora-ticket": {
+    "families": ["frlg"],
+    "input": "pickup",
+    "source": "the Aurora Ticket sender's RAM script: giveitem AURORA TICKET (371), setflag FLAG_ENABLE_SHIP_BIRTH_ISLAND (0x84B), setflag FLAG_RECEIVED_AURORA_TICKET (0x2A7)",
+    "flags_set": ["0x2A7", "0x84B"],
+    "bag": {
+      "key_items": [[371, 1]]
+    }
+  },
+  "negai-boshi-jirachi": {
+    "wc3": "Negai Boshi Jirachi 2003.wc3",
+    "input": "pickup",
+    "source": "cardmaker/events/negai-boshi-jirachi.toml (PKHeX EncountersWC3, BACD_TA), the sender's first JAPAN event: a Japanese JIRACHI, OT ネガイボシ, ID 30719, level 5, holding a SALAC or a GANLON BERRY. Its PID and IVs are left to PKHeX (--legality)",
+    "flags_set": ["mystery_gift_done"],
+    "pokemon": {
+      "species": 409,
+      "national_dex": 385,
+      "level": 5,
+      "nickname": "ジラーチ",
+      "ot_name": "ネガイボシ",
+      "ot_id": 30719,
+      "secret_id": 0,
+      "ot_gender": 0,
+      "language": 1,
+      "moves": [273, 93, 156, 0],
+      "met_location": 255,
+      "met_level": 5,
+      "met_game": 2,
+      "ball": 4,
+      "egg": false,
+      "held_item": [169, 170]
+    }
+  }
+}

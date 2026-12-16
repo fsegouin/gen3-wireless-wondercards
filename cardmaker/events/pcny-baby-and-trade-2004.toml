@@ -1,0 +1,51 @@
+# A Pokemon Center New York distribution (PKHeX EncounterGift3NY,
+# BACD_U_AX): the player picks one; the trainer name is one of the
+# machines this distribution used, the trainer id one from 1 to 2999 (the
+# range PKHeX accepts) and the trainer's gender the player's.
+# Machines: PCNYd.
+label = "PCNY Baby & Trade 2004"
+languages = ["English", "French", "Italian", "German", "Spanish"]
+
+[card]
+title = "PCNY BABY & TRADE"
+subtitle = "Pick one"
+body = [
+    "AZURILL, WYNAUT, GOREBYSS or",
+    "HUNTAIL from the POKéMON CENTER",
+    "NEW YORK.",
+]
+footer = ["See the deliveryman to choose."]
+icon = "Azurill"
+background = 2
+flag_id = 1140
+
+[pokemon]
+origin = "Ruby"
+language = "English"
+method = "BACD_U_AX"
+trainer = { name = { pick = ["PCNYd"] }, gender = "player", id = [1, 2999] }
+
+[[gift]]
+species = "Azurill"
+event = "E129"
+level = 5
+moves = ["Splash", "Charm"]
+held_item = { pick = ["Soothe Bell", "none"], weights = [1, 4] }
+
+[[gift]]
+species = "Wynaut"
+event = "E130"
+level = 5
+moves = ["Splash", "Charm", "Encore"]
+
+[[gift]]
+species = "Gorebyss"
+event = "E131"
+level = 20
+moves = ["Whirlpool", "Confusion", "Agility"]
+
+[[gift]]
+species = "Huntail"
+event = "E132"
+level = 20
+moves = ["Whirlpool", "Bite", "Screech"]

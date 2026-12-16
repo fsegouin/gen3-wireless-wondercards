@@ -1,0 +1,50 @@
+# A Japanese Pokemon Center "Gather More Pokemon!" campaign (PKHeX
+# EncounterGift3JPN, BACD_R_A): the player picks one, with the moves the
+# page lists. The trainer is one of the campaign's stores, the trainer's
+# gender bit 7 of the call after the IVs, inverted.
+label = "PCJP Gather More 3 (4 of 4)"
+
+[card]
+title = "GATHER MORE POKéMON 3"
+subtitle = "Pick one (4 of 4)"
+body = [
+    "QWILFISH, SNEASEL, DELIBIRD",
+    "or MANTINE",
+]
+footer = ["See the deliveryman to choose."]
+icon = "Qwilfish"
+background = 1
+flag_id = 1149
+
+[card.japanese]
+title = "ポケモンを あつめよう"
+subtitle = "だい3かい 4"
+body = ["ポケモンセンターの", "ポケモンを ひとつ どうぞ！"]
+footer = ["はいたついんで えらんでね"]
+
+[pokemon]
+level = 10
+origin = "Ruby"
+language = "Japanese"
+method = "BACD_R_A"
+trainer = { name = { pick = ["トウキョー", "ヨコハマ", "ナゴヤ", "オーサカ", "フクオカ", "サッポロ"] }, gender = "S7", id = 60114 }
+
+[[gift]]
+species = "Qwilfish"
+event = "E213"
+moves = ["Tackle", "Poison Sting", "Harden", "Minimize"]
+
+[[gift]]
+species = "Sneasel"
+event = "E214"
+moves = ["Scratch", "Leer", "Taunt", "Quick Attack"]
+
+[[gift]]
+species = "Delibird"
+event = "E215"
+moves = ["Present"]
+
+[[gift]]
+species = "Mantine"
+event = "E216"
+moves = ["Tackle", "Bubble", "Supersonic"]

@@ -1,0 +1,71 @@
+# The 10th anniversary tour of America (PKHeX EncountersWC3, trainer id 10):
+# the player picks one. Never shiny; the trainer's gender is bit 7 of the call
+# after the IVs, inverted.
+label = "Across America Legends"
+
+[card]
+title = "ACROSS AMERICA: LEGENDS"
+subtitle = "Pick one"
+body = [
+    "ARTICUNO, ZAPDOS, MOLTRES, RAIKOU,",
+    "ENTEI, SUICUNE, LATIAS or LATIOS",
+    "of the 10th anniversary tour,",
+    "each at level 70.",
+]
+footer = ["See the deliveryman to choose."]
+icon = "Zapdos"
+background = 4
+flag_id = 1126
+
+[card.japanese]
+title = "10しゅうねん ツアー"
+subtitle = "でんせつ"
+body = ["アメリカ ツアーの ポケモン", "すきな 1ぴきを どうぞ！"]
+footer = ["はいたついんで えらんでね"]
+
+[pokemon]
+level = 70
+origin = "Ruby"
+language = "English"
+method = "BACD_R_A"
+trainer = { name = "10 ANIV", gender = "S7", id = 10 }
+
+[[gift]]
+species = "Articuno"
+event = "E064"
+moves = ["Agility", "Mind Reader", "Ice Beam", "Reflect"]
+
+[[gift]]
+species = "Zapdos"
+event = "E065"
+moves = ["Agility", "Detect", "Drill Peck", "Charge"]
+
+[[gift]]
+species = "Moltres"
+event = "E066"
+moves = ["Agility", "Endure", "Flamethrower", "Safeguard"]
+
+[[gift]]
+species = "Raikou"
+event = "E071"
+moves = ["Quick Attack", "Spark", "Reflect", "Crunch"]
+
+[[gift]]
+species = "Entei"
+event = "E072"
+moves = ["Fire Spin", "Stomp", "Flamethrower", "Swagger"]
+
+[[gift]]
+species = "Suicune"
+event = "E073"
+moves = ["Gust", "Aurora Beam", "Mist", "Mirror Coat"]
+
+[[gift]]
+species = "Latias"
+event = "E078"
+moves = ["Mist Ball", "Psychic", "Recover", "Charm"]
+
+[[gift]]
+species = "Latios"
+event = "E079"
+moves = ["Luster Purge", "Psychic", "Recover", "Dragon Dance"]

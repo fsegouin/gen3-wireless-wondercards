@@ -1,0 +1,125 @@
+# Emerald in the README's demo (docs/demo.gif), recorded with
+# linkrig/record.py --input: linkrig/inputs/emerald_demo.txt with a part at
+# real speed on its main menu, while the sender (docs/demo-sender.txt) picks
+# the event in its menu and starts sending, and two waits played faster in the
+# GIF, so that it lasts under 30 seconds.
+wait 600
+press A                 # skip the intro
+wait 500
+press START             # title screen
+wait 500
+shot gif_x1_sender_menu
+wait 270                # the sender picks the event and starts sending
+shot gif_x4_main_menu
+press DOWN 2            # MYSTERY GIFT
+press A
+wait 120
+press A                 # WONDER CARDS
+wait 60
+press A                 # "You don't have a WONDER CARD..."
+press A                 # WIRELESS COMMUNICATION
+shot gif_x4_searching
+wait 300
+shot gif_x3_communicating
+wait 360
+shot gif_x1_completed
+wait 90
+shot gif_x6_saving
+wait 210
+press A                 # "Data will be saved. Please wait."
+wait 320
+press A                 # "Save completed."
+wait 30
+shot gif_x1_card
+wait 150
+shot gif_x12_title
+wait 150
+press B                 # leave the card
+wait 120
+press B                 # leave Mystery Gift for the title screen
+wait 600
+press START
+wait 500
+press A                 # CONTINUE
+wait 400
+shot gif_x3_arrived
+press UP                # face the deliveryman
+wait 30
+press A                 # talk to him
+wait 60
+shot gif_x1_gift
+wait 150
+shot gif_x16_to_the_pc
+wait 90
+press A                 # close the gift's message
+wait 60
+# Down the escalator: it is entered from the right.
+hold DOWN 64
+hold RIGHT 16
+hold DOWN 16
+hold LEFT 16
+wait 300
+# 1F: walk to the PC, at (10, 1), around the boy at (10, 6). Each hold ends
+# against a wall or a person, so the walk does not depend on exact timing.
+hold RIGHT 200
+hold UP 100
+hold RIGHT 100
+hold UP 100
+hold LEFT 100
+press UP                # face the PC
+press A                 # boot it up
+wait 60
+press A                 # "Which PC should be accessed?"
+wait 60
+press A                 # SOMEONE'S PC
+wait 60
+press A
+wait 60
+press A                 # "POKEMON Storage System opened."
+wait 60
+press A
+wait 120
+press DOWN 2            # MOVE POKEMON
+wait 30
+press A
+wait 180
+press UP 2              # PARTY POKEMON
+wait 30
+press A
+wait 120
+press A                 # the party's first POKEMON
+wait 60
+press DOWN              # SUMMARY
+wait 30
+press A
+wait 120
+shot gif_x1_summary
+wait 180
+shot gif_end
+wait 120
+press RIGHT             # skills
+wait 180
+press RIGHT             # moves
+wait 180
+press B                 # back to the boxes
+wait 120
+press B                 # put the party away
+wait 120
+press B                 # "Continue BOX operations?"
+wait 60
+press B                 # NO
+wait 120
+press B                 # leave the PC menu
+wait 120
+press B                 # log off
+wait 120
+press START
+wait 120
+press DOWN 2            # SAVE
+press A
+wait 240
+press A                 # save the game: YES
+wait 240
+press A                 # overwrite the saved file: YES
+wait 600
+shot saved

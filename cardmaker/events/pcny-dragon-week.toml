@@ -1,0 +1,69 @@
+# A Pokemon Center New York distribution (PKHeX EncounterGift3NY,
+# BACD_U_AX): the player picks one; the trainer name is one of the
+# machines this distribution used, the trainer id one from 1 to 2999 (the
+# range PKHeX accepts) and the trainer's gender the player's.
+# Machines: PCNYc, PCNYd.
+label = "PCNY Dragon Week 2003"
+languages = ["English", "French", "Italian", "German", "Spanish"]
+
+[card]
+title = "PCNY DRAGON WEEK"
+subtitle = "Pick one"
+body = [
+    "SEADRA (two move sets), FLYGON,",
+    "ALTARIA (two move sets) or",
+    "SALAMENCE, each holding a DRAGON",
+    "SCALE or DRAGON FANG.",
+]
+footer = ["See the deliveryman to choose."]
+icon = "Salamence"
+background = 6
+flag_id = 1102
+
+[pokemon]
+origin = "Ruby"
+language = "English"
+method = "BACD_U_AX"
+trainer = { name = { pick = ["PCNYc", "PCNYd"] }, gender = "player", id = [1, 2999] }
+
+[[gift]]
+species = "Seadra"
+event = "E156"
+level = 45
+moves = ["Dragon Rage", "Hydro Pump", "Twister", "Ice Beam"]
+held_item = "Dragon Scale"
+
+[[gift]]
+species = "Seadra"
+event = "E157"
+level = 45
+moves = ["Dragon Rage", "Hydro Pump", "Twister", "Leer"]
+held_item = "Dragon Scale"
+
+[[gift]]
+species = "Flygon"
+event = "E158"
+level = 45
+moves = ["Sand Tomb", "Crunch", "Dragon Breath", "Flamethrower"]
+held_item = "Dragon Fang"
+
+[[gift]]
+species = "Altaria"
+event = "E159"
+level = 45
+moves = ["Aerial Ace", "Dragon Breath", "Dragon Dance", "Flamethrower"]
+held_item = "Dragon Fang"
+
+[[gift]]
+species = "Altaria"
+event = "E160"
+level = 45
+moves = ["Take Down", "Dragon Breath", "Dragon Dance", "Ice Beam"]
+held_item = "Dragon Fang"
+
+[[gift]]
+species = "Salamence"
+event = "E161"
+level = 50
+moves = ["Protect", "Dragon Breath", "Thrash", "Fly"]
+held_item = "Dragon Fang"

@@ -1,0 +1,34 @@
+# The Sapporo Pikachu of 2005 (PKHeX EncountersWC3, BACD_R_A).
+label = "Sapporo Pikachu 2005"
+
+[card]
+title = "SAPPORO PIKACHU"
+subtitle = "From Japan"
+body = [
+    "The flying PIKACHU of Sapporo,",
+    "holding a LIGHT BALL.",
+]
+footer = ["See the deliveryman to collect it."]
+icon = "Pikachu"
+background = 1
+flag_id = 1114
+
+[card.japanese]
+title = "サッポロ ピカチュウ"
+subtitle = "プレゼント"
+body = ["そらとぶ ピカチュウ", "でんきだまを もっているよ"]
+footer = ["はいたついんから うけとってね"]
+
+[[gift]]
+species = "Pikachu"
+event = "E012"
+level = 10
+moves = ["Growl", "Tail Whip", "Thunder Wave", "Fly"]
+held_item = "Light Ball"
+origin = "Ruby"
+language = "Japanese"
+method = "BACD_R_A"
+[gift.trainer]
+name = "サッポロ"
+gender = "male"
+id = 50701

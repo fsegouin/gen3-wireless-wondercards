@@ -1,0 +1,31 @@
+# Japanese Emerald: ask for a WONDER CARD over the Wireless Adapter from a
+# save that holds one. When the sender sends the same card, the game says so
+# and keeps it.
+wait 600
+press A                 # skip the intro
+wait 500
+press START             # title screen
+wait 500
+press DOWN 2            # ふしぎな おくりもの (Mystery Gift)
+press A
+wait 180
+press A                 # ふしぎなカード: shows the card held
+wait 120
+shot held_card
+press A                 # "カードを どうしますか?"
+wait 90
+press A                 # よみこむ (receive)
+wait 90
+shot source_menu        # "どちらから ふしぎなカードを よみこみ ますか?"
+press A                 # ジョイスポット
+wait 120
+shot searching          # "ジョイスポットを さがしています しばらく おまちください"
+wait 360
+shot connecting         # "ジョイスポットからの へんじを まっています"
+wait 600
+shot ended              # "つうしんが しゅうりょう しました"
+wait 300
+shot result             # "おなじ ふしぎなカードを すでに もっています"
+press A
+wait 120
+shot after_result

@@ -1,0 +1,89 @@
+# The Pokemon Trade and Battle Day of 2004 in American Toys R Us stores: a
+# cartridge of Pokemon caught in the wild, traded one each. The card gives
+# each the PID and IVs its stored seed makes (Method 1 or 4), as caught.
+# The LeafGreen cartridge's Pokemon.
+label = "Trade & Battle Day 2004 LG"
+languages = ["English", "French", "Italian", "German", "Spanish"]
+
+[card]
+title = "TRADE & BATTLE DAY"
+subtitle = "LeafGreen set: pick one"
+body = [
+    "SANDSHREW, VULPIX, MACHOKE,",
+    "SLOWPOKE, HAUNTER, STARYU or",
+    "TAUROS, caught by JEREMY in",
+    "LEAFGREEN.",
+]
+footer = ["See the deliveryman to choose."]
+icon = "Vulpix"
+background = 3
+flag_id = 1156
+
+[pokemon]
+origin = "LeafGreen"
+language = "English"
+trainer = { name = "JEREMY", gender = "male", id = 13579 }
+
+[[gift]]
+species = "Sandshrew"
+event = "E227"
+level = 12
+moves = ["Scratch", "Defense Curl", "Sand Attack"]
+met_location = 111
+method = "Method_1"
+seed = 0xfdab5030
+
+[[gift]]
+species = "Vulpix"
+event = "E228"
+level = 18
+moves = ["Tail Whip", "Roar", "Quick Attack", "Will-O-Wisp"]
+met_location = 107
+method = "Method_4"
+seed = 0xc8711f9c
+
+[[gift]]
+species = "Machoke"
+event = "E232"
+level = 38
+moves = ["Seismic Toss", "Foresight", "Revenge", "Vital Throw"]
+met_location = 175
+method = "Method_4"
+seed = 0x11a090cc
+
+[[gift]]
+species = "Slowpoke"
+event = "E233"
+level = 31
+moves = ["Water Gun", "Confusion", "Disable", "Headbutt"]
+met_location = 177
+method = "Method_1"
+seed = 0x803e9e5b
+
+[[gift]]
+species = "Haunter"
+event = "E235"
+level = 23
+moves = ["Spite", "Curse", "Night Shade", "Confuse Ray"]
+met_location = 140
+method = "Method_1"
+seed = 0xdce21b94
+
+[[gift]]
+species = "Staryu"
+event = "E236"
+level = 18
+moves = ["Harden", "Water Gun", "Rapid Spin", "Recover"]
+met_location = 96
+method = "Method_4"
+seed = 0xb8224f22
+
+[[gift]]
+species = "Tauros"
+event = "E237"
+level = 25
+moves = ["Rage", "Horn Attack", "Scary Face", "Pursuit"]
+met_location = 136
+ball = "Safari Ball"
+method = "Method_4"
+seed = 0xc2a5a71f

@@ -1,0 +1,7 @@
+# The sender: switch its menu to the Japanese games and send the JAPAN
+# section's first event (Negai Boshi Jirachi 2003). Each press takes 60 frames.
+wait 120
+press SELECT            # language JPN: the sender advertises itself to Japanese games
+press R 2               # to the JAPAN section
+press A                 # start sending its first event
+shot sending

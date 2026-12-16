@@ -1,0 +1,34 @@
+# The Hadō Mew of 2005 (PKHeX EncountersWC3, BACD_R_A, fateful).
+label = "Hado Mew 2005"
+
+[card]
+title = "HADOU MEW"
+subtitle = "From Japan"
+body = [
+    "The MEW of the 2005 movie, from",
+    "its trainer HADOU.",
+]
+footer = ["See the deliveryman to collect it."]
+icon = "Mew"
+background = 4
+flag_id = 1112
+
+[card.japanese]
+title = "ハドウ ミュウ"
+subtitle = "プレゼント"
+body = ["えいがの ミュウを", "プレゼント！"]
+footer = ["はいたついんから うけとってね"]
+
+[[gift]]
+species = "Mew"
+event = "E010"
+level = 10
+moves = ["Pound", "Transform"]
+origin = "Ruby"
+language = "Japanese"
+method = "BACD_R_A"
+fateful = true
+[gift.trainer]
+name = "ハドウ"
+gender = "D3"
+id = 50716

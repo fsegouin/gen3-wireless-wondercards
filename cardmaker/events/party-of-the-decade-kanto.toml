@@ -1,0 +1,61 @@
+# Party of the Decade, Kanto: the 10th anniversary gifts of the American
+# Pokemon Center (PKHeX EncountersWC3, trainer id 6808). The player
+# picks one. Never shiny; the trainer's gender is bit 7 of the call after
+# the IVs, inverted.
+label = "Party of Decade Kanto"
+
+[card]
+title = "PARTY OF THE DECADE: KANTO"
+subtitle = "Pick one"
+body = [
+    "BULBASAUR, CHARIZARD, BLASTOISE,",
+    "PIKACHU, ALAKAZAM or DRAGONITE,",
+    "each at level 70.",
+]
+footer = ["See the deliveryman to choose."]
+icon = "Pikachu"
+background = 4
+flag_id = 1048
+
+[card.japanese]
+title = "10しゅうねん カントー"
+subtitle = "ひとつ えらんでね"
+body = ["10しゅうねんの ポケモンから", "すきな 1ぴきを どうぞ！"]
+footer = ["はいたついんから うけとってね"]
+
+[pokemon]
+level = 70
+origin = "Ruby"
+language = "English"
+method = "BACD_R_A"
+trainer = { name = "10 ANIV", gender = "S7", id = 6808 }
+
+[[gift]]
+species = "Bulbasaur"
+event = "E039"
+moves = ["Sweet Scent", "Growth", "Solar Beam", "Synthesis"]
+
+[[gift]]
+species = "Charizard"
+event = "E040"
+moves = ["Wing Attack", "Slash", "Dragon Rage", "Fire Spin"]
+
+[[gift]]
+species = "Blastoise"
+event = "E041"
+moves = ["Protect", "Rain Dance", "Skull Bash", "Hydro Pump"]
+
+[[gift]]
+species = "Pikachu"
+event = "E042"
+moves = ["Thunderbolt", "Thunder", "Light Screen", "Fly"]
+
+[[gift]]
+species = "Alakazam"
+event = "E043"
+moves = ["Future Sight", "Calm Mind", "Psychic", "Trick"]
+
+[[gift]]
+species = "Dragonite"
+event = "E047"
+moves = ["Agility", "Safeguard", "Wing Attack", "Outrage"]

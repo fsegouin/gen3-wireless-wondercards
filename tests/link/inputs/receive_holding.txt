@@ -1,0 +1,19 @@
+# Ask for a WONDER CARD over the Wireless Adapter, from a save that holds
+# one, when the game asks nothing: the card held is the one sent, or nothing
+# is sent. Ends on the outcome's last message.
+wait 600
+press A                 # skip the intro
+wait 500
+press START             # title screen
+wait 500
+press DOWN 2            # MYSTERY GIFT
+press A
+wait 120
+press A                 # WONDER CARDS: shows the card held
+wait 120
+press A                 # its menu
+wait 60
+press A                 # RECEIVE
+wait 60
+press A                 # WIRELESS COMMUNICATION
+wait 1800

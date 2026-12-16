@@ -1,0 +1,65 @@
+# A Japanese Pokemon Center "Gather More Pokemon!" campaign (PKHeX
+# EncounterGift3JPN, BACD_R_A): the player picks one, with the moves the
+# page lists. The trainer is one of the campaign's stores, the trainer's
+# gender bit 7 of the call after the IVs, inverted.
+label = "PCJP Gather More 6 (2 of 2)"
+
+[card]
+title = "GATHER MORE POKéMON 6"
+subtitle = "Pick one (2 of 2)"
+body = [
+    "GLIGAR, SNUBBULL, SHUCKLE, TEDDIURSA,",
+    "HOUNDOUR, STANTLER or SMEARGLE",
+]
+footer = ["See the deliveryman to choose."]
+icon = "Gligar"
+background = 1
+flag_id = 1154
+
+[card.japanese]
+title = "ポケモンを あつめよう"
+subtitle = "だい6かい 2"
+body = ["ポケモンセンターの", "ポケモンを ひとつ どうぞ！"]
+footer = ["はいたついんで えらんでね"]
+
+[pokemon]
+level = 10
+origin = "Ruby"
+language = "Japanese"
+method = "BACD_R_A"
+trainer = { name = { pick = ["トウキョー", "ヨコハマ", "ナゴヤ", "オーサカ", "フクオカ"] }, gender = "S7", id = 60505 }
+
+[[gift]]
+species = "Gligar"
+event = "E172"
+moves = ["Poison Sting", "Sand Attack"]
+
+[[gift]]
+species = "Snubbull"
+event = "E173"
+moves = ["Tackle", "Scary Face", "Tail Whip", "Charm"]
+
+[[gift]]
+species = "Shuckle"
+event = "E174"
+moves = ["Constrict", "Withdraw", "Wrap"]
+
+[[gift]]
+species = "Teddiursa"
+event = "E175"
+moves = ["Scratch", "Leer", "Lick"]
+
+[[gift]]
+species = "Houndour"
+event = "E176"
+moves = ["Leer", "Ember", "Howl"]
+
+[[gift]]
+species = "Stantler"
+event = "E177"
+moves = ["Tackle", "Leer"]
+
+[[gift]]
+species = "Smeargle"
+event = "E178"
+moves = ["Sketch"]

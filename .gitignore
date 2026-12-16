@@ -1,0 +1,9 @@
+# Build outputs, the agbcc checkout and its install (all under build/)
+/build/
+__pycache__/
+
+# ROM images, saves and Wonder Card files are never tracked (linkrig/ adds its own rules)
+*.gba
+*.sav
+*.wc3
+.DS_Store

@@ -1,0 +1,45 @@
+# A Pokemon Center New York distribution (PKHeX EncounterGift3NY,
+# BACD_U_AX): the player picks one; the trainer name is one of the
+# machines this distribution used, the trainer id one from 1 to 2999 (the
+# range PKHeX accepts) and the trainer's gender the player's.
+# Machines: PCNYb, PCNYc.
+label = "PCNY Evolution Stones 2003"
+languages = ["English", "French", "Italian", "German", "Spanish"]
+
+[card]
+title = "PCNY EVOLUTION STONES"
+subtitle = "Pick one"
+body = [
+    "PIKACHU, GLOOM or STARYU at",
+    "level 50, each holding the stone",
+    "that evolves it.",
+]
+footer = ["See the deliveryman to choose."]
+icon = "Pikachu"
+background = 3
+flag_id = 1132
+
+[pokemon]
+level = 50
+origin = "Ruby"
+language = "English"
+method = "BACD_U_AX"
+trainer = { name = { pick = ["PCNYb", "PCNYc"] }, gender = "player", id = [1, 2999] }
+
+[[gift]]
+species = "Pikachu"
+event = "E162"
+moves = ["Thunderbolt", "Agility", "Thunder", "Light Screen"]
+held_item = "Thunder Stone"
+
+[[gift]]
+species = "Gloom"
+event = "E163"
+moves = ["Sleep Powder", "Acid", "Moonlight", "Petal Dance"]
+held_item = { pick = ["Leaf Stone", "Sun Stone"] }
+
+[[gift]]
+species = "Staryu"
+event = "E164"
+moves = ["Minimize", "Light Screen", "Cosmic Power", "Hydro Pump"]
+held_item = "Water Stone"

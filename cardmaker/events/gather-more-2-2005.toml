@@ -1,0 +1,44 @@
+# A Japanese Pokemon Center "Gather More Pokemon!" campaign (PKHeX
+# EncounterGift3JPN, BACD_R_A): the player picks one, with the moves the
+# page lists. The trainer is one of the campaign's stores, the trainer's
+# gender bit 7 of the call after the IVs, inverted.
+label = "PCJP Gather More 2 (2005)"
+
+[card]
+title = "GATHER MORE POKéMON 2"
+subtitle = "Pick one"
+body = [
+    "CHIKORITA, CYNDAQUIL or TOTODILE",
+]
+footer = ["See the deliveryman to choose."]
+icon = "Chikorita"
+background = 1
+flag_id = 1145
+
+[card.japanese]
+title = "ポケモンを あつめよう"
+subtitle = "だい2かい"
+body = ["ポケモンセンターの", "ポケモンを ひとつ どうぞ！"]
+footer = ["はいたついんで えらんでね"]
+
+[pokemon]
+level = 10
+origin = "Ruby"
+language = "Japanese"
+method = "BACD_R_A"
+trainer = { name = { pick = ["トウキョー", "ヨコハマ", "ナゴヤ", "オーサカ", "フクオカ", "サッポロ"] }, gender = "S7", id = 51224 }
+
+[[gift]]
+species = "Chikorita"
+event = "E217"
+moves = ["Tackle", "Growl", "Razor Leaf"]
+
+[[gift]]
+species = "Cyndaquil"
+event = "E218"
+moves = ["Tackle", "Leer", "Smokescreen"]
+
+[[gift]]
+species = "Totodile"
+event = "E219"
+moves = ["Scratch", "Leer", "Rage"]

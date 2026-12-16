@@ -1,0 +1,43 @@
+# The Eggs of Pokemon Box Ruby and Sapphire (PKHeX EncountersWC3, BACD_U):
+# the player picks one. Their trainer is AZUSA; they hatch as the player's.
+label = "Pokémon Box Eggs"
+
+[card]
+title = "POKéMON BOX EGGS"
+subtitle = "Pick one"
+body = [
+    "An EGG of SWABLU, ZIGZAGOON, SKITTY",
+    "or PICHU, each with a special move.",
+]
+footer = ["See the deliveryman to choose."]
+icon = "Egg"
+background = 4
+flag_id = 1070
+
+[card.japanese]
+title = "ポケモンボックスの タマゴ"
+subtitle = "ひとつ えらんでね"
+body = ["とくべつな わざの", "タマゴを プレゼント！"]
+footer = ["はいたついんから うけとってね"]
+
+[pokemon]
+egg = true
+method = "BACD_U"
+trainer = { name = "ＡＺＵＳＡ", gender = "female" }
+
+[[gift]]
+species = "Swablu"
+event = "E080"
+moves = ["Peck", "Growl", "False Swipe"]
+[[gift]]
+species = "Zigzagoon"
+event = "E081"
+moves = ["Tackle", "Growl", "Tail Whip", "Extreme Speed"]
+[[gift]]
+species = "Skitty"
+event = "E082"
+moves = ["Growl", "Tackle", "Tail Whip", "Pay Day"]
+[[gift]]
+species = "Pichu"
+event = "E083"
+moves = ["Thunder Shock", "Charm", "Surf"]

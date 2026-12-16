@@ -1,0 +1,46 @@
+# A Pokemon Center New York distribution (PKHeX EncounterGift3NY,
+# BACD_U_AX): the player picks one; the trainer name is one of the
+# machines this distribution used, the trainer id one from 1 to 2999 (the
+# range PKHeX accepts) and the trainer's gender the player's.
+# Machines: PCNYc, PCNYd.
+label = "PCNY Unknown Spring"
+languages = ["English", "French", "Italian", "German", "Spanish"]
+
+[card]
+title = "PCNY SPRING GIFTS"
+subtitle = "Pick one"
+body = [
+    "GARDEVOIR with a GANLON or a",
+    "SALAC BERRY, TROPIUS with a",
+    "PETAYA BERRY, or SALAMENCE.",
+]
+footer = ["See the deliveryman to choose."]
+icon = "Gardevoir"
+background = 3
+flag_id = 1137
+
+[pokemon]
+origin = "Ruby"
+language = "English"
+method = "BACD_U_AX"
+trainer = { name = { pick = ["PCNYc", "PCNYd"] }, gender = "player", id = [1, 2999] }
+
+[[gift]]
+species = "Gardevoir"
+event = "E139"
+level = 35
+moves = ["Teleport", "Calm Mind", "Psychic", "Imprison"]
+held_item = { pick = ["Ganlon Berry", "Salac Berry"] }
+
+[[gift]]
+species = "Tropius"
+event = "E140"
+level = 30
+moves = ["Razor Leaf", "Stomp", "Sweet Scent", "Whirlwind"]
+held_item = "Petaya Berry"
+
+[[gift]]
+species = "Salamence"
+event = "E141"
+level = 50
+moves = ["Protect", "Dragon Breath", "Scary Face", "Fly"]
