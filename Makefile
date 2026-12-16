@@ -8,11 +8,16 @@
 #                    ROM is byte-identical to the original
 #   gmake cards      build the card maker's cards and combine them with the
 #                    GB-Link repository's into build/cards/wc3
-#   gmake test       run the card packer's and the card combiner's tests
+#   gmake test       run the card packer's, the card combiner's and the BPS
+#                    tool's tests
 #   gmake link-test  run the sender against receiving games in linkrig/
 #   gmake link-test-full
 #                    every pick-up chain: each card on each receiving game
 #   gmake screens    write a PNG of each of the sender's screens to build/screens
+#   gmake patch AURORA_ROM=<dump>
+#                    build build/sender.gba, then the release's BPS patch from
+#                    <dump>, your dump of the original cartridge, to it:
+#                    build/gen3-wireless-wondercards.bps
 #   gmake patch-tree export the base with our patches applied to
 #                    build/patch-tree, to edit them (docs/development.md)
 #   gmake agbcc      build agbcc into build/tools/agbcc
@@ -45,8 +50,13 @@ AGBCC_COMMIT := da598c1d918402c42c0c0d7128ba14567f3175e9
 # is not padded, and would not fit.
 ROM_SIZE := 4194304
 
-# The original ROM's SHA-1, which the base builds to without our changes.
+# The original ROM's SHA-1, which the base builds to without our changes,
+# and the command that prints a file's.
 BASELINE_SHA1 := 94a21d133e3f1b1a2129f450a9bc753d12c13b09
+SHA1          := $(PYTHON) -c 'import hashlib, sys; print(hashlib.sha1(open(sys.argv[1], "rb").read()).hexdigest())'
+
+# The release's patch, made from AURORA_ROM, a dump of the original cartridge.
+RELEASE_PATCH := $(BUILD)/gen3-wireless-wondercards.bps
 
 PATCHES := $(sort $(wildcard patches/*.patch))
 OVERLAY := $(wildcard overlay)
@@ -61,7 +71,7 @@ CARDMAKER_SRC   := $(shell find cardmaker \( -name build -o -name tests -o -name
                    $(GBLINK)/tools/native-cards/roms.mjs
 CARDS           := $(BUILD)/cards/wc3
 
-.PHONY: all cards baseline test link-test link-test-full screens patch-tree agbcc clean
+.PHONY: all cards baseline test link-test link-test-full screens patch patch-tree agbcc clean
 .DEFAULT_GOAL := all
 
 # $(call pipeline,<tree>,<patches>,<overlay>): export the base's checked-out
@@ -104,8 +114,7 @@ all: cards
 
 baseline: cards
 	$(call pipeline,$(BUILD)/baseline,,)
-	@sha1=$$($(PYTHON) -c 'import hashlib, sys; print(hashlib.sha1(open(sys.argv[1], "rb").read()).hexdigest())' \
-		$(BUILD)/baseline/aurora_ticket.gba); \
+	@sha1=$$($(SHA1) $(BUILD)/baseline/aurora_ticket.gba); \
 	if [ "$$sha1" = $(BASELINE_SHA1) ]; then \
 		echo "Baseline OK: the pipeline builds the original ROM, SHA-1 $$sha1"; \
 	else \
@@ -125,6 +134,18 @@ link-test-full:
 screens:
 	$(PYTHON) tests/link/screens.py
 
+# The dump is checked before the build, so that a wrong one fails at once. Its
+# path is read from the environment, where make puts command-line variables,
+# so that spaces and quotes in it need no care (make still reads a `$` in it:
+# write it `$$`).
+patch:
+	@test -n "$$AURORA_ROM" || { echo 'No dump given: run gmake patch AURORA_ROM=<file>, the file being your dump of the Aurora Ticket distribution cartridge (USA, game code JPAJ, 4 MiB), often named "JPAJ - Aurora Ticket (USA).gba"' >&2; exit 1; }
+	@test -f "$$AURORA_ROM" || { echo "AURORA_ROM is not a file: $$AURORA_ROM" >&2; exit 1; }
+	@sha1=$$($(SHA1) "$$AURORA_ROM") || exit 1; [ "$$sha1" = $(BASELINE_SHA1) ] || \
+		{ echo "$$AURORA_ROM has SHA-1 $$sha1: it must be a dump of the Aurora Ticket distribution cartridge (USA, game code JPAJ), SHA-1 $(BASELINE_SHA1), often named \"JPAJ - Aurora Ticket (USA).gba\"" >&2; exit 1; }
+	$(MAKE) all
+	$(PYTHON) tools/make_bps.py create "$$AURORA_ROM" $(BUILD)/sender.gba $(RELEASE_PATCH)
+
 # The base as a git repository whose index holds the original files and whose
 # working tree has our patches applied: `git diff` there is the patch set.
 patch-tree:
@@ -143,5 +164,5 @@ agbcc:
 	cd $(BUILD)/tools/agbcc-src && ./build.sh && ./install.sh $(abspath $(BUILD))
 
 clean:
-	rm -rf $(BUILD)/sender $(BUILD)/baseline $(BUILD)/sender.gba $(BUILD)/cards \
+	rm -rf $(BUILD)/sender $(BUILD)/baseline $(BUILD)/sender.gba $(RELEASE_PATCH) $(BUILD)/cards \
 	       $(BUILD)/link-test $(BUILD)/link-test-japanese $(BUILD)/screens $(BUILD)/demo

@@ -1,9 +1,10 @@
 # Emerald: what record.py records. Receive a WONDER CARD over the Wireless
-# Adapter, go back to the title screen, continue beside the deliveryman,
-# collect the gift, look at it in the PC's boxes, then save.
-# Starts from a Mystery Gift enabled save that continues on the tile below the
-# deliveryman (Oldale Town's Pokemon Center 2F). The gif_ screenshots mark
-# where each part of the GIF starts and how fast it plays.
+# Adapter, go back to the title screen, continue in front of the deliveryman,
+# collect the gift, look at its summary from the START menu, then save.
+# Starts from a Mystery Gift enabled save, with POKEMON in the START menu, that
+# continues in front of the deliveryman's counter (Oldale Town's Pokemon
+# Center 2F). The gif_ screenshots mark where each part of the GIF starts and
+# how fast it plays.
 wait 600
 press A                 # skip the intro
 wait 500
@@ -48,49 +49,16 @@ press A                 # talk to him
 wait 60
 shot gif_x1_gift
 wait 150
-shot gif_x12_to_the_pc
-wait 90
+shot gif_x3_to_the_summary
 press A                 # close the gift's message
 wait 60
-# Down the escalator: it is entered from the right.
-hold DOWN 64
-hold RIGHT 16
-hold DOWN 16
-hold LEFT 16
-wait 300
-# 1F: walk to the PC, at (10, 1), around the boy at (10, 6). Each hold ends
-# against a wall or a person, so the walk does not depend on exact timing.
-hold RIGHT 200
-hold UP 100
-hold RIGHT 100
-hold UP 100
-hold LEFT 100
-press UP                # face the PC
-press A                 # boot it up
+press START
 wait 60
-press A                 # "Which PC should be accessed?"
+press A                 # POKEMON
+wait 90
+press A                 # the gift, the party's only POKEMON
 wait 60
-press A                 # SOMEONE'S PC
-wait 60
-press A
-wait 60
-press A                 # "POKEMON Storage System opened."
-wait 60
-press A
-wait 120
-press DOWN 2            # MOVE POKEMON
-wait 30
-press A
-wait 180
-press UP 2              # PARTY POKEMON
-wait 30
-press A
-wait 120
-press A                 # the party's first POKEMON
-wait 60
-press DOWN              # SUMMARY
-wait 30
-press A
+press A                 # SUMMARY
 wait 120
 shot gif_x1_summary
 wait 180
@@ -100,21 +68,13 @@ press RIGHT             # skills
 wait 180
 press RIGHT             # moves
 wait 180
-press B                 # back to the boxes
+press B                 # back to the party
 wait 120
-press B                 # put the party away
-wait 120
-press B                 # "Continue BOX operations?"
+press B                 # close its menu
 wait 60
-press B                 # NO
+press B                 # back to the START menu
 wait 120
-press B                 # leave the PC menu
-wait 120
-press B                 # log off
-wait 120
-press START
-wait 120
-press DOWN 2            # SAVE
+press DOWN 3            # SAVE
 press A
 wait 240
 press A                 # save the game: YES

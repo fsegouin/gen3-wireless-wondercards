@@ -2,7 +2,8 @@
 # Run a scenario end to end: create the receiving game's Mystery Gift enabled
 # save from a blank boot, then link it to the sender and check the result.
 #
-# usage: ./run.sh [--out DIR] [--sender-input SCRIPT] SCENARIO SENDER_ROM
+# usage: ./run.sh [--out DIR] [--sender-input SCRIPT] [--watch [--fast]]
+#                 SCENARIO SENDER_ROM
 #   firered, firered_rev1, leafgreen, leafgreen_rev1
 #             the sender must deliver its WONDER CARD and RAM script to that
 #             build; exits non-zero unless the saved gift checks out
@@ -15,11 +16,16 @@
 # the same time. Without it they go to saves/SCENARIO_mg.sav, out/SCENARIO/ and
 # out/<new save script>/. With --sender-input, the sender plays SCRIPT (same
 # format as the receiver's input scripts); without it, it gets no input.
+# With --watch, a live window shows both games as they play (needs ffplay,
+# which comes with ffmpeg), at the GBA's speed; with --fast, as fast as the
+# emulators go. Creating the save is not shown.
 set -e
 
-usage() { sed -n '5,17p' "$0" >&2; exit 2; }
+usage() { sed -n '5,21p' "$0" >&2; exit 2; }
 out=
 sender_input=
+watch=
+fast=
 while [ $# -gt 0 ]; do
     case "$1" in
         --out) [ $# -ge 2 ] || usage; mkdir -p "$2"; out=$(cd "$2" && pwd); shift 2 ;;
@@ -27,11 +33,21 @@ while [ $# -gt 0 ]; do
             [ $# -ge 2 ] || usage
             [ -f "$2" ] || { echo "no input script at $2" >&2; exit 2; }
             sender_input=$(cd "$(dirname "$2")" && pwd)/$(basename "$2"); shift 2 ;;
+        --watch) watch=--watch; shift ;;
+        --fast) fast=--fast; shift ;;
         *) break ;;
     esac
 done
 if [ $# -ne 2 ]; then
     usage
+fi
+if [ -n "$fast" ] && [ -z "$watch" ]; then
+    echo "--fast goes with --watch" >&2
+    exit 2
+fi
+if [ -n "$watch" ] && ! command -v ffplay >/dev/null; then
+    echo "--watch needs ffplay, which comes with ffmpeg: brew install ffmpeg" >&2
+    exit 2
 fi
 [ -f "$2" ] || { echo "no sender ROM at $2" >&2; exit 2; }
 sender=$(cd "$(dirname "$2")" && pwd)/$(basename "$2")
@@ -58,4 +74,4 @@ else
 fi
 python3 scenario.py --sender "$sender" --receiver "roms/$game.gba" \
     --save "$save" --input "inputs/${inputs}_wireless_card.txt" \
-    --out "$out" $expect ${sender_input:+--sender-input "$sender_input"}
+    --out "$out" $expect ${sender_input:+--sender-input "$sender_input"} $watch $fast

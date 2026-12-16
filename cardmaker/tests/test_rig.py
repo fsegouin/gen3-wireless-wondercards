@@ -78,7 +78,6 @@ GAME_FAMILY = {'firered': 'frlg', 'firered_rev1': 'frlg', 'leafgreen': 'frlg', '
                'emerald': 'emerald'}
 GAME_ORIGIN = {'firered': 'FireRed', 'firered_rev1': 'FireRed', 'leafgreen': 'LeafGreen',
                'leafgreen_rev1': 'LeafGreen', 'emerald': 'Emerald'}
-POKEMON_MENU_FLAG = {'frlg': 0x828, 'emerald': 0x860}       # FLAG_SYS_POKEMON_GET: the menu's POKéMON
 MAIL_OFFSET = {'frlg': 0x2CD0, 'emerald': 0x2BE0}           # SaveBlock1's Mail: 6 party, then 10 PC
 MAIL_SIZE, PC_MAIL, MAIL_ITEM = 36, 6, 0x20
 NO_MAIL = 0xFF
@@ -138,7 +137,7 @@ def pokemon_menu_save(game):
     gen3save, _, pickup = rig.modules()
     _, _, layout, _ = pickup.rom_info(str(rig.rom_path(game)))
     save = gen3save.Save(rig.base_save(game))
-    save.write_saveblock1(gen3save.set_flag(save.saveblock1(), layout, POKEMON_MENU_FLAG[layout['family']]))
+    save.write_saveblock1(gen3save.set_flag(save.saveblock1(), layout, layout['pokemon_get_flag']))
     return save.data
 
 

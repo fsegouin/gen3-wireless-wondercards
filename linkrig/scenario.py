@@ -3,6 +3,7 @@ Adapters, then check what the receiving game saved.
 
 usage: python3 scenario.py --sender ROM --receiver ROM --save SAVE --input SCRIPT
                            --out DIR [--expect-card] [--sender-input SCRIPT]
+                           [--watch [--fast]]
 
 The sender runs without input, or plays the --sender-input script (same format
 as the receiver's; its screenshots are named sender_<NAME>.png). The receiver
@@ -12,6 +13,8 @@ written to DIR, and nothing is written anywhere else. With --expect-card the
 run passes only if the saved WONDER CARD and RAM script pass the game's own
 checks and are byte for byte what the sender ROM holds (the script up to its
 zero padding); without it, the outcome is reported and the run passes.
+With --watch, a window shows both screens side by side while they play, at
+the GBA's speed or, with --fast, as fast as the emulators go (viewer.py).
 """
 
 import argparse
@@ -23,6 +26,7 @@ sys.dont_write_bytecode = True
 
 import gen3save  # noqa: E402
 import host  # noqa: E402
+import viewer  # noqa: E402
 
 SAVE_SIZE = 0x20000
 
@@ -78,21 +82,29 @@ def main():
     parser.add_argument("--expect-card", action="store_true",
                         help="fail unless the receiver saved the sender's card and script")
     parser.add_argument("--sender-input", help="sender input script (default: no input)")
+    viewer.add_options(parser)
     args = parser.parse_args()
+    viewer.check_options(parser, args)
 
     game, _ = gen3save.game_layout(args.receiver)
     os.makedirs(args.out, exist_ok=True)
     sender = host.Core(args.sender)
     receiver = host.Core(args.receiver)
+    window = None
     try:
         receiver.load_save(args.save)
         link = host.Link([sender, receiver])
         sender_script = host.InputScript(args.sender_input, "sender_") if args.sender_input else None
-        host.run([sender, receiver], [sender_script, host.InputScript(args.input)], args.out)
+        if args.watch:
+            window = viewer.Viewer([sender, receiver], f"Sender | Pokemon {game}", args.fast)
+        host.run([sender, receiver], [sender_script, host.InputScript(args.input)], args.out,
+                 window and window.show)
         sender.write_png(os.path.join(args.out, "sender_end.png"))
         receiver.write_png(os.path.join(args.out, "receiver_end.png"))
         save_data = receiver.read_save(SAVE_SIZE)
     finally:
+        if window:
+            window.close()
         sender.close()
         receiver.close()
 

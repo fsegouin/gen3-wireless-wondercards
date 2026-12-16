@@ -26,8 +26,10 @@ sources for the base, the card maker (`cardmaker/`, which builds the official
 event cards from descriptions of the original distributions), the card
 packer, the event menu and the documentation.
 
-**No ROM is ever distributed.** Everything is built locally from source; ROM
-images and saves are ignored by git and must never be committed or shared.
+**No ROM is ever distributed.** Releases carry a patch that you apply to your
+own dump of the original cartridge ([Getting the ROM](#getting-the-rom)), and
+everything else is built locally from source; ROM images and saves are ignored
+by git and must never be committed or shared.
 
 ## Status
 
@@ -52,21 +54,73 @@ not tested. Of the international games only the English ones are tested, in
 emulation: the French, German, Italian and Spanish cards are in the ROM but
 untested. Neither language has been tested on real hardware.
 
+## Getting the ROM
+
+A release ships a patch, `gen3-wireless-wondercards.bps`, not a ROM: the
+sender is built on Nintendo's code, which can't be shared. The patch turns a
+dump of the original cartridge into the sender, so you need your own dump of
+it:
+
+- the Aurora Ticket distribution cartridge, USA, game code JPAJ;
+- 4 MiB (4,194,304 bytes);
+- SHA-1 `94a21d133e3f1b1a2129f450a9bc753d12c13b09`.
+
+It is commonly named `JPAJ - Aurora Ticket (USA).gba`. Dump your own
+cartridge: this project doesn't point to ROM downloads.
+
+Check the dump's SHA-1 first. On macOS or Linux:
+
+```fish
+shasum "JPAJ - Aurora Ticket (USA).gba"    # macOS
+sha1sum "JPAJ - Aurora Ticket (USA).gba"   # Linux
+```
+
+On Windows, in PowerShell (which prints it in capitals):
+
+```powershell
+Get-FileHash -Algorithm SHA1 "JPAJ - Aurora Ticket (USA).gba"
+```
+
+Then apply the patch to the dump with any BPS patcher:
+
+- In a web browser, with [Rom Patcher JS](https://www.marcrobledo.com/RomPatcher.js/):
+  choose the dump as the ROM file and `gen3-wireless-wondercards.bps` as the
+  patch, then apply it; it saves the patched ROM.
+- With Flips (Floating IPS): Apply Patch, then pick the patch, the dump and
+  where to save the result. On the command line:
+
+  ```fish
+  flips --apply gen3-wireless-wondercards.bps "JPAJ - Aurora Ticket (USA).gba" gen3-wireless-wondercards.gba
+  ```
+
+- With Python 3 and this repository, no other tool needed:
+
+  ```fish
+  python3 tools/make_bps.py apply "JPAJ - Aurora Ticket (USA).gba" gen3-wireless-wondercards.bps gen3-wireless-wondercards.gba
+  ```
+
+The patch holds checksums of the file it needs and of the file it makes, so a
+wrong input (another cartridge or region, a bad or modified dump) is refused
+rather than turned into a broken ROM. The dump itself is left as it was.
+
+Put the patched ROM on a flash cart and use it with a GBA Wireless Adapter, as
+the next section explains.
+
 ## Using the sender
 
-Put `build/sender.gba` on a flash cart, plug a Wireless Adapter into the GBA
-and switch it on. The menu has eight sections: the official events of the
-United States and Europe (US & EUROPE), of the Pokemon Center New York (NEW
-YORK), of Japan and Taiwan (JAPAN), the Japanese Pokemon Centers' "Gather
-More Pokemon!" campaigns (GATHER MORE), the official Eggs (EGGS), the GameCube
-discs' and games' gifts (DISCS), then the unofficial EXTRAS and UTILITIES.
-Each section's events come in the order they were given. The menu shows a
-section at a time: its name at the top, a dot for each section, and a window
-listing seven of its events, each with the games it has a card for (FR, LG,
-E). A red cursor points at an event; under the window are its number in the
-section ("No. 03 of 15"), the A button's hint, and the language the sender
-serves (SELECT, ENG or JPN). Arrows on the window's edge show that more events
-are above or below.
+Put the sender ROM (the patched dump, or `build/sender.gba` if you build it)
+on a flash cart, plug a Wireless Adapter into the GBA and switch it on. The
+menu has eight sections: the official events of the United States and Europe
+(US & EUROPE), of the Pokemon Center New York (NEW YORK), of Japan and Taiwan
+(JAPAN), the Japanese Pokemon Centers' "Gather More Pokemon!" campaigns (GATHER
+MORE), the official Eggs (EGGS), the GameCube discs' and games' gifts (DISCS),
+then the unofficial EXTRAS and UTILITIES. Each section's events come in the
+order they were given. The menu shows a section at a time: its name at the top,
+a dot for each section, and a window listing seven of its events, each with the
+games it has a card for (FR, LG, E). A red cursor points at an event; under the
+window are its number in the section ("No. 03 of 15"), the A button's hint, and
+the language the sender serves (SELECT, ENG or JPN). Arrows on the window's
+edge show that more events are above or below.
 
 The codes on each row are the games of the chosen language that have a card
 of the event. An event with none for them shows dimmed and without codes, and
@@ -139,11 +193,19 @@ To use an agbcc you already have (its install directory, with `bin/`,
 env AGBCC=/path/to/agbcc gmake
 ```
 
+To make a release's patch, `build/gen3-wireless-wondercards.bps`, from your
+dump of the original cartridge ("Making the release patch" in
+[docs/development.md](docs/development.md)):
+
+```fish
+gmake patch AURORA_ROM="/path/to/JPAJ - Aurora Ticket (USA).gba"
+```
+
 Checks:
 
 ```fish
 gmake baseline   # the pipeline without our changes builds the original ROM, byte for byte
-gmake test       # the card packer's and the card combiner's tests
+gmake test       # the card packer's, the card combiner's and the BPS tool's tests
 gmake link-test       # the built ROM against the five receiving games in linkrig/ (and PKHeX)
 gmake link-test-full  # and every pick-up chain's gift picked up on every game
 gmake screens         # a PNG of each of the sender's screens, in build/screens/
@@ -199,7 +261,8 @@ This project is licensed under the GNU General Public License v3.0: see
 [LICENSE](LICENSE). That covers the code, patches, tools, tests, data and
 artwork in this repository. It does not cover the base the sender is built on,
 which this repository only references, nor any ROM: none is included, and none
-is needed to build.
+is needed to build. Only making a release's patch (`gmake patch`) reads a dump
+of the original cartridge.
 
 Pokémon and all related names are trademarks of Nintendo, Creatures and GAME
 FREAK. This is a fan project, not affiliated with or endorsed by them.

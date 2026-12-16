@@ -13,10 +13,13 @@ SECTORS_PER_SLOT = 14
 NUM_SLOTS = 2
 SAVEBLOCK1_SECTORS = range(1, 5)  # SECTOR_ID_SAVEBLOCK1_START .. END
 
-# Offsets inside SaveBlock1 (include/global.h) and the Mystery Gift enable
-# flag (include/constants/flags.h), by ROM game code.
-_FRLG = {"flags": 0x0EE0, "mystery_gift": 0x3120, "ram_script": 0x361C, "mystery_gift_flag": 0x800 + 0x39}
-_EMERALD = {"flags": 0x1270, "mystery_gift": 0x322C, "ram_script": 0x3728, "mystery_gift_flag": 0x860 + 0x7B}
+# Offsets inside SaveBlock1 (include/global.h), the Mystery Gift enable flag
+# and FLAG_SYS_POKEMON_GET, which puts POKEMON in the START menu
+# (include/constants/flags.h), by ROM game code.
+_FRLG = {"flags": 0x0EE0, "mystery_gift": 0x3120, "ram_script": 0x361C, "mystery_gift_flag": 0x800 + 0x39,
+         "pokemon_get_flag": 0x800 + 0x28}
+_EMERALD = {"flags": 0x1270, "mystery_gift": 0x322C, "ram_script": 0x3728, "mystery_gift_flag": 0x860 + 0x7B,
+            "pokemon_get_flag": 0x860 + 0x0}
 GAMES = {"BPRE": ("FireRed", _FRLG), "BPGE": ("LeafGreen", _FRLG), "BPEE": ("Emerald", _EMERALD)}
 
 # More of the same, for reading the party and the bag and for doing to the

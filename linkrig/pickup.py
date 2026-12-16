@@ -3,7 +3,7 @@ Center, then check what the game saved.
 
 usage: python3 pickup.py --receiver ROM --save SAVE --card ID --out DIR
                          [--wc3 FILE | --keep-card] [--input SCRIPT] [--cards FILE]
-                         [--wait FRAMES] [--legality]
+                         [--wait FRAMES] [--legality] [--watch [--fast]]
 
 Without --keep-card, the card's .wc3 (from the card entry in cards.json,
 looked up in the GB-Link card repository's wc3/<language>/<game> folder, then
@@ -20,7 +20,8 @@ entry expects. The input played, screenshots, the starting save and the final
 save go to DIR, and nothing is written anywhere else. With --legality, every
 Pokemon in the final save must also pass PKHeX's legality analysis
 (legality.sh, set up with setup_legality.sh); its report goes to
-DIR/legality.json.
+DIR/legality.json. With --watch, a window shows the game while it plays, at
+the GBA's speed or, with --fast, as fast as the emulator goes (viewer.py).
 """
 
 import argparse
@@ -34,6 +35,7 @@ sys.dont_write_bytecode = True
 
 import gen3save  # noqa: E402
 import host  # noqa: E402
+import viewer  # noqa: E402
 
 SAVE_SIZE = 0x20000
 CARDS_FILE = os.path.join(host.RIG_DIR, "cards.json")
@@ -42,11 +44,14 @@ CARDS_FILE = os.path.join(host.RIG_DIR, "cards.json")
 WC3_DIRS = [os.path.join(host.RIG_DIR, "..", "external", "gblink-wondercards", "wc3", "English"),
             os.path.join(host.RIG_DIR, "..", "build", "cards", "cardmaker", "English")]
 
-# Where the player continues: the tile below the deliveryman, who stands at
-# (1, 2) of Viridian City's (FireRed, LeafGreen) or Oldale Town's (Emerald)
-# Pokemon Center 2F (data/maps/*_PokemonCenter_2F/map.json), shown while the
-# saved card is valid (CableClub_EventScript_HideOrShowMysteryGiftMan).
-DELIVERYMAN = {"frlg": (5, 5, 1, 3), "emerald": (2, 3, 1, 3)}
+# Where the player continues: in front of the deliveryman's counter, as a
+# player who walked up to him stands. He stands at (1, 2) of Viridian City's
+# (FireRed, LeafGreen) or Oldale Town's (Emerald) Pokemon Center 2F
+# (data/maps/*_PokemonCenter_2F/map.json), shown while the saved card is valid
+# (CableClub_EventScript_HideOrShowMysteryGiftMan), behind the counter at
+# (1, 3) (MB_COUNTER in data/layouts/PokemonCenter_2F), so (1, 4) is the floor
+# tile he is talked to from, across the counter.
+DELIVERYMAN = {"frlg": (5, 5, 1, 4), "emerald": (2, 3, 1, 4)}
 
 # The line of a pick-up input script that talks to the deliveryman.
 TALK_MARKER = "# talk to him"
@@ -414,7 +419,9 @@ def main():
     parser.add_argument("--wait", type=int, default=0, help="frames to wait before talking (default 0)")
     parser.add_argument("--legality", action="store_true",
                         help="also check every Pokemon in the final save with PKHeX")
+    viewer.add_options(parser)
     args = parser.parse_args()
+    viewer.check_options(parser, args)
 
     with open(args.cards) as f:
         cards = json.load(f)
@@ -447,12 +454,17 @@ def main():
     with open(played, "w") as f:
         f.write("\n".join(compose_input(script, entry.get("choice"), args.wait)) + "\n")
     core = host.Core(args.receiver)
+    window = None
     try:
         core.load_save(start_path)
-        host.run([core], [host.InputScript(played)], args.out)
+        if args.watch:
+            window = viewer.Viewer([core], f"Pokemon {game}: pick-up", args.fast)
+        host.run([core], [host.InputScript(played)], args.out, window and window.show)
         core.write_png(os.path.join(args.out, "end.png"))
         save_data = core.read_save(SAVE_SIZE)
     finally:
+        if window:
+            window.close()
         core.close()
     with open(os.path.join(args.out, "picked_up.sav"), "wb") as f:
         f.write(save_data)

@@ -1,5 +1,5 @@
 # FireRed / LeafGreen: collect the saved WONDER CARD's gift from the
-# deliveryman, then save. The save continues on the tile below him.
+# deliveryman, then save. The save continues in front of his counter.
 wait 600
 press A                 # skip the intro
 wait 300

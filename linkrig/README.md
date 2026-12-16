@@ -14,7 +14,7 @@ receiver, then checks the receiver's save file.
   is wired straight between them: a packet one core sends is queued for the
   other and handed over when that core next polls for packets or starts its
   next frame. Nothing waits on the wall clock: a scenario takes about ten
-  seconds.
+  seconds (unless it is watched at the GBA's speed, see "Watching a run").
 - Input is a text script per receiver (see below). The sender gets no input
   unless it is given a script of its own (`--sender-input SCRIPT` on
   `run.sh`, `pickup.sh` and `scenario.py`), for a sender that waits at a menu;
@@ -38,6 +38,8 @@ receiver, then checks the receiver's save file.
 - `record.py` runs the same link while it records: `host.run` calls it back
   after every frame, and it takes both cores' last frame and the sound they
   produced (`Core.audio`) and hands them to ffmpeg.
+- `viewer.py` puts the screens side by side for `record.py`, and shows them
+  in a live window for `--watch` (see "Watching a run").
 
 ## Prerequisites
 
@@ -54,7 +56,8 @@ The optional PKHeX legality check needs nothing installed:
 legality with PKHeX").
 
 Only the recorder (`record.py`, see "Recording a demo") also needs ffmpeg and
-Pillow; nothing else in the rig uses them:
+Pillow, and only `--watch` (see "Watching a run") needs ffmpeg's `ffplay`;
+nothing else in the rig uses them:
 
 ```fish
 brew install ffmpeg pillow
@@ -137,10 +140,10 @@ python3 scenario.py --sender path/to/sender.gba --receiver roms/firered.gba \
 ./pickup.sh --out out/mine firered aurora-ticket path/to/aurora_ticket.gba
 ```
 
-`./pickup.sh [--out DIR] [--wait FRAMES] [--sender-input SCRIPT] GAME CARD
-[SENDER_ROM]` takes any of the five games and a card entry from `cards.json`,
-and writes everything to `DIR` (default `out/pickup/GAME/CARD/`) and nowhere
-else:
+`./pickup.sh [--out DIR] [--wait FRAMES] [--sender-input SCRIPT] [--legality]
+[--watch [--fast]] GAME CARD [SENDER_ROM]` takes any of the five games and a
+card entry from `cards.json`, and writes everything to `DIR` (default
+`out/pickup/GAME/CARD/`) and nowhere else:
 
 1. `make_save.py` creates the Mystery Gift enabled save (`mg.sav`).
 2. The card goes in. Without a sender, `pickup.py` puts the entry's `.wc3`
@@ -156,14 +159,15 @@ else:
    card this way is byte for byte the save FireRed writes when it receives it
    over the link. With a sender, `scenario.py --expect-card` receives the card
    over the link first (`wireless/`) and `pickup.py --keep-card` uses it.
-3. The save is set to continue on the tile below the deliveryman, at (1, 2) of
-   Viridian City's (FireRed, LeafGreen) or Oldale Town's (Emerald) Pokemon
-   Center 2F. It uses the game's own continue warp (`continueGameWarp` and
-   `CONTINUE_GAME_WARP`, which the game sets itself when saving in a link
-   room), so the game loads the map fresh and runs its on-transition script,
-   which shows the deliveryman while the saved card is valid. The new game
-   save needs nothing else: an empty party and bag are fine for the
-   deliveryman's scripts.
+3. The save is set to continue in front of the deliveryman's counter, at
+   (1, 4) of Viridian City's (FireRed, LeafGreen) or Oldale Town's (Emerald)
+   Pokemon Center 2F, where a player who walked up to him stands: he is at
+   (1, 2), behind the counter. It uses the game's own continue warp
+   (`continueGameWarp` and `CONTINUE_GAME_WARP`, which the game sets itself
+   when saving in a link room), so the game loads the map fresh and runs its
+   on-transition script, which shows the deliveryman while the saved card is
+   valid. The new game save needs nothing else: an empty party and bag are fine
+   for the deliveryman's scripts.
 4. The game plays `inputs/<frlg|emerald>_<entry input>.txt`: continue, face the
    deliveryman, talk, move the messages on with B (which does nothing once
    they close), save from the menu. For an entry with a `choice` (the Party of
@@ -312,6 +316,36 @@ of the card), the Gift Box (money, items and Battle Points) and the Master
 Ball pass too. The same Jirachi with its trainer ID changed (checksum fixed)
 is refused ("Unable to match to a Mystery Gift in the database.").
 
+## Watching a run
+
+`--watch` opens a window that shows the games while they play: both screens
+side by side for a linked run, as in the recordings, or the one game of a
+pick-up. `run.sh`, `pickup.sh`, `scenario.py` and `pickup.py` take it:
+
+```fish
+./pickup.sh --watch emerald wishmkr-jirachi
+./pickup.sh --watch --fast emerald wishmkr-jirachi
+./pickup.sh --watch firered aurora-ticket path/to/aurora_ticket.gba
+./run.sh --watch firered path/to/sender.gba
+```
+
+The window is `ffplay`, which comes with ffmpeg (`brew install ffmpeg`); the
+run stops before it starts when `ffplay` is missing. The screens are scaled up
+with nearest neighbour sampling, to at most 4 times. By default the run is
+held to the GBA's speed (59.73 frames per second), so an Emerald pick-up
+takes about a minute and a half instead of a few seconds; with `--fast` the
+emulators run as fast as they can and the window shows about 60 of their
+frames a second. Either way the run plays exactly the same input and gets
+the same checks as without `--watch`.
+
+Creating the Mystery Gift enabled save (`make_save.py`) is not shown, so the
+window opens a few seconds after the command starts. A pick-up with a sender
+opens two windows in turn: the wireless delivery (`scenario.py`), then the
+pick-up (`pickup.py`). Each closes by itself when its run ends. Closing a
+window early (its close button, or Q or Esc in it) does not stop the run: it
+prints "the window was closed: the run goes on without it", finishes at full
+speed and still reports its checks.
+
 ## Recording a demo
 
 `record.py` films a sender delivering a card and the player collecting it, with
@@ -323,15 +357,17 @@ python3 record.py --sender SENDER_ROM --receiver roms/emerald.gba \
 ```
 
 It first makes the receiving game a Mystery Gift enabled save with no card in
-it that continues on the tile below the deliveryman (as `pickup.sh` does).
-Then it records one linked run from power on, with no save editing during it:
-the sender plays `--sender-input SCRIPT` (or gets no input), and Emerald plays
-`inputs/emerald_demo.txt`, which receives the card over the wireless link,
-leaves Mystery Gift for the title screen, continues, talks to the deliveryman,
-opens the PC's boxes on the floor below to show the Pokemon's summary, and
-saves. Every frame of both games goes into the recording as the emulators
-drew it; the only thing added is a caption strip under the screens. `--input`
-plays another script instead (only Emerald has a demo script so far).
+it that continues in front of the deliveryman (as `pickup.sh` does), with
+POKEMON in the START menu (`FLAG_SYS_POKEMON_GET`, which every player who
+reached a Pokemon Center has). Then it records one linked run from power on,
+with no save editing during it: the sender plays `--sender-input SCRIPT` (or
+gets no input), and Emerald plays `inputs/emerald_demo.txt`, which receives
+the card over the wireless link, leaves Mystery Gift for the title screen,
+continues, talks to the deliveryman, opens the Pokemon's summary from the
+START menu, and saves. Every frame of both games goes into the recording as
+the emulators drew it; the only thing added is a caption strip under the
+screens. `--input` plays another script instead (only Emerald has a demo
+script so far).
 
 DIR then holds:
 

@@ -5,13 +5,14 @@ usage: python3 record.py --sender ROM --receiver ROM --card ID --out DIR
                          [--sender-input SCRIPT] [--input SCRIPT] [--cards FILE]
 
 Before the recording, the receiving game gets a Mystery Gift enabled save
-from a blank boot (no card in it) that continues beside the deliveryman. The
-recording is then one run of the two games linked by emulated Wireless
-Adapters: the sender plays SCRIPT given by --sender-input (or gets no input)
-while the receiving game plays --input (by default inputs/<family>_demo.txt),
-which receives the card, goes back to the title screen, continues, collects the
-gift, shows it and saves the game. Every frame both games show goes into the
-recording, and nothing else does.
+from a blank boot (no card in it, POKEMON in the START menu) that continues in
+front of the deliveryman. The recording is then one run of the two games
+linked by emulated Wireless Adapters: the sender plays SCRIPT given by
+--sender-input (or gets no input) while the receiving game plays --input (by
+default inputs/<family>_demo.txt), which receives the card, goes back to the
+title screen, continues, collects the gift, shows its summary and saves the
+game. Every frame both games show goes into the recording, and nothing else
+does.
 
 DIR gets demo.mp4 (the whole run at the games' frame rate, with their sound
 mixed), demo.gif (a short cut for a README, see below), start.sav and
@@ -44,10 +45,10 @@ import host  # noqa: E402
 import make_save  # noqa: E402
 import pickup  # noqa: E402
 import scenario  # noqa: E402
+import viewer  # noqa: E402
+from viewer import GAP, HEIGHT, WIDTH  # noqa: E402
 
 SAVE_SIZE = 0x20000
-WIDTH, HEIGHT = 240, 160
-GAP = 4                      # pixels between the two screens, at the GBA's scale
 VIDEO_SCALE = 4              # whole multiples keep the pixels square and sharp
 GIF_SCALE = 2
 GIF_FPS = 25                 # a GIF frame lasts a whole number of 1/100 s: 4
@@ -113,10 +114,7 @@ def record(cores, scripts, work, shots):
     a lossless video, and their sound to one raw file each. Returns the frame
     rate and the sound's sample rate."""
     fps, rate = cores[0].av_info()
-    width = 2 * WIDTH + GAP
-    gap = bytes(2 * GAP)  # RGB565 black
-    blank = (bytes(2 * WIDTH * HEIGHT), WIDTH, HEIGHT, 2 * WIDTH)
-    encoder = ffmpeg("-f", "rawvideo", "-pixel_format", "rgb565le", "-video_size", f"{width}x{HEIGHT}",
+    encoder = ffmpeg("-f", "rawvideo", "-pixel_format", "rgb565le", "-video_size", f"{viewer.width(2)}x{HEIGHT}",
                      "-framerate", repr(fps), "-i", "-", "-c:v", "ffv1", os.path.join(work, "frames.mkv"),
                      stdin=subprocess.PIPE)
     sounds = [open(os.path.join(work, f"sound{i}.raw"), "wb") for i in range(len(cores))]
@@ -124,9 +122,7 @@ def record(cores, scripts, work, shots):
         core.audio = bytearray()
 
     def on_frame():
-        (left, _, _, lpitch), (right, _, _, rpitch) = (core.frame or blank for core in cores)
-        encoder.stdin.write(b"".join(left[y * lpitch:y * lpitch + 2 * WIDTH] + gap
-                                     + right[y * rpitch:y * rpitch + 2 * WIDTH] for y in range(HEIGHT)))
+        encoder.stdin.write(viewer.side_by_side(cores))
         for core, sound in zip(cores, sounds):
             sound.write(core.audio)
             core.audio.clear()
@@ -144,7 +140,7 @@ def record(cores, scripts, work, shots):
 
 
 def make_video(work, out_path, fps, rate, names):
-    width = (2 * WIDTH + GAP) * VIDEO_SCALE
+    width = viewer.width(2) * VIDEO_SCALE
     strip = os.path.join(work, "caption_video.png")
     caption(width, VIDEO_SCALE, names).save(strip)
     sound = []
@@ -163,11 +159,11 @@ def make_video(work, out_path, fps, rate, names):
 def make_gif(work, out_path, fps, segments, names):
     from PIL import Image
 
-    width = (2 * WIDTH + GAP) * GIF_SCALE
+    width = viewer.width(2) * GIF_SCALE
     plan = gif_frames(segments, fps)
     strips = {speed: caption(width, GIF_SCALE, names, speed) for speed in {s for _, s in plan}}
     height = HEIGHT * GIF_SCALE + next(iter(strips.values())).height
-    source_size = (2 * WIDTH + GAP) * HEIGHT * 3
+    source_size = viewer.width(2) * HEIGHT * 3
     decoder = ffmpeg("-i", os.path.join(work, "frames.mkv"), "-frames:v", str(plan[-1][0] + 1),
                      "-f", "rawvideo", "-pix_fmt", "rgb24", "-",
                      stdout=subprocess.PIPE)
@@ -183,7 +179,7 @@ def make_gif(work, out_path, fps, segments, names):
             if len(data) < source_size:
                 break
             while index == frame:
-                screens = Image.frombytes("RGB", (2 * WIDTH + GAP, HEIGHT), data)
+                screens = Image.frombytes("RGB", (viewer.width(2), HEIGHT), data)
                 canvas = Image.new("RGB", (width, height))
                 canvas.paste(screens.resize((width, HEIGHT * GIF_SCALE), Image.NEAREST))
                 canvas.paste(strips[speed], (0, HEIGHT * GIF_SCALE))
@@ -246,6 +242,9 @@ def main():
         start = make_save.create(args.receiver, os.path.join(host.RIG_DIR, "inputs", f"{family}_new_save.txt"),
                                  os.path.join(out, "new_save"))
         gen3save.set_continue_warp(start, layout, *pickup.DELIVERYMAN[family])
+        # A player who reached a Pokemon Center has POKEMON in the START menu,
+        # which the demo opens to show the gift's summary.
+        start.write_saveblock1(gen3save.set_flag(start.saveblock1(), layout, layout["pokemon_get_flag"]))
         start = gen3save.Save(start.data)
         start_path = os.path.join(out, "start.sav")
         with open(start_path, "wb") as f:

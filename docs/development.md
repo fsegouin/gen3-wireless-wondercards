@@ -14,9 +14,10 @@
 | `tools/combine_cards.py` | Combines the card maker's cards and GB-Link's into the tree the packer reads. |
 | `tools/pack_cards.py` | The card packer. |
 | `tools/kiosk_font.py` | The sender's fonts, and the room its screens give text, for the ROM and the packer. |
-| `tests/` | The packer's and the combiner's tests, and in `tests/link/` the link tests and the screen captures. |
+| `tools/make_bps.py` | Creates and applies BPS patches: the release's patch (see [Making the release patch](#making-the-release-patch)). |
+| `tests/` | The packer's, the combiner's and the BPS tool's tests, and in `tests/link/` the link tests and the screen captures. |
 | `docs/demo.gif` | The README's demo, with the two scripts that play it (`demo-sender.txt`, `demo-emerald.txt`). |
-| `build/` | Everything built (ignored by git): `cards/` (the card maker's cards and the combined tree), `sender/` and `baseline/` trees, `sender.gba`, `patch-tree/`, `link-test/`, `screens/`, and `tools/` with the agbcc checkout and install. |
+| `build/` | Everything built (ignored by git): `cards/` (the card maker's cards and the combined tree), `sender/` and `baseline/` trees, `sender.gba`, `gen3-wireless-wondercards.bps`, `patch-tree/`, `link-test/`, `screens/`, and `tools/` with the agbcc checkout and install. |
 
 ## The pipeline
 
@@ -62,6 +63,33 @@ overlay and checks the ROM's SHA-1 against the original's
 (`94a21d133e3f1b1a2129f450a9bc753d12c13b09`). It guards the pipeline itself:
 it must pass whatever the patch set holds. The card data is packed there too
 but doesn't change that ROM: only our patch links it.
+
+## Making the release patch
+
+A release ships a BPS patch from the original cartridge's ROM to the sender,
+never the ROM (README.md, "Getting the ROM"). To make it, give `gmake patch`
+a dump of the cartridge:
+
+```fish
+gmake patch AURORA_ROM="/path/to/JPAJ - Aurora Ticket (USA).gba"
+```
+
+It refuses a missing `AURORA_ROM`, or a file without the original's SHA-1
+(the one `gmake baseline` checks), before building anything. Then it builds
+`build/sender.gba` with `gmake`, and `tools/make_bps.py create` makes the
+patch, applies it to the dump to check that the result is `build/sender.gba`
+byte for byte, and only then writes it to
+`build/gen3-wireless-wondercards.bps`, in a few seconds. The patch is about
+144 KB.
+
+`tools/make_bps.py` is a BPS creator and applier in plain Python. It writes
+in-place runs as SourceRead, moved ones as SourceCopy and repeats within the
+ROM as TargetCopy, found through an index of 6-byte blocks, and checks all
+three CRC32s when applying. It refuses a patch that would make a file over
+32 MiB (the GBA's cartridge space) or that holds an overlong number, and
+`create` writes a patch only once applying it gives the target.
+`python3 tools/make_bps.py apply DUMP PATCH OUT` applies a patch without any
+other tool.
 
 ## Base build quirks
 
@@ -615,6 +643,17 @@ Starter Egg), each with its flag ID; every card maker card takes one ID of
 its registry in every build; and no GB-Link card left in the ROM takes an ID
 the registry gives out.
 
+The BPS tool's tests (`tests/test_make_bps.py`) need no ROM. They check the
+number encoding against known values, and round trips on synthetic data:
+identical files, small edits, insertions and deletions that shift the rest,
+shifted data with scattered changes, moved blocks, repeats within the target,
+a target longer or shorter than the source, empty files and metadata, with
+bounds on the patch's size where the data allows a small one. Then that a
+wrong source, a damaged or truncated patch, a wrong target CRC32, an overlong
+number and a target over the size limit are each refused; that many short
+TargetCopy actions from far back stay fast; and the command line's create and
+apply, a patch that fails its check never being written.
+
 The card maker has its own tests (`cardmaker/README.md`): the fast ones
 (`python3 -m unittest cardmaker.tests.test_cards cardmaker.tests.test_events`)
 and the emulator ones, which collect each card's gifts in the five games.
@@ -686,6 +725,25 @@ WONDER CARD they had.`, every status true and every sending screen saying "For
 Japanese games". Japanese Emerald is a dump the user supplies: when
 `linkrig/check_rom.sh emerald_jp` fails, these tests are skipped with its
 reason. They write to `build/link-test-japanese/`.
+
+`tests/link/test_viewer.py` checks the live window of `--watch`
+(`linkrig/viewer.py`) on two cores running the sender, with a stand-in for
+ffplay that counts the bytes it is sent: at the GBA's speed every frame
+arrives whole and the run lasts at least its real time; with `--fast` only
+whole frames arrive, no more than about one per frame time; a window closed
+early lets the run finish and says so. The screens are side by side, each in
+its place with a black gap between them, and all black before a core draws.
+Without a ROM it still checks the options: `--fast` without `--watch`, or
+`--watch` without ffplay, is refused as a usage error, and the window's scale
+fits the screens.
+
+`tests/link/test_deliveryman.py` needs no ROM: it checks where pick-ups
+start (`DELIVERYMAN` in `linkrig/pickup.py`) against the maps of the
+decompiled games in `linkrig/third_party`. For each family the map it names
+is a Pokemon Center 2F, the Mystery Gift man stands two tiles above the
+player, the tile between them is a counter (`MB_COUNTER`) and the player's
+tile is floor (no collision). It is skipped when the decompiled games are
+missing.
 
 `tests/link/test_link.py` plays Mystery Gift sessions. Each starts the
 receiving game from a new game's save with Mystery Gift enabled, made as
@@ -801,8 +859,8 @@ rig (`linkrig/record.py`, `linkrig/README.md`, "Recording a demo"). The
 sender plays `docs/demo-sender.txt`, which picks Berry Fix Zigzagoon (US) in
 the DISCS section and starts sending; Emerald plays `docs/demo-emerald.txt`,
 the rig's Emerald demo script with a part at real speed on its main menu
-while the sender picks the event, and two waits played faster so that the
-GIF lasts under 30 seconds. To record it again, after `gmake`:
+while the sender picks the event, and the communication played faster so
+that the GIF lasts under 30 seconds. To record it again, after `gmake`:
 
 ```fish
 python3 linkrig/record.py --sender build/sender.gba --receiver linkrig/roms/emerald.gba \
