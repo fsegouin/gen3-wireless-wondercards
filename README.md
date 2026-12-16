@@ -31,6 +31,37 @@ own dump of the original cartridge ([Getting the ROM](#getting-the-rom)), and
 everything else is built locally from source; ROM images and saves are ignored
 by git and must never be committed or shared.
 
+## Why this sender
+
+Generation 3 events can already be handed out. Goppier's link cable
+distributions send the event Pokemon over a GBA link cable, one ROM per event.
+Goppier's Project Wonder patches turn the same Aurora Ticket cartridge this
+sender is built on into wireless distributors of ticket, item and Egg events
+(the Aurora, Eon and Mystic Tickets, the Old Sea Map, Altering Cave, a
+decoration set, a random item gift and Eggs), one event per patch. [GB-Link
+Wonder Cards](https://github.com/GB-Link/gblink-wondercards) sends Wonder Cards
+from a web page, through the GB-Link USB adapter and a Game Boy Color link
+cable.
+
+This sender adds:
+
+- the event Pokemon, not only Eggs, over the real GBA Wireless Adapter, with no
+  link cable;
+- one ROM with the official events in a menu, rather than one per event;
+- a sender that runs on its own: each place a player leaves goes to the next,
+  with no input until B stops it (only a Wireless Adapter error needs A to
+  resume, see [Using the sender](#using-the-sender)).
+
+Like the cartridge it is built on, it tells a game that already holds the card
+so, has a game holding another card ask its player whether to replace it, and
+serves up to four players at once, where a link cable or the GB-Link serves
+one.
+
+That suits a meetup or convention table: the sender runs by itself, and anyone
+who brings a Wireless Adapter and a FireRed, LeafGreen or Emerald the sender is
+set to serve, with Mystery Gift unlocked ([how](#using-the-sender)), can pick
+up the event. It has been tested in emulation only so far ([Status](#status)).
+
 ## Status
 
 The ROM holds 122 events, 2,476 card files for 22 game builds:
@@ -139,26 +170,36 @@ English Berry Fix Zigzagoon and the New York Wish Eggs.
 
 While sending, the screen shows the event and the games of its language it is
 for, which games can find it ("For international games" or "For Japanese
-games"), a lamp for
-each of the four players the adapter takes at once (lit while one is linked,
-then the colour of their result), and how many cards it has delivered since
-sending started. Players open MYSTERY GIFT, WONDER CARDS, WIRELESS
-COMMUNICATION on their games. A message box says what is going on: waiting
-for players, how many it is communicating with, all four places taken. After
-each player it names them (their name, game and language; a Japanese
-player, whose name the screen's font can't show, as "A TRAINER") and says what
-happened: green when they received the card, amber when the event has no card
-for their game or the link was lost, blue when they already had the card or
-kept the one they had. Results that come close together each stay up for at
-least a second, in turn, with a marker while more wait.
+games"), a lamp for each of the four players the adapter takes at once (lit
+while one is linked, then the colour of their result), and how many cards it
+has delivered since sending started. Players open MYSTERY GIFT, WONDER CARDS,
+WIRELESS COMMUNICATION on their games, held close to the sender while they
+connect: a game with a weak signal is dropped without a message.
+
+MYSTERY GIFT is on a game's main menu once its player has unlocked it: with the
+Pokedex in hand, fill in the questionnaire at a Poke Mart's counter (Viridian
+City's in FireRed and LeafGreen) with the words LINK TOGETHER WITH ALL, then
+save. Those are the English games' words; games in other languages have their
+own, not given here.
+
+A message box says what is going on: waiting for players, how many it is
+communicating with, all four places taken. After each player it names them
+(their name, game and language; a Japanese player, whose name the screen's
+font can't show, as "A TRAINER") and says what happened: green when they
+received the card, amber when the event has no card for their game or the link
+was lost, blue when they already had the card or kept the one they had.
+Results that come close together each stay up for at least a second, in turn,
+with a marker while more wait.
 
 B stops sending. Players already linked are served to the end, new ones can't
 join, and the screen says so until they are done; then the menu comes back
 on the event that was sent.
 
-If the Wireless Adapter is missing when sending starts, or is pulled out
-while sending, an amber screen says so. Plug it in and press A to try again:
-sending resumes on the same event, with the same count. B goes back to the
+If the Wireless Adapter is missing when sending starts, or stops answering
+while sending (pulled out, for example), an amber screen says so and the sender
+waits. Check that it is plugged in and press A to try again: sending resumes on
+the same event, with the same count. Players who were being served lose the
+link, without a result on the screen, and need to ask again. B goes back to the
 menu.
 
 ## Prerequisites

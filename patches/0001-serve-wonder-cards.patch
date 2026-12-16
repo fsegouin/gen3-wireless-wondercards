@@ -214,6 +214,55 @@ index 2eb70f5..dbf0896 100644
 +	src/kiosk_screen.o \
 +	data/kiosk_graphics.o \
 +	data/wondercards.o
+diff --git a/src/librfu_rfu.c b/src/librfu_rfu.c
+index da56587..983361d 100644
+--- a/src/librfu_rfu.c
++++ b/src/librfu_rfu.c
+@@ -2199,6 +2199,34 @@ static void rfu_STC_NI_receive_Sender(u8 NI_slot, u8 bm_flag, const struct RfuLo
+     }
+ }
+ 
++// Whether a piece of an NI transfer stays within where the transfer goes. Its
++// place depends on the sizes and the phase the other side gave.
++static bool8 rfu_STC_NI_fits(u8 bm_slot_id, const struct NIComm *NI_comm, u8 phase, u32 size)
++{
++    const u8 *start;
++    u32 room, offset;
++
++    if (NI_comm->state == SLOT_STATE_RECV_START)
++    {
++        start = &NI_comm->dataType;
++        room = sizeof(NI_comm->dataType) + sizeof(NI_comm->payloadSize) + sizeof(NI_comm->dataSize);
++    }
++    else if (NI_comm->dataType == 1)
++    {
++        const struct RfuTgtData *partner = &gRfuLinkStatus->partner[bm_slot_id];
++
++        start = (const u8 *)&partner->serialNo;
++        room = sizeof(partner->serialNo) + sizeof(partner->gname) + sizeof(partner->uname);
++    }
++    else
++    {
++        start = gRfuSlotStatusNI[bm_slot_id]->recvBuffer;
++        room = gRfuSlotStatusNI[bm_slot_id]->recvBufferSize;
++    }
++    offset = NI_comm->now_p[phase] - start;
++    return offset <= room && size <= room - offset;
++}
++
+ static void rfu_STC_NI_receive_Receiver(u8 bm_slot_id, const struct RfuLocalStruct *llsf_NI, const u8 *data_p)
+ {
+     u16 imeBak;
+@@ -2241,7 +2269,8 @@ static void rfu_STC_NI_receive_Receiver(u8 bm_slot_id, const struct RfuLocalStru
+     }
+     if (state_check != 0)
+     {
+-        if (llsf_NI->n == ((recvSlot->n[llsf_NI->phase] + 1) & 3))
++        if (llsf_NI->n == ((recvSlot->n[llsf_NI->phase] + 1) & 3)
++         && rfu_STC_NI_fits(bm_slot_id, recvSlot, llsf_NI->phase, llsf_NI->frame))
+         {
+             gRfuFixed->fastCopyPtr(&data_p, (u8 **)&recvSlot->now_p[llsf_NI->phase], llsf_NI->frame);
+             if (recvSlot->state == SLOT_STATE_RECEIVING)
 diff --git a/src/main.c b/src/main.c
 index 5e288b6..f5f19e7 100644
 --- a/src/main.c
@@ -369,10 +418,10 @@ index 9f36835..2185c0d 100644
      data.version = 4;
      data.playerGender = 1;
 diff --git a/src/rfu.c b/src/rfu.c
-index d71de54..4a573f8 100644
+index d71de54..056d464 100644
 --- a/src/rfu.c
 +++ b/src/rfu.c
-@@ -3,6 +3,7 @@
+@@ -3,9 +3,16 @@
  #include "rfu.h"
  #include "link.h"
  #include "misc.h"
@@ -380,7 +429,16 @@ index d71de54..4a573f8 100644
  
  extern IntrFunc gIntrTable[];
  
-@@ -53,6 +54,9 @@ void RfuMain(void)
++// How many exchanges in a row a linked player may leave unacknowledged.
++#define SILENT_EXCHANGES_MAX 120
++
++// 4 bytes, which keep gSlotWork, next in memory, aligned.
++static u8 sRfuSilentExchanges[4] = {0};
++
+ bool8 InitRfu(void)
+ {
+     if (rfu_initializeAPI(gRfuAPIBuffer, RFU_API_BUFF_SIZE_RAM, gIntrTable, TRUE) != 0)
+@@ -53,6 +60,9 @@ void RfuMain(void)
  {
      while (gRfuBusy == 1)
          ;
@@ -390,7 +448,17 @@ index d71de54..4a573f8 100644
      RfuCheckReset();
      if (RfuUpdatePause())
          return;
-@@ -131,7 +135,7 @@ void InitRfuParams(void)
+@@ -107,6 +117,9 @@ void RfuLmanCallback(u8 msg, u8 paramCount)
+         }
+         break;
+     case LMAN_MSG_REQ_API_ERROR:
++        // A player's packet that the library refuses says nothing of the adapter.
++        if (lman.param[0] == ID_DATA_RX_REQ && (lman.param[1] & 0xFF00) == ERR_DATA_RECV)
++            break;
+     case LMAN_MSG_WATCH_DOG_TIMER_ERROR:
+         gRfuBusy = 0;
+         gRfuFatalError = 1;
+@@ -131,7 +144,7 @@ void InitRfuParams(void)
      sRfuInitParam.MC_TimerCount = 32;
      sRfuInitParam.availSlot_flag = 0;
      sRfuInitParam.mboot_flag = 0;
@@ -399,7 +467,93 @@ index d71de54..4a573f8 100644
      sRfuInitParam.gameName = gRfuGameName;
      sRfuInitParam.userName = gRfuUserName;
      sRfuInitParam.fastSearchParent_flag = 0;
-@@ -443,7 +447,7 @@ void RfuUpdateGameData(void)
+@@ -153,14 +166,17 @@ void RfuSendNextSlot(void)
+         rfu_REQ_PARENT_resumeRetransmitAndChange();
+         return;
+     }
+-    if (status->linkLossSlotFlag != 0 || gRfuDisconnectPending)
++    if (gRfuDisconnectPending)
+         return;
+     gRfuSendSlot = (gRfuSendSlot + 1) & 3;
+     for (i = 1; i <= 4; i++)
+     {
+         int slot = gRfuSendSlot;
+ 
+-        if (((gRfuConnected >> slot) & 1) && gRfuSlots[slot].sending && !gRfuSlots[slot].sendingNI)
++        // A slot whose link is lost is left out until it recovers or is let
++        // go; the exchange goes on for the others and for new players.
++        if (((gRfuConnected & ~status->linkLossSlotFlag) >> slot) & 1
++         && gRfuSlots[slot].sending && !gRfuSlots[slot].sendingNI)
+         {
+             u8 *data;
+             u32 size;
+@@ -244,6 +260,7 @@ void RfuCheckNIRecv(void)
+ void RfuCheckAcks(void)
+ {
+     u8 noAck = (gRfuAckSlots ^ lman.parentAck_flag) & gRfuAckSlots;
++    u8 waited;
+     int i;
+ 
+     for (i = 0; i < 4; i++)
+@@ -260,7 +277,26 @@ void RfuCheckAcks(void)
+             sRfuTimeoutCounters[i] = 0;
+         }
+     }
+-    if (((gRfuConnected & ~gRfuLost) & lman.parentAck_flag) == (gRfuConnected & ~gRfuLost) || gRfuSendSlot == -1)
++    // A slot whose link is lost can't ack: its recovery decides. If it owes
++    // an ack (told to close the link), the loop above lets it go once it has
++    // missed 4.
++    waited = gRfuConnected & ~gRfuLost & ~gRfuLinkStatus->linkLossSlotFlag;
++    for (i = 0; i < 4 && gRfuSendSlot != -1; i++)
++    {
++        if (!(((waited & ~lman.parentAck_flag) >> i) & 1))
++        {
++            sRfuSilentExchanges[i] = 0;
++        }
++        else if (++sRfuSilentExchanges[i] > SILENT_EXCHANGES_MAX)
++        {
++            gRfuConnected &= ~(1 << i);
++            gRfuLost |= 1 << i;
++            waited &= ~(1 << i);
++        }
++    }
++    // The exchange is made again only if nobody answered: a player who did
++    // is not held up for one who didn't, whose packet RfuStoreUNIRecv keeps.
++    if (waited == 0 || (waited & lman.parentAck_flag) || gRfuSendSlot == -1)
+     {
+         gRfuRetransmit = 0;
+         if (gRfuLost)
+@@ -290,7 +326,9 @@ void RfuStoreUNIRecv(void)
+             rfu_UNI_clearRecvNewDataFlag(i);
+         }
+     }
+-    if (gRfuSendSlot != -1 && gRfuSlotStatusNI[gRfuSendSlot]->send.state == 0)
++    // A packet its player has not acknowledged is kept, to send again on their turn.
++    if (gRfuSendSlot != -1 && gRfuSlotStatusNI[gRfuSendSlot]->send.state == 0
++     && !(((gRfuConnected & ~lman.parentAck_flag) >> gRfuSendSlot) & 1))
+         gRfuSlots[gRfuSendSlot].sending = 0;
+ }
+ 
+@@ -431,19 +469,18 @@ bool8 IsRfuSlotConnected(int slot)
+ 
+ void RfuUpdateGameData(void)
+ {
+-    if (gRfuRetransmit == 0 && gRfuLinkStatus->linkLossSlotFlag == 0 && gRfuState != RFU_STATE_PAUSE && gRfuDisconnectPending == 0
+-     && ++sRfuGameDataTimer != 42 && sRfuGameDataTimer > 53)
+-    {
+-        bool8 allConnected;
++    bool8 allConnected = (gRfuConnected & 0xF) == 0xF;
+ 
+-        if ((gRfuConnected & 0xF) == 0xF)
+-            allConnected = TRUE;
+-        else
+-            allConnected = FALSE;
++    // Updated at once, even while a link is lost: a game told "full" waits, one
++    // told "free" asks and is refused if the place is gone.
++    if (gRfuRetransmit == 0 && gRfuState != RFU_STATE_PAUSE && gRfuDisconnectPending == 0
++     && (allConnected != ((struct RfuGameData *)gRfuGameName)->startedActivity
++      || (gRfuLinkStatus->linkLossSlotFlag == 0 && ++sRfuGameDataTimer != 42 && sRfuGameDataTimer > 53)))
++    {
          SetRfuGameData(allConnected);
          while (gRfuBusy == 1)
              ;
@@ -408,3 +562,27 @@ index d71de54..4a573f8 100644
          sRfuGameDataTimer = 0;
          gRfuPrevState = gRfuState;
          gRfuState = RFU_STATE_PAUSE;
+@@ -470,6 +507,13 @@ void ClearRfuSlot(int slot)
+     }
+     memset(gRfuSlots[slot].recvNIBuffer, 0, sizeof(gRfuSlots[slot].recvNIBuffer));
+     rfu_setRecvBuffer(TYPE_UNI, slot, gRfuSlots[slot].recvBuffer[0], RFU_UNI_PACKET_SIZE);
++    // Every disconnect clears its slot here. Forget the ack it still owed, or
++    // RfuCheckAcks would count it against the next player to take the place.
++    gRfuAckSlots &= ~(1 << slot);
++    sRfuTimeoutCounters[slot] = 0;
++    sRfuSilentExchanges[slot] = 0;
++    // Nor is a disconnect asked for this player meant for the next.
++    gRfuDisconnectRequest &= ~(1 << slot);
+ }
+ 
+ void ClearRfuSlots(u32 mask)
+@@ -490,7 +534,8 @@ void RfuCheckReset(void)
+ {
+     if (gRfuFatalError)
+         ResetGame();
+-    if (gRfuState != RFU_STATE_RUNNING || gRfuConnected != 0)
++    // A game that has linked but not given its name yet is not in gRfuConnected.
++    if (gRfuState != RFU_STATE_RUNNING || gRfuConnected != 0 || gRfuLinkStatus->connSlotFlag != 0)
+         sRfuIdleTimer = 0;
+     else if (++sRfuIdleTimer > 599)
+         ResetRfu();

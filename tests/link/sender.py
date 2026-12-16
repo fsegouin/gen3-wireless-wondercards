@@ -11,7 +11,9 @@ the places below are the ones overlay/src/kiosk.c draws at.
 import ctypes
 import functools
 import os
+import re
 import struct
+import subprocess
 import sys
 from pathlib import Path
 from typing import NamedTuple
@@ -127,6 +129,21 @@ def symbols():
         name, value = struct.unpack_from('<II', elf, at)
         found.setdefault(elf[names + name:elf.index(b'\0', names + name)].decode(), value)
     return found
+
+
+@functools.lru_cache(maxsize=None)
+def in_c(expression):
+    """The value of a constant expression of the sender's C, such as an
+    offsetof of one of its structures, as the sender's compiler has it."""
+    tree = SENDER_ELF.parent
+    include = ['-I', 'include', '-I', 'tools/agbcc/include', '-iquote', 'include']
+    headers = ['global.h', 'rfu.h', 'mg.h']
+    source = ''.join(f'#include "{header}"\n' for header in headers) + f'const u32 value = {expression};\n'
+    unit = subprocess.run(['arm-none-eabi-cpp', '-std=gnu17', '-nostdinc', '-undef', *include], cwd=tree,
+                          input=source, capture_output=True, text=True, check=True).stdout
+    assembly = subprocess.run(['tools/agbcc/bin/agbcc', '-mthumb-interwork', '-O2', '-o', '/dev/stdout'],
+                              cwd=tree, input=unit, capture_output=True, text=True, check=True).stdout
+    return int(re.search(r'^value:\s+\.word\s+(\w+)', assembly, re.MULTILINE).group(1), 0)
 
 
 @functools.lru_cache(maxsize=None)
@@ -526,10 +543,10 @@ class Screen:
 
 
 class Sender:
-    """The sender ROM running in an emulator of its own."""
+    """The sender ROM, or the copy of it rom, running in an emulator of its own."""
 
-    def __init__(self, options=host.CORE_OPTIONS):
-        self.core = host.Core(str(SENDER_ROM), options=options)
+    def __init__(self, options=host.CORE_OPTIONS, rom=SENDER_ROM):
+        self.core = host.Core(str(rom), options=options)
         self._ewram = (ctypes.c_uint8 * 0x40000).in_dll(self.core.lib, 'ewram')
         self._iwram = (ctypes.c_uint8 * 0x10000).in_dll(self.core.lib, 'iwram')
         self.pending = []   # buttons to press, one after the other
@@ -540,7 +557,8 @@ class Sender:
         self.core.close()
 
     def _memory(self, symbol, offset):
-        address = symbols()[symbol] + offset
+        """symbol is a variable's name or an address."""
+        address = (symbols()[symbol] if isinstance(symbol, str) else symbol) + offset
         if address >= IWRAM:
             return self._iwram, IWRAM_OFFSET + address - IWRAM
         return self._ewram, address - EWRAM
@@ -633,9 +651,10 @@ def run_linked(sender, receivers, scripts, out_dir, on_frame=None, paused=()):
     """Link the sender to the receiving cores and run them all frame by frame,
     as host.run does, until the longest receiver script (host.InputScript)
     ends. The sender presses what is queued on it. on_frame(frame), if given,
-    runs after each frame; a receiver in paused (which it may change) stops
-    running, as a game switched off. Returns each picture the sender showed,
-    in order (Screen)."""
+    runs after each frame; a receiver in paused (which it may change) stands
+    still until taken out, as a game switched off, its script running on
+    without it (presses made then are lost). Returns each picture the sender
+    showed, in order (Screen)."""
     host.Link([sender.core] + receivers)
     timelines = [script.timeline() for script in scripts]
     frames = max(len(t) for t in timelines) - 1

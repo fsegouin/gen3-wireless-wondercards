@@ -215,6 +215,86 @@ games' check refuses, a game the event has no card for, or a game it has but
 not for this language or revision. A session that ends before its script
 returns is a lost link. Nothing in the server is changed for this.
 
+A place frees up however its player went (the session over, whatever its
+result, or the link lost), and the next game to link takes it. Every way a
+player goes clears their slot in `ClearRfuSlot` (`src/rfu.c`), where the
+patch also clears the acknowledgement the slot still owed (`gRfuAckSlots`,
+set when the server tells the game to close the link) and its timeout
+count. The base kept them, so its acknowledgement check (`RfuCheckAcks`)
+counted the next player in that place as not answering and dropped them a
+few frames after they linked, before they were served.
+
+A game that leaves is first a lost link to the wireless library
+(`linkLossSlotFlag`), which waits for it to come back (the link manager's
+recovery, 120 of its calls: about a second, or two while no player linked
+answers), and only then let go. The base
+sent nothing at all while any link was lost (`RfuSendNextSlot`): the other
+players waited, a game that linked meanwhile could not give its name and
+was refused a second later, and the disconnect of the player gone
+(`RfuDisconnectLost`), which waits for an exchange the players still there
+have all acknowledged, came only after its 255-call fallback. A place came
+free about 190 frames after its player left, and a game looking for the
+sender around then was dropped. The patch leaves only the lost slot out of
+the exchange (`RfuSendNextSlot`) and out of the acknowledgements the others
+are waited for (`RfuCheckAcks`): the others are still served, a game that
+links is heard and taken, and the place is let go at the next exchange
+after its player is. A player who leaves after being told to close the
+link is let go by the acknowledgement check once they have missed 4
+exchanges, or when the recovery ends, whichever comes first; one whose link
+is lost during their session keeps the recovery as before, and if the link
+comes back, the packet they had not acknowledged is sent again.
+
+A player can also stay linked and stop acknowledging. The base made the same
+exchange again (`gRfuRetransmit`) until every player had acknowledged it, so
+one silent player stopped everyone, without limit. The patch makes an
+exchange again only if no player answered. Otherwise the others go on, and
+the packet of a player who did not acknowledge it is kept and sent again on
+their turn (`RfuStoreUNIRecv`). A player who misses 120 exchanges in a row
+(`SILENT_EXCHANGES_MAX`, over a second) is let go. The exchanges cannot
+simply be repeated that long first: in the rig's emulator, what the other
+games send in the meantime is lost, and their sessions with it.
+
+What a game sends is not trusted:
+
+- The wireless library refuses a packet longer than the sender takes, or one
+  that arrives before the last was read, and reports it as it reports an
+  adapter that failed (`LMAN_MSG_REQ_API_ERROR`). The base restarted for
+  either; here it would stop the sending for everyone with the adapter shown
+  as lost. The patch drops the packet and goes on (`RfuLmanCallback`). An
+  ordinary game could cause it, with an exchange made again.
+- The library checked the whole size of a game's longer transfers (NI: its
+  name, for one) but not where each piece goes, which the game's own numbers
+  decide, so a game could write over the sender's memory. The patch takes a
+  piece only if it fits (`rfu_STC_NI_fits`, `src/librfu_rfu.c`); a transfer
+  with one that doesn't never ends, and its game is let go after 10 seconds.
+
+Two more things outlasted the player they were for. A disconnect the sender
+had asked for (`gRfuDisconnectRequest`) is now cleared with the slot, or it
+would fall on the next player. And the reset of an adapter nobody has linked
+to for 600 calls (`RfuCheckReset`) waits while a game has a place but has not
+given its name yet; a game that never does loses its place in a second.
+
+In the rig's emulator a game that leaves frees its place in the adapter at
+once, and the next game to link is given that place; the adapter, as
+documented, keeps it until the sender disconnects it, and gives the next
+game another. While the library still holds the place, it would take a game
+given it for the player coming back, so in emulation a game linking during
+a recovery may be served as the player who left. The link tests don't
+reach that case.
+
+The beacon says whether the sender is full (`startedActivity` in its game
+name, set when all four places are taken). A game that finds a full sender
+keeps searching and links once a place is free; one that finds it free asks
+to link about 2 seconds into its search, and if the place is gone by then it
+is refused, says the link was dropped and goes back a menu, where the player
+can try again. The base updated the beacon on a timer only, every 54 calls
+of `RfuUpdateGameData` (`src/rfu.c`), about a second, so it went on calling
+itself free after the last place was taken. The patch also updates it as
+soon as the sender becomes full or stops being, even while a player's link
+is lost, and keeps the timer. A game
+that asks before the new beacon is heard, within about the half second after
+the last place is taken in the rig's emulator, is still refused.
+
 Results queue for the message box (8 at most; more than four players can't
 fill it): one alone stays 4 seconds, one with others waiting behind it 1
 second, with a marker in the box's corner. The count of deliveries goes to 4
@@ -764,14 +844,31 @@ screen's font, so every result is checked at its widest. The tests check:
   game showing "You can't accept a WONDER CARD from this TRAINER.";
 - the same card a second time leaves the save unchanged with "You already had
   that WONDER CARD."; a different card replaces the one held when the player
-  agrees to throw it away, and leaves the save unchanged with "Canceled
-  reading the Card." when they don't;
+  agrees to throw it away, and leaves the save unchanged with "Communication
+  has been canceled." when they don't;
 - four games on different builds (FireRed 1.0 and 1.1, LeafGreen 1.0,
   Emerald) connected to the sender at once, its limit, each save their own
   variant: the rig links the five GBAs in one process. The sender shows
   `PLAYERS 4/4` and `All 4 places are taken.`, counts 4, and shows each
   result in turn, each for at least a second, with the marker while others
   wait;
+- a fifth game, LeafGreen 1.1, that looks for the sender 5 seconds (300
+  frames) after those four is served once they have left, in the same run and
+  with no button pressed on the sender after A: five sessions in all, one
+  place serving its second player, every save its own variant. After the
+  four, the sender shows the fifth alone (`PLAYERS 1/4`, the lamp of its
+  place lit), then its result, the count going from 4 to 5. No free place
+  owes an acknowledgement (`gRfuAckSlots`) for more than a frame;
+- a fifth game, LeafGreen 1.1, that decides to link about 80 frames after
+  the fourth took the last place finds the sender full, waits and is served
+  once a place is free, every save its own variant and the count ending
+  at 5;
+- a game, LeafGreen 1.1, that looks for the sender as another player's
+  session ends (FireRed 1.0's) while a third (Emerald, already holding the
+  card) is still linked is served in the same run, the count ending at 2 and
+  Emerald told it has the card: one run for each of 6 delays 50 frames apart
+  (`ARRIVAL_DELAYS`), from 40 frames before FireRed leaves to 210 after, the
+  test checking that Emerald was linked each time;
 - in each of these sessions, the sender's message box says what happened to
   the player (received, not for this game, already held, kept their card)
   with the player's name, game and language, in the box's colour for it and
@@ -781,6 +878,26 @@ screen's font, so every result is checked at its widest. The tests check:
 - a game switched off during its session gives `lost the link before the
   end.`, after `A TRAINER (game not known)` when it goes before its game data
   came;
+- a game switched off 2 seconds into its session frees its place: another,
+  LeafGreen 1.0, that looks for the sender later is served in that place, in
+  the same run and with no button pressed on the sender after A, the lost
+  link's result then the delivery's, the count ending at 1 and the first
+  game's save unchanged;
+- nothing left from a player falls on the next in their place: an
+  acknowledgement owed by a game switched off as it is told to close the
+  link, and a disconnect asked for a game whose link is lost first;
+- a game that behaves badly or is heard badly, its packets changed, withheld
+  or added between the emulated adapters (`Air`), stops nobody else. One
+  whose packets the library refuses, one that never acknowledges and one that
+  starts transfers aimed at the sender's memory each leave another game its
+  card, the sender still sending and its memory untouched. The emulator says
+  every game acknowledged everything, so where that matters the test runs a
+  copy of the ROM in which the places it names do not (`withholding_rom`);
+- a card is whole although its game went out of reach for half a second as a
+  piece of it was sent, or the sender missed one acknowledgement;
+- a game that has linked but not given its name when the idle adapter's reset
+  is due is served, and the beacon says the sender is full within 4 frames
+  of the last place being taken while another player's link is lost;
 - what no receiving game in the rig sends is staged in the sender: the frame
   its server copies a player's game data in (`SVR_COPY_GAME_DATA`), the test
   changes the sender's copy, which the server checks from the next frame, as
@@ -795,13 +912,16 @@ screen's font, so every result is checked at its widest. The tests check:
   its time), four games, one already holding the card, show `All 4 places
   are taken.` with 3 still communicating, players with and without a result
   at once, and `Waiting for more players...` once the finished ones are
-  all that is left;
+  all that is left. In the rig's emulator a game that leaves is gone at
+  once, so these sessions hold each game still for 1 to 3.5 seconds once the
+  sender has told it to close the link (`Linger`), as a game stays linked on
+  hardware until the adapter has seen its signal fade;
 - B during a delivery lets it finish (the game saves its card), shows the
   sender stopping (`Finishing the deliveries under way...`), keeps a game
   that looks for it later from joining, and returns to the menu on the event
   sent; B while two games are served lets both finish, then says `Waiting
   for the linked players to leave...` with the lamps in their results'
-  colours until the last has gone;
+  colours until the last has gone (each game held 2 seconds, as above);
 - after stopping, another event can be chosen and sent to another game, the
   count starting again;
 - a count of 999 goes to 1000 on the next delivery, and 9999 stays 9999;

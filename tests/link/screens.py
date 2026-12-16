@@ -15,8 +15,8 @@ import sys
 import test_link
 from sender import (NO_ADAPTER_OPTIONS, ROOT, SENDER_ELF, SENDER_ROM, STATE_NO_ADAPTER, STATE_SENDING, Sender,
                     categories, events, menu_presses)
-from test_link import (DEFAULT_EVENT, RECEIVERS, STOPPING_HINTS, holding_default, named, new_save, other_event,
-                       play, play_one, refused_event)
+from test_link import (DEFAULT_EVENT, RECEIVERS, STOPPING_HINTS, Linger, SwitchOff, holding_default, named,
+                       new_save, other_event, play, play_one, refused_event)
 
 import kiosk_font  # noqa: E402  (on the path sender.py sets)
 
@@ -192,21 +192,20 @@ def sessions():
     play_one(firered, 'declined', other_event(), holding_default(firered), 'toss_decline.txt',
              on_frame=Session(Capture('sending_kept_their_card', result('info'))))
 
-    started, paused = [], set()
-    lost = Capture('sending_link_lost', result('warning'))
-
-    def switch_off(frame, kiosk, cores):
-        if not started and kiosk.read('sServing'):
-            started.append(frame)
-        if started and frame == started[0] + 120:
-            paused.add(cores[0])
-
+    paused = set()
     play_one(firered, 'link_lost', DEFAULT_EVENT, new_save(firered), 'receive.txt',
-             on_frame=Session(lost, then=switch_off), paused=paused)
+             on_frame=Session(Capture('sending_link_lost', result('warning')), then=SwitchOff(paused, 120)),
+             paused=paused)
+
+    # The games stay linked a while after their sessions, for the sender to
+    # show it.
+    still = set()
+    linger = Linger([firered, leafgreen], still, [120, 120])
 
     def stop(frame, kiosk, cores):
         if serving_all(2)(kiosk) and kiosk.state == STATE_SENDING and not kiosk.pending:
             kiosk.queue('B')
+        linger(frame, kiosk, cores)
 
     play('stopping', DEFAULT_EVENT, [(firered, new_save(firered), 'receive.txt'),
                                      (leafgreen, new_save(leafgreen), 'receive.txt')],
@@ -215,22 +214,27 @@ def sessions():
                                   and result('plain', 'Finishing the deliveries under way...')(screen)),
                           Capture('sending_stopping_players_leaving',
                                   result('plain', 'Waiting for the linked players to leave...')),
-                          delivered=27, then=stop))
+                          delivered=27, then=stop), paused=still)
 
     # Results taken down at once: how things stand while players with a
-    # result are still linked.
+    # result are still linked, leaving one after the other.
+    four = RECEIVERS[:4]
+    held = set()
+    linger_four = Linger(four, held, [60, 110, 160, 210])
+
     def cut(frame, kiosk, cores):
         if kiosk.read('sRibbonCount'):
             kiosk.write('sRibbonTimer', 0x8000, 2)
+        linger_four(frame, kiosk, cores)
 
     play('some_done', DEFAULT_EVENT, [(r, holding_default(r) if r is emerald else new_save(r),
                                        'receive_holding.txt' if r is emerald else 'receive.txt')
-                                      for r in RECEIVERS[:4]],
+                                      for r in four],
          on_frame=Session(Capture('sending_four_players_some_done',
                                   lambda screen: screen.box() == 'plain' and screen.message()
                                   == ['All 4 places are taken.', 'Communicating with 3 players...']),
                           Capture('sending_waiting_for_more_players', result('plain', 'Waiting for more players...')),
-                          delivered=11, then=cut))
+                          delivered=11, then=cut), paused=held)
 
     play('four_players', DEFAULT_EVENT, [(r, new_save(r), 'receive.txt') for r in RECEIVERS[:4]],
          on_frame=Session(Capture('sending_four_players',
